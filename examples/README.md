@@ -10,19 +10,19 @@ Regenerate with:
 npm run build && npm run examples
 ```
 
-| File                                           | What it shows                                                     |
-| ---------------------------------------------- | ----------------------------------------------------------------- |
-| [`dashboard.html`](dashboard.html)             | The self-contained HTML dashboard. Open it directly in a browser. |
-| [`initial-audit.md`](initial-audit.md)         | A deep first-run audit, with the full appendix.                   |
-| [`weekly-report.md`](weekly-report.md)         | The Monday report for week two, including week-over-week changes. |
-| [`content-calendar.csv`](content-calendar.csv) | The persistent content plan, as exported for a spreadsheet.       |
-| [`developer-tickets.md`](developer-tickets.md) | Technical issues as tickets with acceptance criteria.             |
-| [`content-briefs.md`](content-briefs.md)       | Full briefs for each queued piece of content.                     |
-| [`analysis.json`](analysis.json)               | The complete machine-readable analysis object.                    |
+| File | What it shows |
+| --- | --- |
+| [`dashboard.html`](dashboard.html) | The self-contained HTML dashboard. Open it directly in a browser. |
+| [`initial-audit.md`](initial-audit.md) | A deep first-run audit, with the full appendix. |
+| [`weekly-report.md`](weekly-report.md) | The Monday report for week two, including week-over-week changes. |
+| [`content-calendar.csv`](content-calendar.csv) | The persistent content plan, as exported for a spreadsheet. |
+| [`developer-tickets.md`](developer-tickets.md) | Technical issues as tickets with acceptance criteria. |
+| [`content-briefs.md`](content-briefs.md) | Full briefs for each queued piece of content. |
+| [`analysis.json`](analysis.json) | The complete machine-readable analysis object. |
 
 ## What the two weeks demonstrate
 
-Week one establishes the baseline. In week two the keyword _best running shoes_
+Week one establishes the baseline. In week two the keyword *best running shoes*
 climbs from position 12.4 to 7.5, and the system reacts the way a consultant
 would rather than the way a report generator would:
 

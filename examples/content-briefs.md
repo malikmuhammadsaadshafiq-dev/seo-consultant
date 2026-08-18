@@ -126,3 +126,4 @@ _Capture long-tail variants and satisfy remaining intent._
 
 - `/blog/best-running-shoes`
 - `/products/running-shoes`
+

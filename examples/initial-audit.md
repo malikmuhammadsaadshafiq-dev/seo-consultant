@@ -101,16 +101,16 @@ At position 4.2 this query should earn about 6.74%. Closing the gap is worth rou
 
 ## Performance
 
-| Metric           | Current | Previous |   Change |
-| ---------------- | ------: | -------: | -------: |
-| Organic clicks   |   4,824 |    4,246 | ▲ +13.6% |
-| Impressions      | 161,036 |  141,713 | ▲ +13.6% |
-| CTR              |      3% |       3% |     · 0% |
-| Average position |    12.3 |     12.3 |     · 0% |
-| Organic sessions |   4,182 |    3,680 | ▲ +13.6% |
-| Engagement rate  |     57% |      57% |  · -0.1% |
-| Conversions      |     183 |      162 |   ▲ +13% |
-| Revenue          | $30,055 |  $26,449 | ▲ +13.6% |
+| Metric | Current | Previous | Change |
+| --- | ---: | ---: | ---: |
+| Organic clicks | 4,824 | 4,246 | ▲ +13.6% |
+| Impressions | 161,036 | 141,713 | ▲ +13.6% |
+| CTR | 3% | 3% | · 0% |
+| Average position | 12.3 | 12.3 | · 0% |
+| Organic sessions | 4,182 | 3,680 | ▲ +13.6% |
+| Engagement rate | 57% | 57% | · -0.1% |
+| Conversions | 183 | 162 | ▲ +13% |
+| Revenue | $30,055 | $26,449 | ▲ +13.6% |
 
 ## Wins
 
@@ -120,16 +120,16 @@ Nothing improved materially this period.
 
 14 queued · 0 in progress · 0 shipped · 0 monitoring · 0 deprioritized
 
-| Action | Topic                              | Primary keyword              | Priority | Due        | Why                                                                                                                    |
-| ------ | ---------------------------------- | ---------------------------- | -------- | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
-| UPDATE | Best Running Shoes                 | best running shoes           | high     | 2025-03-11 | 38.4K impressions are already reaching this page. Moving from position 12.4 to page 1 is modeled at +2K clicks/month.  |
-| UPDATE | Best Running Shoes 2025            | best running shoes 2025      | high     | 2025-03-14 | 14.2K impressions are already reaching this page. Moving from position 13.1 to page 1 is modeled at +730 clicks/month. |
-| MERGE  | Consolidate "running shoe reviews" | running shoe reviews         | high     | 2025-03-18 | 3 URLs compete for this query, splitting its signals. Consolidate on /blog/running-shoe-reviews (88 clicks, position … |
-| CREATE | Top Rated Running Shoes            | top rated running shoes      | high     | 2025-03-21 | 9.1K impressions in this period with no page that owns the topic. A general page ranks at position 14.8 for these que… |
-| UPDATE | Best Trail Running Shoes           | best trail running shoes     | high     | 2025-03-25 | 6.2K impressions are already reaching this page. Moving from position 11.8 to page 1 is modeled at +421 clicks/month.  |
-| UPDATE | Running Shoe Reviews               | running shoe reviews         | high     | 2025-03-28 | 7.4K impressions are already reaching this page. Moving from position 11.2 to page 1 is modeled at +923 clicks/month.  |
-| UPDATE | Top Rated Running Shoes            | top rated running shoes      | high     | 2025-04-01 | 9.1K impressions are already reaching this page. Moving from position 14.8 to page 1 is modeled at +708 clicks/month.  |
-| UPDATE | Best Running Shoes Flat Feet       | best running shoes flat feet | high     | 2025-04-04 | 6.8K impressions are already reaching this page. Moving from position 17.9 to page 1 is modeled at +1.1K clicks/month. |
+| Action | Topic | Primary keyword | Priority | Due | Why |
+| --- | --- | --- | --- | --- | --- |
+| UPDATE | Best Running Shoes | best running shoes | high | 2025-03-11 | 38.4K impressions are already reaching this page. Moving from position 12.4 to page 1 is modeled at +2K clicks/month. |
+| UPDATE | Best Running Shoes 2025 | best running shoes 2025 | high | 2025-03-14 | 14.2K impressions are already reaching this page. Moving from position 13.1 to page 1 is modeled at +730 clicks/month. |
+| MERGE | Consolidate "running shoe reviews" | running shoe reviews | high | 2025-03-18 | 3 URLs compete for this query, splitting its signals. Consolidate on /blog/running-shoe-reviews (88 clicks, position … |
+| CREATE | Top Rated Running Shoes | top rated running shoes | high | 2025-03-21 | 9.1K impressions in this period with no page that owns the topic. A general page ranks at position 14.8 for these que… |
+| UPDATE | Best Trail Running Shoes | best trail running shoes | high | 2025-03-25 | 6.2K impressions are already reaching this page. Moving from position 11.8 to page 1 is modeled at +421 clicks/month. |
+| UPDATE | Running Shoe Reviews | running shoe reviews | high | 2025-03-28 | 7.4K impressions are already reaching this page. Moving from position 11.2 to page 1 is modeled at +923 clicks/month. |
+| UPDATE | Top Rated Running Shoes | top rated running shoes | high | 2025-04-01 | 9.1K impressions are already reaching this page. Moving from position 14.8 to page 1 is modeled at +708 clicks/month. |
+| UPDATE | Best Running Shoes Flat Feet | best running shoes flat feet | high | 2025-04-04 | 6.8K impressions are already reaching this page. Moving from position 17.9 to page 1 is modeled at +1.1K clicks/month. |
 
 ## Technical SEO
 
@@ -157,25 +157,25 @@ A cross-canonical tells Google to index a different URL instead. If unintended, 
 
 ## Internal linking
 
-| From                         | To                           | Anchor                         | Why                                                                                                                                                                                                                                             |
-| ---------------------------- | ---------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/blog/running-shoe-reviews` | `/blog/trail-running-guide`  | trail running shoes            | running shoe reviews and trail running guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 1.3K USD from organic traffic this period. The target has only 1 inbound internal link.              |
-| `/reviews`                   | `/blog/trail-running-guide`  | trail running shoes waterproof | reviews and trail running guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 1.3K USD from organic traffic this period. The target has only 1 inbound internal link.                           |
-| `/blog/running-shoe-reviews` | `/blog/beginners-guide`      | running shoes for beginners    | running shoe reviews and beginners guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 380 USD from organic traffic this period. The target has only 2 inbound internal links.                  |
-| `/blog/trail-running-guide`  | `/blog/beginners-guide`      | beginner running shoes guide   | trail running guide and beginners guide share 25% of their ranking vocabulary, so the link is contextually natural. The target earned 380 USD from organic traffic this period. The target has only 2 inbound internal links.                   |
-| `/reviews`                   | `/blog/beginners-guide`      | do running shoes matter        | reviews and beginners guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 380 USD from organic traffic this period. The target has only 2 inbound internal links.                               |
-| `/blog/trail-running-guide`  | `/blog/running-shoe-reviews` | running shoe reviews           | trail running guide and running shoe reviews share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 210 USD from organic traffic this period. The target currently has no internal links pointing at it. |
+| From | To | Anchor | Why |
+| --- | --- | --- | --- |
+| `/blog/running-shoe-reviews` | `/blog/trail-running-guide` | trail running shoes | running shoe reviews and trail running guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 1.3K USD from organic traffic this period. The target has only 1 inbound internal link. |
+| `/reviews` | `/blog/trail-running-guide` | trail running shoes waterproof | reviews and trail running guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 1.3K USD from organic traffic this period. The target has only 1 inbound internal link. |
+| `/blog/running-shoe-reviews` | `/blog/beginners-guide` | running shoes for beginners | running shoe reviews and beginners guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 380 USD from organic traffic this period. The target has only 2 inbound internal links. |
+| `/blog/trail-running-guide` | `/blog/beginners-guide` | beginner running shoes guide | trail running guide and beginners guide share 25% of their ranking vocabulary, so the link is contextually natural. The target earned 380 USD from organic traffic this period. The target has only 2 inbound internal links. |
+| `/reviews` | `/blog/beginners-guide` | do running shoes matter | reviews and beginners guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 380 USD from organic traffic this period. The target has only 2 inbound internal links. |
+| `/blog/trail-running-guide` | `/blog/running-shoe-reviews` | running shoe reviews | trail running guide and running shoe reviews share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 210 USD from organic traffic this period. The target currently has no internal links pointing at it. |
 
 ## How the health score was calculated
 
-| Category           | Score | Weight | Change | Basis                                                                                                     |
-| ------------------ | ----: | -----: | -----: | --------------------------------------------------------------------------------------------------------- |
-| Technical SEO      |    74 |    24% |      — | 10 technical issues detected (0 critical, 2 high), weighted by the organic traffic each one puts at risk. |
-| Content            |    62 |    22% |      — | 3 unserved topic gaps, 1 cannibalization conflict, 2 thin pages.                                          |
-| Organic visibility |    35 |    24% |      — | 22% of impressions rank on page 1, 78% on page 2.                                                         |
-| Click-through rate |    86 |    17% |      — | Pages earn 115% of the clicks their positions should produce. 2 pages are materially under-performing.    |
-| Internal linking   |    58 |    13% |      — | 4 orphan-like pages, and 1 of 2 commercial pages have fewer than 3 internal links pointing at them.       |
-| Page performance   |     — |      — |      — | Not measured — no page performance data was collected.                                                    |
+| Category | Score | Weight | Change | Basis |
+| --- | ---: | ---: | ---: | --- |
+| Technical SEO | 74 | 24% | — | 10 technical issues detected (0 critical, 2 high), weighted by the organic traffic each one puts at risk. |
+| Content | 62 | 22% | — | 3 unserved topic gaps, 1 cannibalization conflict, 2 thin pages. |
+| Organic visibility | 35 | 24% | — | 22% of impressions rank on page 1, 78% on page 2. |
+| Click-through rate | 86 | 17% | — | Pages earn 115% of the clicks their positions should produce. 2 pages are materially under-performing. |
+| Internal linking | 58 | 13% | — | 4 orphan-like pages, and 1 of 2 commercial pages have fewer than 3 internal links pointing at them. |
+| Page performance | — | — | — | Not measured — no page performance data was collected. |
 
 _Each category is scored 0-100 from observed data, then combined using the weights shown. Categories that cannot be measured (because a data source is not connected) are excluded, and their weight is redistributed proportionally across the remaining categories, so the score always reflects what is actually known about this site rather than what is missing._
 
@@ -186,18 +186,18 @@ _Each category is scored 0-100 from observed data, then combined using the weigh
 
 ## Appendix — all opportunities
 
-| Priority | Score | Type             | Title                                                             | Modeled monthly clicks |
-| -------- | ----: | ---------------- | ----------------------------------------------------------------- | ---------------------: |
-| high     |    90 | page-two-keyword | "best running shoes" is on page 2 at position 12.4                |                    +2K |
-| high     |    90 | page-two-keyword | "best running shoes 2025" is on page 2 at position 13.1           |                   +730 |
-| high     |    88 | page-two-keyword | "best trail running shoes" is on page 2 at position 11.8          |                   +421 |
-| high     |    87 | page-two-keyword | "running shoe reviews" is on page 2 at position 11.2              |                   +923 |
-| high     |    86 | page-two-keyword | "top rated running shoes" is on page 2 at position 14.8           |                   +708 |
-| high     |    77 | page-two-keyword | "best running shoes flat feet" is on page 2 at position 17.9      |                  +1.1K |
-| high     |    72 | page-two-keyword | "running shoes for flat feet" is on page 2 at position 18.2       |                  +1.9K |
-| high     |    72 | ctr-gap          | "running shoes for beginners" ranks 4.2 but earns only 0.71% CTR  |                  +3.3K |
-| medium   |    69 | ctr-gap          | "beginner running shoes guide" ranks 5.1 but earns only 0.83% CTR |                   +763 |
-| medium   |    67 | page-two-keyword | "flat feet running shoes support" is on page 2 at position 19.4   |                   +837 |
+| Priority | Score | Type | Title | Modeled monthly clicks |
+| --- | ---: | --- | --- | ---: |
+| high | 90 | page-two-keyword | "best running shoes" is on page 2 at position 12.4 | +2K |
+| high | 90 | page-two-keyword | "best running shoes 2025" is on page 2 at position 13.1 | +730 |
+| high | 88 | page-two-keyword | "best trail running shoes" is on page 2 at position 11.8 | +421 |
+| high | 87 | page-two-keyword | "running shoe reviews" is on page 2 at position 11.2 | +923 |
+| high | 86 | page-two-keyword | "top rated running shoes" is on page 2 at position 14.8 | +708 |
+| high | 77 | page-two-keyword | "best running shoes flat feet" is on page 2 at position 17.9 | +1.1K |
+| high | 72 | page-two-keyword | "running shoes for flat feet" is on page 2 at position 18.2 | +1.9K |
+| high | 72 | ctr-gap | "running shoes for beginners" ranks 4.2 but earns only 0.71% CTR | +3.3K |
+| medium | 69 | ctr-gap | "beginner running shoes guide" ranks 5.1 but earns only 0.83% CTR | +763 |
+| medium | 67 | page-two-keyword | "flat feet running shoes support" is on page 2 at position 19.4 | +837 |
 
 ---
 

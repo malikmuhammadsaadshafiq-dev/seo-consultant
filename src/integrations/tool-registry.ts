@@ -40,6 +40,12 @@ export interface OperationSpec {
   readonly candidates: readonly string[];
   /** Tokens that must appear in a discovered slug for it to be considered. */
   readonly required: readonly string[];
+  /**
+   * Treat `required` as "any of" rather than "all of". Needed where one
+   * provider tool serves an operation named after a different noun — GA4's
+   * account-summaries call is how you enumerate properties.
+   */
+  readonly matchAnyRequired?: boolean;
   /** Tokens that raise a candidate's score. */
   readonly preferred: readonly string[];
   /** Tokens that disqualify a candidate outright. */
@@ -48,13 +54,18 @@ export interface OperationSpec {
 }
 
 /**
- * Search Console and GA4 toolkit slugs as published by Composio. Alternate
- * spellings are included because Composio has shipped both underscored and
- * concatenated forms.
+ * Toolkit slugs as published by Composio.
+ *
+ * These are the underscored forms, verified against a live account: the
+ * connection manager reports `toolkit: "google_search_console"`, and Composio's
+ * own catalog page is published at /toolkits/google_search_console. The
+ * concatenated spellings (`googlesearchconsole`) match no toolkit and silently
+ * degrade both catalog discovery and the connection check, which reports a
+ * connected provider as unavailable.
  */
 export const TOOLKITS = {
-  searchConsole: 'googlesearchconsole',
-  analytics: 'googleanalytics',
+  searchConsole: 'google_search_console',
+  analytics: 'google_analytics',
   firecrawl: 'firecrawl',
   ahrefs: 'ahrefs',
 } as const;
@@ -103,7 +114,11 @@ export const OPERATIONS: Record<Operation, OperationSpec> = {
   'gsc.listSitemaps': {
     operation: 'gsc.listSitemaps',
     toolkit: TOOLKITS.searchConsole,
-    candidates: ['GOOGLESEARCHCONSOLE_LIST_SITEMAPS', 'GOOGLESEARCHCONSOLE_SITEMAPS_LIST'],
+    candidates: [
+      'GOOGLE_SEARCH_CONSOLE_LIST_SITEMAPS',
+      'GOOGLESEARCHCONSOLE_LIST_SITEMAPS',
+      'GOOGLESEARCHCONSOLE_SITEMAPS_LIST',
+    ],
     required: ['sitemap'],
     preferred: ['list'],
     excluded: ['submit', 'delete'],
@@ -125,26 +140,37 @@ export const OPERATIONS: Record<Operation, OperationSpec> = {
     excluded: ['realtime', 'audience', 'funnel', 'pivot', 'metadata', 'admin'],
     description: 'GA4 Data API runReport - the primary reporting call',
   },
+  // Both discovery operations resolve to the same Admin API call. GA4 exposes
+  // no standalone "list properties" tool: `accountSummaries.list` is the only
+  // endpoint that enumerates properties, and it nests them under each account.
+  // The previous `excluded: ['summary']` disqualified that very tool, so
+  // discovery could never succeed.
   'ga4.listAccounts': {
     operation: 'ga4.listAccounts',
     toolkit: TOOLKITS.analytics,
-    candidates: ['GOOGLEANALYTICS_LIST_ACCOUNTS', 'GOOGLE_ANALYTICS_LIST_ACCOUNTS'],
+    candidates: [
+      'GOOGLE_ANALYTICS_LIST_ACCOUNT_SUMMARIES',
+      'GOOGLEANALYTICS_LIST_ACCOUNTS',
+      'GOOGLE_ANALYTICS_LIST_ACCOUNTS',
+    ],
     required: ['account'],
-    preferred: ['list'],
-    excluded: ['summary', 'link'],
+    preferred: ['list', 'summar'],
+    excluded: ['link'],
     description: 'GA4 Admin API - discover accounts during onboarding',
   },
   'ga4.listProperties': {
     operation: 'ga4.listProperties',
     toolkit: TOOLKITS.analytics,
     candidates: [
+      'GOOGLE_ANALYTICS_LIST_ACCOUNT_SUMMARIES',
       'GOOGLEANALYTICS_LIST_PROPERTIES',
       'GOOGLE_ANALYTICS_LIST_PROPERTIES',
       'GOOGLEANALYTICS_ADMIN_LIST_PROPERTIES',
     ],
-    required: ['propert'],
-    preferred: ['list'],
+    required: ['account', 'propert'],
+    preferred: ['list', 'summar'],
     excluded: ['stream', 'link'],
+    matchAnyRequired: true,
     description: 'GA4 Admin API - discover properties during onboarding',
   },
   'crawl.scrape': {
@@ -260,7 +286,7 @@ export class ToolResolver {
       cause: `Searched the "${spec.toolkit}" toolkit and found no tool matching this operation.`,
       remediation:
         catalog.length === 0
-          ? `Connect the ${spec.toolkit} toolkit at https://app.composio.dev, then run /seo-connect.`
+          ? `Connect the ${spec.toolkit} toolkit at https://dashboard.composio.dev, then run /seo-connect.`
           : `The ${spec.toolkit} toolkit is connected but does not expose this action. Run \`seo-consultant doctor --refresh-tools\`; if it still fails, the provider may have removed the action.`,
     });
   }
@@ -304,7 +330,10 @@ export function discoverBestMatch(
     const slugLower = tool.slug.toLowerCase();
 
     if (spec.excluded.some((token) => slugLower.includes(token))) continue;
-    if (!spec.required.every((token) => haystack.includes(token))) continue;
+    const requiredMatched = spec.matchAnyRequired
+      ? spec.required.some((token) => haystack.includes(token))
+      : spec.required.every((token) => haystack.includes(token));
+    if (!requiredMatched) continue;
 
     let score = 1;
     for (const token of spec.preferred) {

@@ -120,7 +120,7 @@ export function requireApiMode(config: RuntimeConfig): string {
       cause:
         'Scheduled runs execute without a conversation, so they cannot use Claude‑driven MCP tool calls and need their own credential.',
       remediation:
-        'Add your Composio API key in Claude Code plugin settings (stored in your OS keychain), or export COMPOSIO_API_KEY for local runs. Get a key at https://app.composio.dev.',
+        'Add your Composio API key in Claude Code plugin settings (stored in your OS keychain), or export COMPOSIO_API_KEY for local runs. Get a key at https://dashboard.composio.dev.',
       stillWorks: [
         'Interactive analysis via /seo-audit, which uses Claude’s Composio MCP tools',
         'Re-running reports and dashboards from already-collected data',

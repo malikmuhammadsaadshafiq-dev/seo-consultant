@@ -81,7 +81,7 @@ export class ComposioClient {
         message: 'Composio is not configured.',
         cause: 'No API key is available to this process.',
         remediation:
-          'Add your Composio API key in Claude Code plugin settings, or export COMPOSIO_API_KEY. Get one at https://app.composio.dev.',
+          'Add your Composio API key in Claude Code plugin settings, or export COMPOSIO_API_KEY. Get one at https://dashboard.composio.dev.',
       });
     }
     return this.config.apiKey;
@@ -170,7 +170,7 @@ export class ComposioClient {
             ? 'The API key is missing, malformed, or has been revoked.'
             : 'The API key is valid but lacks permission for this resource.',
         remediation:
-          'Verify your Composio API key in Claude Code plugin settings, or generate a new one at https://app.composio.dev.',
+          'Verify your Composio API key in Claude Code plugin settings, or generate a new one at https://dashboard.composio.dev.',
       });
     }
     if (status === 404) {
@@ -196,7 +196,7 @@ export class ComposioClient {
       message: `Composio returned HTTP ${status} while ${context}.`,
       cause: detail || 'The provider did not explain the failure.',
       remediation:
-        'Retry once. If it persists, check the connection in https://app.composio.dev and re-authorize it.',
+        'Retry once. If it persists, check the connection in https://dashboard.composio.dev and re-authorize it.',
       retryable: status >= 500,
     });
   }
@@ -273,7 +273,7 @@ export class ComposioClient {
       message: `${toolSlug} failed.`,
       cause: message || 'Composio reported a failure without a message.',
       remediation:
-        'Retry once. If it persists, open the connection in https://app.composio.dev and re-authorize it.',
+        'Retry once. If it persists, open the connection in https://dashboard.composio.dev and re-authorize it.',
       retryable: true,
     });
   }

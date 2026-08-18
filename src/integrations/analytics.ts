@@ -144,6 +144,26 @@ function asArray(value: unknown): unknown[] {
   return Array.isArray(value) ? value : [];
 }
 
+/**
+ * Flatten GA4's property discovery response.
+ *
+ * `accountSummaries.list` is the only Admin API call that enumerates
+ * properties, and it nests them one level down:
+ *
+ *   { accountSummaries: [ { name: "accountSummaries/1",
+ *                           propertySummaries: [ { property: "properties/2" } ] } ] }
+ *
+ * Reading the outer array directly yields account records whose `name` is
+ * `accountSummaries/1`, which would surface as a bogus property id. When a
+ * response carries `propertySummaries`, those are the properties; otherwise the
+ * payload is already a flat list and is passed through unchanged.
+ */
+export function flattenPropertySummaries(raw: unknown): unknown[] {
+  const top = extractArray(isRecord(raw) && raw.accountSummaries ? raw.accountSummaries : raw);
+  const nested = top.filter(isRecord).flatMap((entry) => asArray(entry.propertySummaries));
+  return nested.length > 0 ? nested : top;
+}
+
 function toNumber(value: unknown): number {
   const parsed = typeof value === 'number' ? value : Number.parseFloat(String(value ?? 0));
   return Number.isFinite(parsed) ? parsed : 0;
@@ -263,7 +283,7 @@ export class AnalyticsProvider {
   async listProperties(): Promise<{ propertyId: string; displayName?: string }[]> {
     const slug = await this.resolver.resolve('ga4.listProperties');
     const result = await this.client.execute(slug, {});
-    const items = extractArray(result.data)
+    const items = flattenPropertySummaries(result.data)
       .filter(isRecord)
       .map((item) => {
         const name = String(item.name ?? item.property ?? '');

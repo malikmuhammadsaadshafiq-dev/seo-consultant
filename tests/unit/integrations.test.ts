@@ -9,6 +9,7 @@ import {
 } from '../../src/integrations/search-console.js';
 import {
   buildAnalyticsDataset,
+  flattenPropertySummaries,
   normalizeRunReport,
   readMetric,
 } from '../../src/integrations/analytics.js';
@@ -748,5 +749,95 @@ describe('Search Console provider', () => {
 
     const sites = await provider.listSites();
     expect(sites).toEqual([{ siteUrl: 'sc-domain:example.com', permissionLevel: 'siteOwner' }]);
+  });
+});
+
+// Payload shapes below were captured from a live Composio account rather than
+// invented, so a provider rename shows up here as a failing test.
+describe('GA4 property discovery', () => {
+  it('flattens properties out of the account-summaries envelope', () => {
+    const raw = {
+      accountSummaries: [
+        {
+          account: 'accounts/217095229',
+          displayName: 'Google Ads Account',
+          name: 'accountSummaries/217095229',
+          propertySummaries: [
+            {
+              property: 'properties/462757077',
+              displayName: 'wood-56621',
+              propertyType: 'PROPERTY_TYPE_ORDINARY',
+            },
+          ],
+        },
+        {
+          account: 'accounts/298912368',
+          name: 'accountSummaries/298912368',
+          propertySummaries: [
+            { property: 'properties/423252235', displayName: 'CodHolic' },
+            { property: 'properties/462267424', displayName: 'cattle-monitoring' },
+          ],
+        },
+      ],
+    };
+
+    expect(flattenPropertySummaries(raw)).toEqual([
+      {
+        property: 'properties/462757077',
+        displayName: 'wood-56621',
+        propertyType: 'PROPERTY_TYPE_ORDINARY',
+      },
+      { property: 'properties/423252235', displayName: 'CodHolic' },
+      { property: 'properties/462267424', displayName: 'cattle-monitoring' },
+    ]);
+  });
+
+  it('never mistakes an account summary for a property', () => {
+    const flattened = flattenPropertySummaries({
+      accountSummaries: [
+        { name: 'accountSummaries/217095229', propertySummaries: [{ property: 'properties/1' }] },
+      ],
+    });
+    expect(JSON.stringify(flattened)).not.toContain('accountSummaries/');
+  });
+
+  it('passes an already-flat property list through unchanged', () => {
+    const flat = [{ name: 'properties/9', displayName: 'Direct' }];
+    expect(flattenPropertySummaries(flat)).toEqual(flat);
+    expect(flattenPropertySummaries({ items: flat })).toEqual(flat);
+  });
+});
+
+describe('toolkit and operation slugs', () => {
+  it('uses the underscored toolkit slugs Composio actually publishes', () => {
+    expect(OPERATIONS['gsc.searchAnalytics'].toolkit).toBe('google_search_console');
+    expect(OPERATIONS['ga4.runReport'].toolkit).toBe('google_analytics');
+  });
+
+  it('resolves GA4 property discovery to the account-summaries tool', () => {
+    const catalog = [
+      { slug: 'GOOGLE_ANALYTICS_LIST_ACCOUNT_SUMMARIES', description: 'List account summaries' },
+      { slug: 'GOOGLE_ANALYTICS_GET_PROPERTY', description: 'Get a single property' },
+      { slug: 'GOOGLE_ANALYTICS_RUN_REPORT', description: 'Run a report' },
+    ];
+    expect(discoverBestMatch(OPERATIONS['ga4.listProperties'], catalog)).toBe(
+      'GOOGLE_ANALYTICS_LIST_ACCOUNT_SUMMARIES',
+    );
+    expect(discoverBestMatch(OPERATIONS['ga4.listAccounts'], catalog)).toBe(
+      'GOOGLE_ANALYTICS_LIST_ACCOUNT_SUMMARIES',
+    );
+  });
+
+  it('lists every live Search Console slug as a candidate', () => {
+    const live = [
+      'GOOGLE_SEARCH_CONSOLE_LIST_SITES',
+      'GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY',
+      'GOOGLE_SEARCH_CONSOLE_INSPECT_URL',
+      'GOOGLE_SEARCH_CONSOLE_LIST_SITEMAPS',
+    ];
+    const candidates = new Set(
+      Object.values(OPERATIONS).flatMap((spec) => spec.candidates as readonly string[]),
+    );
+    for (const slug of live) expect(candidates.has(slug)).toBe(true);
   });
 });

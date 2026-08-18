@@ -3,7 +3,7 @@
 Things that went wrong, and what they taught. Written down because the cost of
 rediscovering them is high and the trigger conditions are easy to forget.
 
-Each entry: **what happened**, *how it was caught*, *what to do differently*.
+Each entry: **what happened**, _how it was caught_, _what to do differently_.
 
 ---
 
@@ -17,15 +17,16 @@ namespace** — `mcp__3e5adb87-82a8-4125-88e3-a52f83003aa7__COMPOSIO_*` — with
 "composio" anywhere in the tool name. So:
 
 - `ToolSearch` for `+composio` → nothing (name filter, wrong assumption)
-- `claude mcp list` → nothing (lists Claude Code MCP servers, a *different*
+- `claude mcp list` → nothing (lists Claude Code MCP servers, a _different_
   registry from claude.ai connectors)
 - grepping `~/.claude.json`, `.mcp.json` → nothing (same reason)
 
 Three checks, all confidently wrong, all measuring the wrong surface.
 
 **Do differently:**
-- Never conclude "not installed" from a tool-*name* search. Namespaces can be
-  opaque. Search by *capability* and by the vendor's tool naming
+
+- Never conclude "not installed" from a tool-_name_ search. Namespaces can be
+  opaque. Search by _capability_ and by the vendor's tool naming
   (`GOOGLESEARCHCONSOLE_*`), not by vendor name.
 - When a user says they can see it and you cannot, assume **two different
   surfaces** before assuming they are mistaken. Ask what screen they are on.
@@ -58,7 +59,7 @@ Windows at line 200, here is the WSL path."
 detected"** after an MCP-mode run that never crawled the site. A clean bill of
 health from a check that never ran.
 
-**Root cause:** Capabilities were detected *before* collection, so they described
+**Root cause:** Capabilities were detected _before_ collection, so they described
 intent. The crawl never happened, but the capability report still claimed
 crawler coverage.
 
@@ -66,8 +67,8 @@ crawler coverage.
 actually arrive, applied in the orchestrator. Commands now say "Technical audit
 unavailable — the last run had no crawl data."
 
-**Do differently:** Any time output can be empty, ask whether empty means *we
-looked and found nothing* or *we never looked*. Those must never render the
+**Do differently:** Any time output can be empty, ask whether empty means _we
+looked and found nothing_ or _we never looked_. Those must never render the
 same. This is the single most dangerous class of bug in this product.
 
 ---
@@ -78,11 +79,11 @@ same. This is the single most dangerous class of bug in this product.
 scaffolding problems:
 
 1. Spoke grouping merged unrelated queries — positional "modifier" keys split
-   *running shoes for flat feet* from *best running shoes flat feet* while
-   merging *best running shoes* with *trail running shoes*. Replaced with
+   _running shoes for flat feet_ from _best running shoes flat feet_ while
+   merging _best running shoes_ with _trail running shoes_. Replaced with
    agglomerative token similarity at 0.55.
 2. Gap detection accepted any ranking page as "served". A general page ranking
-   18th does not *own* a sub-topic. Now requires a dedicated page.
+   18th does not _own_ a sub-topic. Now requires a dedicated page.
 3. `auditTechnical` with no crawl reported the entire site as orphaned — every
    page has zero recorded inbound links when nothing was crawled.
 4. Anchor variation exhausted its candidate pool and emitted the same anchor
@@ -90,7 +91,7 @@ scaffolding problems:
 5. Homepage flagged as orphaned. Nothing links "up" to `/`; it is never orphaned.
 6. Title drafter appended "2026" to a query already containing "2025".
 
-**Do differently:** Two more found only by *running* the thing (L3, L6). Tests
+**Do differently:** Two more found only by _running_ the thing (L3, L6). Tests
 and live execution catch different bug classes. Do both.
 
 ---
@@ -98,7 +99,7 @@ and live execution catch different bug classes. Do both.
 ## L5. Cannibalization winner: query-level performance, not page totals
 
 **What happened:** The consolidation recommendation picked the wrong URL. Scoring
-used the page's *total* revenue, so a high-revenue page won a conflict for a
+used the page's _total_ revenue, so a high-revenue page won a conflict for a
 query it barely ranked for.
 
 **Fix:** Query-level clicks dominate; commercial value enters only as a bounded
@@ -151,16 +152,16 @@ linters. Pick one owner per file.
 
 **What happened:** Several turns lost to an ambiguity worth naming explicitly.
 
-| | What it means | Where | Symptom when missing |
-|---|---|---|---|
-| Composio ↔ Google | OAuth broker holds the Google connection | Composio dashboard / auth link | `has_active_connection: false` |
-| Claude Code ↔ Composio | MCP server exposes the tools | connector settings or `claude mcp add` | no tools in the tool list |
+|                        | What it means                            | Where                                  | Symptom when missing           |
+| ---------------------- | ---------------------------------------- | -------------------------------------- | ------------------------------ |
+| Composio ↔ Google      | OAuth broker holds the Google connection | Composio dashboard / auth link         | `has_active_connection: false` |
+| Claude Code ↔ Composio | MCP server exposes the tools             | connector settings or `claude mcp add` | no tools in the tool list      |
 
 Both are required. They fail differently and are diagnosed differently. The user
 correctly guessed the first one was missing while everyone was debugging the
 second.
 
-**Do differently:** Ask *which* of the two is in question before diagnosing.
+**Do differently:** Ask _which_ of the two is in question before diagnosing.
 
 ---
 
@@ -168,7 +169,7 @@ second.
 
 **What happened:** Debugged MCP registration at length while the API key was
 invalid. Composio returned `APIKey_InvalidAPIKey` (401). Since the MCP server
-authenticates with the *same* key, no amount of registration work could have
+authenticates with the _same_ key, no amount of registration work could have
 succeeded.
 
 **Do differently:** One command, first:

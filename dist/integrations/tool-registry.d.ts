@@ -13,6 +13,11 @@
  *
  * `seo-consultant doctor --refresh-tools` clears the cache and re-discovers,
  * which is the documented fix whenever a provider call starts 404ing.
+ *
+ * The first candidate for each Google operation was verified against a live
+ * Composio account on 2026-08-18, so the common path resolves without a
+ * catalog lookup. The remaining candidates are kept as fallbacks in case
+ * Composio reverts to an older naming scheme.
  */
 import type { Logger } from '../core/logger.js';
 import type { ComposioClient, ComposioToolDescriptor } from './composio.js';

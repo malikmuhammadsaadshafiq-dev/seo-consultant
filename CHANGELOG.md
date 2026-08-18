@@ -5,6 +5,29 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] — 2026-08-18
+
+### Fixed
+
+- **A scheduled weekly run could never find its own workspace.**
+  `seo-consultant schedule` printed a bare `seo-consultant audit --weekly`
+  with no pinned `SEO_HOME`. An interactive session resolves its workspace
+  through `CLAUDE_PLUGIN_DATA`, which a cron entry or Task Scheduler action
+  never has, so the scheduled job silently fell back to a different, empty
+  `~/.seo-consultant` and failed with "no site configured" every week. The
+  printed command now pins `SEO_HOME` explicitly, in both a POSIX form (cron,
+  launchd) and a Windows form (Task Scheduler).
+- **Docs and the assisting skill pointed at the wrong scheduler.** They told
+  Claude to create the recurring job with "Claude Code's own scheduling
+  capability" — in practice a cloud routine, whose sandbox is fresh and empty
+  on every fire. That silently discards this plugin's entire reason for
+  existing: week-over-week comparison, resolved/overdue tracking, a calendar
+  that reconciles instead of regenerating. Local scheduling (cron / Task
+  Scheduler) is now the documented path, since it runs on the same machine as
+  the workspace it reads and writes.
+
+[1.1.1]: https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant/releases/tag/v1.1.1
+
 ## [1.1.0] — 2026-08-18
 
 ### Added

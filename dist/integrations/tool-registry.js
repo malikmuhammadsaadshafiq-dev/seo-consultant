@@ -13,6 +13,11 @@
  *
  * `seo-consultant doctor --refresh-tools` clears the cache and re-discovers,
  * which is the documented fix whenever a provider call starts 404ing.
+ *
+ * The first candidate for each Google operation was verified against a live
+ * Composio account on 2026-08-18, so the common path resolves without a
+ * catalog lookup. The remaining candidates are kept as fallbacks in case
+ * Composio reverts to an older naming scheme.
  */
 import { SeoError } from '../core/errors.js';
 /**
@@ -36,8 +41,8 @@ export const OPERATIONS = {
         operation: 'gsc.listSites',
         toolkit: TOOLKITS.searchConsole,
         candidates: [
-            'GOOGLESEARCHCONSOLE_LIST_SITES',
             'GOOGLE_SEARCH_CONSOLE_LIST_SITES',
+            'GOOGLESEARCHCONSOLE_LIST_SITES',
             'GOOGLESEARCHCONSOLE_SITES_LIST',
         ],
         required: ['site'],
@@ -49,9 +54,9 @@ export const OPERATIONS = {
         operation: 'gsc.searchAnalytics',
         toolkit: TOOLKITS.searchConsole,
         candidates: [
+            'GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY',
             'GOOGLESEARCHCONSOLE_QUERY_SEARCH_ANALYTICS',
             'GOOGLESEARCHCONSOLE_SEARCH_ANALYTICS_QUERY',
-            'GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY',
             'GOOGLESEARCHCONSOLE_GET_SEARCH_ANALYTICS',
         ],
         required: ['analytic'],
@@ -63,9 +68,9 @@ export const OPERATIONS = {
         operation: 'gsc.inspectUrl',
         toolkit: TOOLKITS.searchConsole,
         candidates: [
+            'GOOGLE_SEARCH_CONSOLE_INSPECT_URL',
             'GOOGLESEARCHCONSOLE_INSPECT_URL',
             'GOOGLESEARCHCONSOLE_URL_INSPECTION',
-            'GOOGLE_SEARCH_CONSOLE_INSPECT_URL',
         ],
         required: ['inspect'],
         preferred: ['url', 'index'],
@@ -89,8 +94,8 @@ export const OPERATIONS = {
         operation: 'ga4.runReport',
         toolkit: TOOLKITS.analytics,
         candidates: [
-            'GOOGLEANALYTICS_RUN_REPORT',
             'GOOGLE_ANALYTICS_RUN_REPORT',
+            'GOOGLEANALYTICS_RUN_REPORT',
             'GOOGLEANALYTICS_DATA_RUN_REPORT',
             'GOOGLEANALYTICS_BATCH_RUN_REPORTS',
         ],

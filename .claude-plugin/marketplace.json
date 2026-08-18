@@ -7,14 +7,14 @@
   },
   "metadata": {
     "description": "An autonomous SEO consultant that runs inside Claude Code.",
-    "version": "1.1.0"
+    "version": "1.1.1"
   },
   "plugins": [
     {
       "name": "seo-consultant",
       "source": "./",
       "description": "Turns your Google Search Console and GA4 data into prioritized, shippable SEO work every week, with a persistent content calendar, a live dashboard, and memory of what changed.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "category": "productivity",
       "keywords": ["seo", "search-console", "ga4", "analytics", "content-strategy"]
     }

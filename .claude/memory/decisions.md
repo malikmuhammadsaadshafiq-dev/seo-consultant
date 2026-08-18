@@ -4,7 +4,7 @@ Architectural and product decisions, with the reasoning and the alternatives
 rejected. If you are about to change something structural, read the relevant
 entry first — most of these look arbitrary until you know what they prevent.
 
-Format: **what was decided**, *why*, and *what was rejected*. Newest last.
+Format: **what was decided**, _why_, and _what was rejected_. Newest last.
 
 ---
 
@@ -18,7 +18,7 @@ quietly. The keyword tool reports 38,421 impressions while the content tool
 reports 37,900 because they requested slightly different ranges. The technical
 auditor calls something "critical" on a scale unrelated to the content
 planner's. The user cannot tell which number is right, so they stop trusting
-all of them. Skills that read the same object *cannot* disagree.
+all of them. Skills that read the same object _cannot_ disagree.
 
 **Rejected:** Per-skill data fetching (inconsistent numbers), a shared cache
 layer (same problem, later), per-skill priority scales (incomparable top-3).
@@ -33,7 +33,7 @@ no trailing slash, no query, no fragment. Everything normalizes to it.
 **Why:** The GSC↔GA4 join is the highest-value operation in the product and the
 easiest to get silently wrong. GSC reports absolute URLs, GA4 reports paths,
 crawlers report whatever the server served. Without one form the join produces
-*zero matches while looking entirely plausible* — every downstream insight would
+_zero matches while looking entirely plausible_ — every downstream insight would
 be confidently wrong.
 
 **Note:** Path case is deliberately preserved. Folding it would merge genuinely
@@ -60,7 +60,7 @@ instead of a charting library (also required by D6).
 
 **Decided:** API mode (CLI → Composio REST, needs a key) and MCP mode (Claude
 calls Composio tools, pipes raw JSON to `seo-consultant ingest`, no key). Both
-call the *same* `normalizeSearchAnalytics` / `normalizeRunReport`.
+call the _same_ `normalizeSearchAnalytics` / `normalizeRunReport`.
 
 **Why:** A scheduled run has no conversation from which to make MCP calls, so
 automation needs its own credential. But requiring a key just to try the tool
@@ -78,7 +78,7 @@ cannot drift apart.
 hardcoded slug renamed upstream fails at 8am Monday with an opaque 404.
 
 **Vindicated 2026-08-18:** First contact with a live account showed the
-first-choice slug was wrong in *all four* Google operations. Discovery would
+first-choice slug was wrong in _all four_ Google operations. Discovery would
 have recovered; the slugs are now corrected at source anyway. See
 `integrations.md`.
 
@@ -120,7 +120,7 @@ site without GA4. That is an artefact of the tooling, not a fact about the site.
 
 ## D9. Severity from traffic at risk, issues grouped by type
 
-**Decided:** Technical issues group by *type*, not URL. Severity scales with the
+**Decided:** Technical issues group by _type_, not URL. Severity scales with the
 organic traffic flowing through affected URLs.
 
 **Why:** "Missing meta description on 34 pages" is one ticket, not thirty-four.

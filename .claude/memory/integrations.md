@@ -12,14 +12,14 @@ still assumption. Do not silently promote ❓ to ✅.
 
 Both are required, they fail differently, and conflating them costs hours.
 
-| | What it does | Where configured | Failure symptom |
-|---|---|---|---|
-| **Composio ↔ Google** | Brokers OAuth, holds the Google connection | Composio dashboard, or an auth link from `COMPOSIO_MANAGE_CONNECTIONS` | `has_active_connection: false`; tools exist but refuse to execute |
-| **Claude Code ↔ Composio** | Exposes Composio's tools to Claude | claude.ai connector settings, or `claude mcp add` | No Composio tools in the tool list at all |
+|                            | What it does                               | Where configured                                                       | Failure symptom                                                   |
+| -------------------------- | ------------------------------------------ | ---------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| **Composio ↔ Google**      | Brokers OAuth, holds the Google connection | Composio dashboard, or an auth link from `COMPOSIO_MANAGE_CONNECTIONS` | `has_active_connection: false`; tools exist but refuse to execute |
+| **Claude Code ↔ Composio** | Exposes Composio's tools to Claude         | claude.ai connector settings, or `claude mcp add`                      | No Composio tools in the tool list at all                         |
 
 ---
 
-## Composio MCP is a *meta* interface ✅
+## Composio MCP is a _meta_ interface ✅
 
 Verified 2026-08-18. Composio's MCP server does **not** expose
 `GOOGLESEARCHCONSOLE_*` tools directly. It exposes seven meta-tools:
@@ -45,7 +45,7 @@ goes through `MULTI_EXECUTE_TOOL` with a `tool_slug`, then the raw response is
 saved and fed to `seo-consultant ingest`.
 
 **Namespace warning:** the server registers under an opaque UUID
-(`mcp__3e5adb87-…__COMPOSIO_*`). Searching tool *names* for "composio" finds
+(`mcp__3e5adb87-…__COMPOSIO_*`). Searching tool _names_ for "composio" finds
 nothing. See `lessons.md` L1.
 
 ---
@@ -55,14 +55,14 @@ nothing. See `lessons.md` L1.
 Measured 2026-08-18. These are now the first candidate in
 `src/integrations/tool-registry.ts`.
 
-| Operation | Correct slug | Previous wrong guess |
-|---|---|---|
-| List GSC properties | `GOOGLE_SEARCH_CONSOLE_LIST_SITES` | `GOOGLESEARCHCONSOLE_LIST_SITES` |
-| Search analytics | `GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY` | `GOOGLESEARCHCONSOLE_QUERY_SEARCH_ANALYTICS` |
-| URL inspection | `GOOGLE_SEARCH_CONSOLE_INSPECT_URL` | `GOOGLESEARCHCONSOLE_INSPECT_URL` |
-| List sitemaps | `GOOGLE_SEARCH_CONSOLE_LIST_SITEMAPS` | `GOOGLESEARCHCONSOLE_LIST_SITEMAPS` |
-| GA4 report | `GOOGLE_ANALYTICS_RUN_REPORT` | `GOOGLEANALYTICS_RUN_REPORT` |
-| GA4 property discovery | `GOOGLE_ANALYTICS_LIST_ACCOUNT_SUMMARIES` | `GOOGLEANALYTICS_LIST_PROPERTIES` |
+| Operation              | Correct slug                                   | Previous wrong guess                         |
+| ---------------------- | ---------------------------------------------- | -------------------------------------------- |
+| List GSC properties    | `GOOGLE_SEARCH_CONSOLE_LIST_SITES`             | `GOOGLESEARCHCONSOLE_LIST_SITES`             |
+| Search analytics       | `GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY` | `GOOGLESEARCHCONSOLE_QUERY_SEARCH_ANALYTICS` |
+| URL inspection         | `GOOGLE_SEARCH_CONSOLE_INSPECT_URL`            | `GOOGLESEARCHCONSOLE_INSPECT_URL`            |
+| List sitemaps          | `GOOGLE_SEARCH_CONSOLE_LIST_SITEMAPS`          | `GOOGLESEARCHCONSOLE_LIST_SITEMAPS`          |
+| GA4 report             | `GOOGLE_ANALYTICS_RUN_REPORT`                  | `GOOGLEANALYTICS_RUN_REPORT`                 |
+| GA4 property discovery | `GOOGLE_ANALYTICS_LIST_ACCOUNT_SUMMARIES`      | `GOOGLEANALYTICS_LIST_PROPERTIES`            |
 
 **Pattern:** underscores between words — `GOOGLE_SEARCH_CONSOLE_`, not
 `GOOGLESEARCHCONSOLE_`. The first guess was wrong in every case.
@@ -80,12 +80,19 @@ single property.
 
 - Base URL: `https://backend.composio.dev/api/v3` — **verified current**
 - Auth header: `x-api-key: <key>` — verified; Composio parses and looks up the key
-- `/api/v1/*` returns **410 Gone**: *"This endpoint is no longer available.
-  Please upgrade to v3 APIs."*
+- `/api/v1/*` returns **410 Gone**: _"This endpoint is no longer available.
+  Please upgrade to v3 APIs."_
 - Invalid key response:
   ```json
-  {"error":{"message":"Invalid API key: ck_**XXXX","code":801,
-            "slug":"APIKey_InvalidAPIKey","status":401,"request_id":"..."}}
+  {
+    "error": {
+      "message": "Invalid API key: ck_**XXXX",
+      "code": 801,
+      "slug": "APIKey_InvalidAPIKey",
+      "status": 401,
+      "request_id": "..."
+    }
+  }
   ```
   It masks and echoes the key, which confirms transmission. `request_id` is
   useful for Composio support.
@@ -115,34 +122,34 @@ toolkit's tools before `ACTIVE`.
 
 ## Search Console behaviours to respect
 
-| Fact | Consequence |
-|---|---|
-| Data lags 2–3 days | Every window offset by `GSC_LAG_DAYS = 3`; use `data_state: 'final'` |
-| `ctr` is a 0–1 ratio | Never average row CTR — recompute `total_clicks / total_impressions` |
-| Position is impression-weighted | Never take a plain mean of positions |
-| Long-tail queries are withheld | **Site totals come from the `page` dimension, not `query`** — summing queries understates traffic by 30%+ |
-| `rows` may be absent on success | Null-check before iterating; missing rows is valid no-data |
-| `keys` is positional | Order matches the requested `dimensions` array |
-| `row_limit` max 25,000 | Paginate with `start_row`; stop when returned rows < limit |
-| Property string must match exactly | `sc-domain:` prefix, protocol and trailing slash all matter |
-| ~16 month retention | Older ranges return zero rows, not an error |
+| Fact                               | Consequence                                                                                               |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Data lags 2–3 days                 | Every window offset by `GSC_LAG_DAYS = 3`; use `data_state: 'final'`                                      |
+| `ctr` is a 0–1 ratio               | Never average row CTR — recompute `total_clicks / total_impressions`                                      |
+| Position is impression-weighted    | Never take a plain mean of positions                                                                      |
+| Long-tail queries are withheld     | **Site totals come from the `page` dimension, not `query`** — summing queries understates traffic by 30%+ |
+| `rows` may be absent on success    | Null-check before iterating; missing rows is valid no-data                                                |
+| `keys` is positional               | Order matches the requested `dimensions` array                                                            |
+| `row_limit` max 25,000             | Paginate with `start_row`; stop when returned rows < limit                                                |
+| Property string must match exactly | `sc-domain:` prefix, protocol and trailing slash all matter                                               |
+| ~16 month retention                | Older ranges return zero rows, not an error                                                               |
 
 ---
 
 ## GA4 behaviours to respect
 
-| Fact | Consequence |
-|---|---|
-| `conversions` → `keyEvents` (2024 rename) | Properties reject the *other* name; try both, degrade per-metric |
-| `metricValues[].value` are **strings** | Cast using `metricHeaders[].type` |
-| `averageEngagementTime` is **not valid** | Use `userEngagementDuration` or `averageSessionDuration` |
-| `conversionRate` is **not valid** | Use `sessionConversionRate` / `userConversionRate` |
-| `exits` does not exist in GA4 | — |
-| `rowCount: 0` can be a legitimate success | Verify property/dates/filters before treating as error |
-| Dimension/metric compatibility is strict | `GOOGLE_ANALYTICS_CHECK_COMPATIBILITY` pre-validates; 400 INVALID_ARGUMENT otherwise |
-| Landing-page values can be empty strings | Treat as a real bucket, not a bug |
-| Max 9 dimensions, 10 metrics | Batch capped at 5 report definitions |
-| Data API ≠ Admin API | `RUN_REPORT` is reporting; `LIST_ACCOUNT_SUMMARIES` is discovery |
+| Fact                                      | Consequence                                                                          |
+| ----------------------------------------- | ------------------------------------------------------------------------------------ |
+| `conversions` → `keyEvents` (2024 rename) | Properties reject the _other_ name; try both, degrade per-metric                     |
+| `metricValues[].value` are **strings**    | Cast using `metricHeaders[].type`                                                    |
+| `averageEngagementTime` is **not valid**  | Use `userEngagementDuration` or `averageSessionDuration`                             |
+| `conversionRate` is **not valid**         | Use `sessionConversionRate` / `userConversionRate`                                   |
+| `exits` does not exist in GA4             | —                                                                                    |
+| `rowCount: 0` can be a legitimate success | Verify property/dates/filters before treating as error                               |
+| Dimension/metric compatibility is strict  | `GOOGLE_ANALYTICS_CHECK_COMPATIBILITY` pre-validates; 400 INVALID_ARGUMENT otherwise |
+| Landing-page values can be empty strings  | Treat as a real bucket, not a bug                                                    |
+| Max 9 dimensions, 10 metrics              | Batch capped at 5 report definitions                                                 |
+| Data API ≠ Admin API                      | `RUN_REPORT` is reporting; `LIST_ACCOUNT_SUMMARIES` is discovery                     |
 
 ---
 

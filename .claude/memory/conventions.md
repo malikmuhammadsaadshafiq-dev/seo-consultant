@@ -15,14 +15,14 @@ If you are changing code here, this is the shortest useful thing to read.
 Every SEO figure comes from a provider response or from arithmetic over one.
 Every record carries `Provenance` with a `confidence`:
 
-| Level | Meaning | How it must surface |
-|---|---|---|
-| `observed` | Straight from a provider API | Quoted plainly |
-| `derived` | Deterministic arithmetic over observed values | Quoted plainly |
-| `modeled` | Documented formula + stated assumptions | Labelled **modeled** |
-| `inferred` | A judgement call (intent, clustering) | Labelled as inferred |
+| Level      | Meaning                                       | How it must surface  |
+| ---------- | --------------------------------------------- | -------------------- |
+| `observed` | Straight from a provider API                  | Quoted plainly       |
+| `derived`  | Deterministic arithmetic over observed values | Quoted plainly       |
+| `modeled`  | Documented formula + stated assumptions       | Labelled **modeled** |
+| `inferred` | A judgement call (intent, clustering)         | Labelled as inferred |
 
-The label must survive into the report *and* the dashboard. If data is
+The label must survive into the report _and_ the dashboard. If data is
 unavailable, say so and name the fix. There is no acceptable fallback that
 estimates — a fabricated backlink profile is worse than none, because it looks
 actionable.
@@ -52,13 +52,13 @@ becomes incomparable. Add a factor to the engine instead.
 **The most dangerous bug class in this product.** "We looked and found nothing"
 and "we never looked" must never render the same way.
 
-Before shipping any code path that can produce an empty result, ask: *if the
-data source were absent, what would this print?* If the answer is a clean bill
+Before shipping any code path that can produce an empty result, ask: _if the
+data source were absent, what would this print?_ If the answer is a clean bill
 of health, it is a bug. Use `has(capabilities, …)` and say
 "unavailable — no crawl data" instead.
 
 `reconcileCapabilities()` downgrades any capability whose data did not arrive.
-Capabilities detected before collection describe *intent*, not reality.
+Capabilities detected before collection describe _intent_, not reality.
 
 ---
 
@@ -68,7 +68,7 @@ Identical inputs must produce byte-identical output.
 
 - No `Date.now()` / `new Date()` inside analysis functions — thread the run's
   `now` through.
-- IDs come from `stableId()`, built only from *identity* inputs (URL, query),
+- IDs come from `stableId()`, built only from _identity_ inputs (URL, query),
   never from metrics or timestamps. Week-over-week state tracking depends on it.
 - Tests assert `JSON.stringify(a) === JSON.stringify(b)`.
 - CI regenerates `examples/` and fails on any diff.
@@ -122,7 +122,7 @@ All three have tests. Do not remove them.
 1. Write the normalizer as a **pure exported function first.** It must accept the
    raw provider envelope, a Composio-wrapped envelope, and a bare array — the
    wrapping differs between REST, MCP and provider versions.
-2. Add the operation to `OPERATIONS` with candidate slugs *and* discovery
+2. Add the operation to `OPERATIONS` with candidate slugs _and_ discovery
    keywords. Never a single hardcoded slug. See `decisions.md` D5.
 3. Register the capability in `capabilities.ts` so it degrades cleanly.
 4. Test the normalizer against realistic malformed input.
@@ -148,7 +148,7 @@ A skill that does arithmetic in prose will drift from the code. Move it.
 - Comments explain **why**, not what. If it restates the code, delete it.
 - Non-obvious constants carry their justification (`SPOKE_SIMILARITY_THRESHOLD`
   documents why 0.55 and not 0.5).
-- Conventional commits. The message says the *effect*, not the file list.
+- Conventional commits. The message says the _effect_, not the file list.
 - `npm run validate` before every commit — typecheck, lint, format, tests,
   plugin validation. Same as CI.
 - `examples/` is generator-owned: never formatted, never hand-edited.

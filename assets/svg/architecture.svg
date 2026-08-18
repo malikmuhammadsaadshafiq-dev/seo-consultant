@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">SEO Consultant architecture</title>
+  <desc id="arch-desc">Claude Code drives the plugin, which calls one shared data layer through Composio. Provider data is normalized, compared against historical state, scored by a single prioritization engine, then rendered as actions, a report and a dashboard.</desc>
+  <style>
+    .box { fill: #FFFFFF; stroke: #D2D5DE; stroke-width: 1.5; rx: 10; }
+    .box-accent { fill: #EEF0FF; stroke: #4F46E5; stroke-width: 1.5; }
+    .box-muted { fill: #FBFBFD; stroke: #E4E6EC; stroke-width: 1.5; }
+    .lbl { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; font-size: 13.5px; font-weight: 600; fill: #14161C; }
+    .sub { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; font-size: 11px; fill: #838A99; }
+    .cap { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; font-size: 10.5px; font-weight: 700; fill: #838A99; letter-spacing: 0.9px; }
+    .flow { stroke: #A9AFBC; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#A9AFBC"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="620" fill="#F7F8FA"/>
+
+  <text x="40" y="34" class="cap">INTERFACE</text>
+  <rect x="40" y="44" width="820" height="52" class="box box-accent" rx="10"/>
+  <text x="60" y="68" class="lbl">Claude Code</text>
+  <text x="60" y="85" class="sub">11 slash commands · 9 skills · scheduled Monday routine</text>
+
+  <path class="flow" d="M450 96 L450 124"/>
+
+  <text x="40" y="150" class="cap">COLLECTION</text>
+  <rect x="40" y="160" width="820" height="86" class="box" rx="10"/>
+  <text x="60" y="184" class="lbl">Composio — authentication and integration</text>
+  <text x="60" y="201" class="sub">OAuth, token refresh and credential storage. No secrets ever reach this repository.</text>
+  <g class="sub">
+    <rect x="60" y="210" width="140" height="26" class="box-muted" rx="7"/><text x="130" y="227" text-anchor="middle">Search Console</text>
+    <rect x="212" y="210" width="120" height="26" class="box-muted" rx="7"/><text x="272" y="227" text-anchor="middle">GA4 Data API</text>
+    <rect x="344" y="210" width="140" height="26" class="box-muted" rx="7"/><text x="414" y="227" text-anchor="middle">Crawler (built-in)</text>
+    <rect x="496" y="210" width="150" height="26" class="box-muted" rx="7"/><text x="571" y="227" text-anchor="middle">Backlinks (optional)</text>
+    <rect x="658" y="210" width="182" height="26" class="box-muted" rx="7"/><text x="749" y="227" text-anchor="middle">PageSpeed (optional)</text>
+  </g>
+
+  <path class="flow" d="M450 246 L450 274"/>
+
+  <text x="40" y="300" class="cap">SHARED DATA LAYER</text>
+  <rect x="40" y="310" width="400" height="76" class="box" rx="10"/>
+  <text x="60" y="334" class="lbl">Normalization</text>
+  <text x="60" y="351" class="sub">One canonical URL form joins Search Console</text>
+  <text x="60" y="366" class="sub">to GA4. Every value carries its provenance.</text>
+
+  <rect x="460" y="310" width="400" height="76" class="box" rx="10"/>
+  <text x="480" y="334" class="lbl">Historical state</text>
+  <text x="480" y="351" class="sub">Weekly snapshots, an open-item ledger and the</text>
+  <text x="480" y="366" class="sub">persistent calendar. This is the memory.</text>
+
+  <path class="flow" d="M240 386 L240 414"/>
+  <path class="flow" d="M660 386 L660 414"/>
+
+  <text x="40" y="440" class="cap">INTELLIGENCE</text>
+  <rect x="40" y="450" width="820" height="72" class="box" rx="10"/>
+  <text x="60" y="474" class="lbl">8 skills · 1 prioritization engine · 1 health score</text>
+  <text x="60" y="491" class="sub">Page-2 · CTR gaps · clusters · calendar · technical · internal links · backlinks · reporting</text>
+  <text x="60" y="508" class="sub">Every finding is scored by the same weighted, auditable engine, so the rankings are comparable.</text>
+
+  <path class="flow" d="M450 522 L450 550"/>
+
+  <text x="40" y="576" class="cap">OUTPUT</text>
+  <g class="sub">
+    <rect x="40" y="560" width="196" height="42" class="box" rx="10"/>
+    <text x="138" y="580" text-anchor="middle" class="lbl">Shippable fixes</text>
+    <text x="138" y="595" text-anchor="middle">titles · briefs · dev tickets</text>
+
+    <rect x="248" y="560" width="196" height="42" class="box" rx="10"/>
+    <text x="346" y="580" text-anchor="middle" class="lbl">Content calendar</text>
+    <text x="346" y="595" text-anchor="middle">persistent · reconciled weekly</text>
+
+    <rect x="456" y="560" width="196" height="42" class="box" rx="10"/>
+    <text x="554" y="580" text-anchor="middle" class="lbl">Weekly report</text>
+    <text x="554" y="595" text-anchor="middle">top 3 priorities + evidence</text>
+
+    <rect x="664" y="560" width="196" height="42" class="box" rx="10"/>
+    <text x="762" y="580" text-anchor="middle" class="lbl">Live dashboard</text>
+    <text x="762" y="595" text-anchor="middle">self-contained HTML</text>
+  </g>
+</svg>

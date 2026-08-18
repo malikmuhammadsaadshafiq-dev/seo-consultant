@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="SEO Consultant - an autonomous SEO consultant that runs inside Claude Code">
+  <title>SEO Consultant</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0D12"/>
+      <stop offset="100%" stop-color="#171B24"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8B85F5"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B85F5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#8B85F5" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+
+  <!-- Subtle grid, echoing the dashboard's chart guides -->
+  <g stroke="#262B36" stroke-width="1" opacity="0.6">
+    <path d="M0 160H1280M0 320H1280M0 480H1280"/>
+    <path d="M160 0V640M320 0V640M480 0V640M800 0V640M960 0V640M1120 0V640"/>
+  </g>
+
+  <!-- An ascending trend, the product's whole promise in one line -->
+  <path d="M96 470 L256 440 L416 452 L576 392 L736 356 L896 268 L1056 224 L1184 156"
+        fill="none" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 470 L256 440 L416 452 L576 392 L736 356 L896 268 L1056 224 L1184 156 L1184 560 L96 560 Z"
+        fill="url(#fade)"/>
+  <g fill="#34D399">
+    <circle cx="896" cy="268" r="7"/><circle cx="1056" cy="224" r="7"/><circle cx="1184" cy="156" r="8"/>
+  </g>
+
+  <g transform="translate(96,88)">
+    <rect width="88" height="88" rx="22" fill="url(#accent)"/>
+    <circle cx="38.5" cy="38.5" r="18.5" fill="none" stroke="#0B0D12" stroke-width="5.5"/>
+    <path d="M29 43 L35.5 35.5 L41 40 L49 30" fill="none" stroke="#0B0D12" stroke-width="5.5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M53 53 L64.5 64.5" stroke="#0B0D12" stroke-width="6.5" stroke-linecap="round"/>
+  </g>
+
+  <text x="208" y="128" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"
+        font-size="56" font-weight="680" letter-spacing="-1.8" fill="#EEF0F5">SEO Consultant</text>
+  <text x="208" y="166" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"
+        font-size="19" font-weight="600" letter-spacing="2.6" fill="#8B85F5">FOR CLAUDE CODE</text>
+
+  <text x="96" y="262" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"
+        font-size="34" font-weight="500" letter-spacing="-0.7" fill="#A8B0C0">Your Search Console and GA4 data,</text>
+  <text x="96" y="308" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"
+        font-size="34" font-weight="500" letter-spacing="-0.7" fill="#A8B0C0">turned into work you can ship this week.</text>
+
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="17" font-weight="600">
+    <g transform="translate(96,360)">
+      <rect width="188" height="44" rx="22" fill="#14171F" stroke="#333947"/>
+      <text x="94" y="28" text-anchor="middle" fill="#A8B0C0">Search Console</text>
+    </g>
+    <g transform="translate(300,360)">
+      <rect width="112" height="44" rx="22" fill="#14171F" stroke="#333947"/>
+      <text x="56" y="28" text-anchor="middle" fill="#A8B0C0">GA4</text>
+    </g>
+    <g transform="translate(428,360)">
+      <rect width="168" height="44" rx="22" fill="#14171F" stroke="#333947"/>
+      <text x="84" y="28" text-anchor="middle" fill="#A8B0C0">8 SEO skills</text>
+    </g>
+    <g transform="translate(612,360)">
+      <rect width="214" height="44" rx="22" fill="#14171F" stroke="#333947"/>
+      <text x="107" y="28" text-anchor="middle" fill="#A8B0C0">Every Monday, 8am</text>
+    </g>
+  </g>
+</svg>

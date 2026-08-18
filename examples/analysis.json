@@ -1,0 +1,3494 @@
+{
+  "siteId": "stridelabs",
+  "siteUrl": "https://stridelabs.example",
+  "mode": "weekly",
+  "window": {
+    "current": {
+      "start": "2025-03-10",
+      "end": "2025-03-16"
+    },
+    "previous": {
+      "start": "2025-03-03",
+      "end": "2025-03-09"
+    },
+    "label": "last complete week vs the week before"
+  },
+  "generatedAt": "2025-03-17T08:00:00.000Z",
+  "health": {
+    "score": 63.8,
+    "previousScore": 62.2,
+    "delta": 1.6,
+    "grade": "fair",
+    "categories": [
+      {
+        "id": "technical",
+        "label": "Technical SEO",
+        "score": 78,
+        "weight": 0.2391,
+        "previousScore": 74.3,
+        "measured": true,
+        "explanation": "10 technical issues detected (0 critical, 1 high), weighted by the organic traffic each one puts at risk.",
+        "inputs": [
+          {
+            "label": "Total issues",
+            "value": 10,
+            "source": "derived",
+            "confidence": "derived"
+          },
+          {
+            "label": "Critical issues",
+            "value": 0,
+            "source": "derived",
+            "confidence": "derived"
+          },
+          {
+            "label": "High-severity issues",
+            "value": 1,
+            "source": "derived",
+            "confidence": "derived"
+          },
+          {
+            "label": "Clicks on affected URLs",
+            "value": "4.5K",
+            "source": "derived",
+            "confidence": "derived"
+          }
+        ]
+      },
+      {
+        "id": "content",
+        "label": "Content",
+        "score": 62,
+        "weight": 0.2174,
+        "previousScore": 62,
+        "measured": true,
+        "explanation": "3 unserved topic gaps, 1 cannibalization conflict, 2 thin pages.",
+        "inputs": [
+          {
+            "label": "Content gaps",
+            "value": 3,
+            "source": "derived",
+            "confidence": "derived"
+          },
+          {
+            "label": "Cannibalization conflicts",
+            "value": 1,
+            "source": "derived",
+            "confidence": "derived"
+          },
+          {
+            "label": "Thin pages (<300 words with traffic)",
+            "value": 2,
+            "source": "derived",
+            "confidence": "derived"
+          }
+        ]
+      },
+      {
+        "id": "visibility",
+        "label": "Organic visibility",
+        "score": 35.3,
+        "weight": 0.2391,
+        "previousScore": 35.3,
+        "measured": true,
+        "explanation": "22% of impressions rank on page 1, 78% on page 2.",
+        "inputs": [
+          {
+            "label": "Impressions in positions 1-3",
+            "value": "1.8K",
+            "source": "gsc",
+            "confidence": "observed"
+          },
+          {
+            "label": "Impressions in positions 4-10",
+            "value": "33.9K",
+            "source": "gsc",
+            "confidence": "observed"
+          },
+          {
+            "label": "Impressions in positions 11-20",
+            "value": "125.3K",
+            "source": "gsc",
+            "confidence": "observed"
+          }
+        ]
+      },
+      {
+        "id": "ctr",
+        "label": "Click-through rate",
+        "score": 90.5,
+        "weight": 0.1739,
+        "previousScore": 86.2,
+        "measured": true,
+        "explanation": "Pages earn 121% of the clicks their positions should produce. 2 pages are materially under-performing.",
+        "inputs": [
+          {
+            "label": "Actual clicks",
+            "value": "6K",
+            "source": "gsc",
+            "confidence": "observed"
+          },
+          {
+            "label": "Expected clicks at these positions",
+            "value": "4.9K",
+            "source": "derived",
+            "confidence": "modeled"
+          },
+          {
+            "label": "Under-performing pages",
+            "value": 2,
+            "source": "derived",
+            "confidence": "derived"
+          }
+        ]
+      },
+      {
+        "id": "internal-linking",
+        "label": "Internal linking",
+        "score": 57.5,
+        "weight": 0.1304,
+        "previousScore": 57.5,
+        "measured": true,
+        "explanation": "4 orphan-like pages, and 1 of 2 commercial pages have fewer than 3 internal links pointing at them.",
+        "inputs": [
+          {
+            "label": "Orphan-like pages",
+            "value": 4,
+            "source": "derived",
+            "confidence": "derived"
+          },
+          {
+            "label": "Under-linked commercial pages",
+            "value": 1,
+            "source": "derived",
+            "confidence": "derived"
+          },
+          {
+            "label": "Commercial pages found",
+            "value": 2,
+            "source": "derived",
+            "confidence": "derived"
+          }
+        ]
+      },
+      {
+        "id": "performance",
+        "label": "Page performance",
+        "score": 0,
+        "weight": 0,
+        "previousScore": null,
+        "measured": false,
+        "explanation": "Not measured — no page performance data was collected.",
+        "inputs": []
+      }
+    ],
+    "methodology": "Each category is scored 0-100 from observed data, then combined using the weights shown. Categories that cannot be measured (because a data source is not connected) are excluded, and their weight is redistributed proportionally across the remaining categories, so the score always reflects what is actually known about this site rather than what is missing.",
+    "computedAt": "2026-08-18T03:05:47.906Z"
+  },
+  "performance": {
+    "clicks": {
+      "current": 5956,
+      "previous": 4824,
+      "delta": 1132,
+      "deltaPct": 23.5
+    },
+    "impressions": {
+      "current": 161036,
+      "previous": 161036,
+      "delta": 0,
+      "deltaPct": 0
+    },
+    "ctr": {
+      "current": 0.04,
+      "previous": 0.03,
+      "delta": 0.01,
+      "deltaPct": 23.5
+    },
+    "position": {
+      "current": 9.68,
+      "previous": 12.34,
+      "delta": -2.66,
+      "deltaPct": -21.5
+    },
+    "currency": "USD",
+    "sessions": {
+      "current": 4182,
+      "previous": 4182,
+      "delta": 0,
+      "deltaPct": 0
+    },
+    "engagementRate": {
+      "current": 0.57,
+      "previous": 0.57,
+      "delta": 0,
+      "deltaPct": 0
+    },
+    "conversions": {
+      "current": 183,
+      "previous": 183,
+      "delta": 0,
+      "deltaPct": 0
+    },
+    "revenue": {
+      "current": 30055,
+      "previous": 30055,
+      "delta": 0,
+      "deltaPct": 0
+    }
+  },
+  "opportunities": [
+    {
+      "id": "p2_ebb94c77af15",
+      "kind": "page-two-keyword",
+      "title": "\"best running shoes 2025\" is on page 2 at position 13.1",
+      "summary": "14.2K impressions are already reaching this page. Moving from position 13.1 to page 1 is modeled at +730 clicks/month.",
+      "url": "/blog/best-running-shoes",
+      "query": "best running shoes 2025",
+      "priority": {
+        "priority": "high",
+        "score": 89.7,
+        "factors": [
+          {
+            "name": "Opportunity size",
+            "score": 1,
+            "weight": 0.26,
+            "explanation": "14.2K impressions in the period"
+          },
+          {
+            "name": "Ranking proximity",
+            "score": 0.9760904721403703,
+            "weight": 0.22,
+            "explanation": "ranking 13.1 on page 2, one step from page 1"
+          },
+          {
+            "name": "Commercial intent",
+            "score": 0.8,
+            "weight": 0.14,
+            "explanation": "commercial intent"
+          },
+          {
+            "name": "Revenue value",
+            "score": 1,
+            "weight": 0.14,
+            "explanation": "modeled 2.6K incremental monthly revenue"
+          },
+          {
+            "name": "Conversion value",
+            "score": 0.6279999999999999,
+            "weight": 0.08,
+            "explanation": "the affected page converts at 3.14%"
+          },
+          {
+            "name": "Implementation effort",
+            "score": 0.5,
+            "weight": 0.06,
+            "explanation": "medium effort to implement"
+          }
+        ],
+        "rationale": "Scored 89.7/100, driven by 14.2K impressions in the period, ranking 13.1 on page 2, one step from page 1 and modeled 2.6K incremental monthly revenue.",
+        "effort": "medium",
+        "estimatedMonthlyClicks": 730,
+        "estimatedMonthlyRevenue": 2604
+      },
+      "evidence": [
+        {
+          "label": "Average position",
+          "value": 13.1,
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Impressions",
+          "value": "14.2K",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Clicks",
+          "value": "412",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "CTR",
+          "value": "2.9%",
+          "source": "gsc",
+          "confidence": "derived"
+        },
+        {
+          "label": "Modeled monthly clicks if it reaches position 6",
+          "value": "+730",
+          "source": "derived",
+          "confidence": "modeled"
+        },
+        {
+          "label": "Organic sessions on this page",
+          "value": "1.2K",
+          "source": "ga4",
+          "confidence": "observed"
+        },
+        {
+          "label": "Modeled monthly revenue",
+          "value": "2.6K USD",
+          "source": "derived",
+          "confidence": "modeled"
+        }
+      ],
+      "state": "unchanged",
+      "firstSeen": "2025-03-10T08:00:00.000Z",
+      "lastSeen": "2025-03-17T08:00:00.000Z",
+      "action": {
+        "type": "page-optimization",
+        "optimization": {
+          "url": "/blog/best-running-shoes",
+          "currentTitle": "The Best Running Shoes of 2025: Our Complete Guide to Every Category and Terrain",
+          "suggestedTitle": "Best Running Shoes 2025: Tested & Compared",
+          "currentH1": "The Best Running Shoes of 2025",
+          "suggestedH1": "Best Running Shoes 2025",
+          "suggestedMetaDescription": "Compare the best options for best running shoes 2025, including best running shoes. Updated with real data.",
+          "headingsToAdd": [
+            "Best Running Shoes",
+            "Running Shoes for Flat Feet",
+            "Top Rated Running Shoes",
+            "Best Running Shoes Flat Feet"
+          ],
+          "contentGaps": [
+            "\"running shoes for flat feet\" — 12.4K impressions, position 13.8, not addressed by the current heading structure",
+            "\"top rated running shoes\" — 9.1K impressions, position 10.4, not addressed by the current heading structure",
+            "\"best running shoes flat feet\" — 6.8K impressions, position 13.5, not addressed by the current heading structure",
+            "\"flat feet running shoes support\" — 5.2K impressions, position 15, not addressed by the current heading structure",
+            "\"running shoe size guide\" — 4.2K impressions, position 19.7, not addressed by the current heading structure"
+          ],
+          "internalLinksToAdd": [
+            {
+              "sourceUrl": "/blog/best-running-shoes",
+              "targetUrl": "/products/running-shoes",
+              "anchorText": "running shoes",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "running shoes generated 18.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            },
+            {
+              "sourceUrl": "/blog/best-running-shoes",
+              "targetUrl": "/products/trail-runners",
+              "anchorText": "trail runners",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "trail runners generated 3.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            }
+          ],
+          "ctaRecommendation": "Add a prominent CTA above the fold linking to /products/running-shoes, and repeat it after the comparison section.",
+          "targetQueries": [
+            "best running shoes 2025",
+            "best running shoes",
+            "running shoes for flat feet",
+            "top rated running shoes",
+            "best running shoes flat feet",
+            "flat feet running shoes support"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p2_8596625a9473",
+      "kind": "page-two-keyword",
+      "title": "\"best trail running shoes\" is on page 2 at position 11.8",
+      "summary": "6.2K impressions are already reaching this page. Moving from position 11.8 to page 1 is modeled at +421 clicks/month.",
+      "url": "/blog/trail-running-guide",
+      "query": "best trail running shoes",
+      "priority": {
+        "priority": "high",
+        "score": 87.5,
+        "factors": [
+          {
+            "name": "Opportunity size",
+            "score": 0.9481051394306415,
+            "weight": 0.26,
+            "explanation": "6.2K impressions in the period"
+          },
+          {
+            "name": "Ranking proximity",
+            "score": 0.9992003199146837,
+            "weight": 0.22,
+            "explanation": "ranking 11.8 on page 2, one step from page 1"
+          },
+          {
+            "name": "Commercial intent",
+            "score": 0.8,
+            "weight": 0.14,
+            "explanation": "commercial intent"
+          },
+          {
+            "name": "Revenue value",
+            "score": 0.9531059174930191,
+            "weight": 0.14,
+            "explanation": "modeled 1.4K incremental monthly revenue"
+          },
+          {
+            "name": "Conversion value",
+            "score": 0.568,
+            "weight": 0.08,
+            "explanation": "the affected page converts at 2.84%"
+          },
+          {
+            "name": "Implementation effort",
+            "score": 0.5,
+            "weight": 0.06,
+            "explanation": "medium effort to implement"
+          }
+        ],
+        "rationale": "Scored 87.5/100, driven by 6.2K impressions in the period, ranking 11.8 on page 2, one step from page 1 and modeled 1.4K incremental monthly revenue.",
+        "effort": "medium",
+        "estimatedMonthlyClicks": 421,
+        "estimatedMonthlyRevenue": 1400
+      },
+      "evidence": [
+        {
+          "label": "Average position",
+          "value": 11.8,
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Impressions",
+          "value": "6.2K",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Clicks",
+          "value": "156",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "CTR",
+          "value": "2.52%",
+          "source": "gsc",
+          "confidence": "derived"
+        },
+        {
+          "label": "Modeled monthly clicks if it reaches position 6",
+          "value": "+421",
+          "source": "derived",
+          "confidence": "modeled"
+        },
+        {
+          "label": "Organic sessions on this page",
+          "value": "388",
+          "source": "ga4",
+          "confidence": "observed"
+        },
+        {
+          "label": "Modeled monthly revenue",
+          "value": "1.4K USD",
+          "source": "derived",
+          "confidence": "modeled"
+        }
+      ],
+      "state": "unchanged",
+      "firstSeen": "2025-03-10T08:00:00.000Z",
+      "lastSeen": "2025-03-17T08:00:00.000Z",
+      "action": {
+        "type": "page-optimization",
+        "optimization": {
+          "url": "/blog/trail-running-guide",
+          "currentTitle": "Trail Running Guide",
+          "suggestedTitle": "Best Trail Running Shoes: Tested & Compared (2026)",
+          "currentH1": "Trail Running Guide",
+          "suggestedH1": "Best Trail Running Shoes",
+          "suggestedMetaDescription": "Compare the best options for best trail running shoes, including trail running shoes. Updated with real data.",
+          "headingsToAdd": [
+            "Trail Running Shoes",
+            "Trail Running Shoes Waterproof"
+          ],
+          "contentGaps": [
+            "\"trail running shoes\" — 8.9K impressions, position 9.4, not addressed by the current heading structure",
+            "\"trail running shoes waterproof\" — 3.1K impressions, position 21.5, not addressed by the current heading structure"
+          ],
+          "internalLinksToAdd": [
+            {
+              "sourceUrl": "/blog/trail-running-guide",
+              "targetUrl": "/products/running-shoes",
+              "anchorText": "running shoes",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "running shoes generated 18.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            },
+            {
+              "sourceUrl": "/blog/trail-running-guide",
+              "targetUrl": "/products/trail-runners",
+              "anchorText": "trail runners",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "trail runners generated 3.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            }
+          ],
+          "ctaRecommendation": "Add a prominent CTA above the fold linking to /products/running-shoes, and repeat it after the comparison section.",
+          "targetQueries": [
+            "best trail running shoes",
+            "trail running shoes",
+            "trail running shoes waterproof"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p2_da23af7bb3e7",
+      "kind": "page-two-keyword",
+      "title": "\"running shoe reviews\" is on page 2 at position 11.2",
+      "summary": "7.4K impressions are already reaching this page. Moving from position 11.2 to page 1 is modeled at +923 clicks/month.",
+      "url": "/blog/running-shoe-reviews",
+      "query": "running shoe reviews",
+      "priority": {
+        "priority": "high",
+        "score": 87.1,
+        "factors": [
+          {
+            "name": "Opportunity size",
+            "score": 0.9673120991197643,
+            "weight": 0.26,
+            "explanation": "7.4K impressions in the period"
+          },
+          {
+            "name": "Ranking proximity",
+            "score": 0.9872815715902905,
+            "weight": 0.22,
+            "explanation": "ranking 11.2 on page 2, one step from page 1"
+          },
+          {
+            "name": "Commercial intent",
+            "score": 0.8,
+            "weight": 0.14,
+            "explanation": "commercial intent"
+          },
+          {
+            "name": "Revenue value",
+            "score": 1,
+            "weight": 0.14,
+            "explanation": "modeled 2K incremental monthly revenue"
+          },
+          {
+            "name": "Conversion value",
+            "score": 0.416,
+            "weight": 0.08,
+            "explanation": "the affected page converts at 2.08%"
+          },
+          {
+            "name": "Implementation effort",
+            "score": 0.5,
+            "weight": 0.06,
+            "explanation": "medium effort to implement"
+          }
+        ],
+        "rationale": "Scored 87.1/100, driven by 7.4K impressions in the period, ranking 11.2 on page 2, one step from page 1 and modeled 2K incremental monthly revenue.",
+        "effort": "medium",
+        "estimatedMonthlyClicks": 923,
+        "estimatedMonthlyRevenue": 2019
+      },
+      "evidence": [
+        {
+          "label": "Average position",
+          "value": 11.2,
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Impressions",
+          "value": "7.4K",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Clicks",
+          "value": "88",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "CTR",
+          "value": "1.19%",
+          "source": "gsc",
+          "confidence": "derived"
+        },
+        {
+          "label": "Modeled monthly clicks if it reaches position 6",
+          "value": "+923",
+          "source": "derived",
+          "confidence": "modeled"
+        },
+        {
+          "label": "Organic sessions on this page",
+          "value": "96",
+          "source": "ga4",
+          "confidence": "observed"
+        },
+        {
+          "label": "Modeled monthly revenue",
+          "value": "2K USD",
+          "source": "derived",
+          "confidence": "modeled"
+        }
+      ],
+      "state": "unchanged",
+      "firstSeen": "2025-03-10T08:00:00.000Z",
+      "lastSeen": "2025-03-17T08:00:00.000Z",
+      "action": {
+        "type": "page-optimization",
+        "optimization": {
+          "url": "/blog/running-shoe-reviews",
+          "currentTitle": "Running Shoe Reviews",
+          "suggestedTitle": "Running Shoe Reviews: Tested & Compared (2026)",
+          "currentH1": "Running Shoe Reviews",
+          "suggestedH1": "Running Shoe Reviews",
+          "suggestedMetaDescription": "Compare the best options for running shoe reviews. Updated with real data.",
+          "headingsToAdd": [],
+          "contentGaps": [],
+          "internalLinksToAdd": [
+            {
+              "sourceUrl": "/blog/running-shoe-reviews",
+              "targetUrl": "/products/running-shoes",
+              "anchorText": "running shoes",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "running shoes generated 18.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            },
+            {
+              "sourceUrl": "/blog/running-shoe-reviews",
+              "targetUrl": "/products/trail-runners",
+              "anchorText": "trail runners",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "trail runners generated 3.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            }
+          ],
+          "ctaRecommendation": "Add a prominent CTA above the fold linking to /products/running-shoes, and repeat it after the comparison section.",
+          "targetQueries": [
+            "running shoe reviews"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p2_e604a71ed1eb",
+      "kind": "page-two-keyword",
+      "title": "\"top rated running shoes\" is on page 2 at position 14.8",
+      "summary": "9.1K impressions are already reaching this page. Moving from position 14.8 to page 1 is modeled at +708 clicks/month.",
+      "url": "/blog/best-running-shoes",
+      "query": "top rated running shoes",
+      "priority": {
+        "priority": "high",
+        "score": 86.4,
+        "factors": [
+          {
+            "name": "Opportunity size",
+            "score": 0.9898092413527434,
+            "weight": 0.26,
+            "explanation": "9.1K impressions in the period"
+          },
+          {
+            "name": "Ranking proximity",
+            "score": 0.8548750167246694,
+            "weight": 0.22,
+            "explanation": "ranking 14.8 on page 2, one step from page 1"
+          },
+          {
+            "name": "Commercial intent",
+            "score": 0.8,
+            "weight": 0.14,
+            "explanation": "commercial intent"
+          },
+          {
+            "name": "Revenue value",
+            "score": 1,
+            "weight": 0.14,
+            "explanation": "modeled 2.5K incremental monthly revenue"
+          },
+          {
+            "name": "Conversion value",
+            "score": 0.6279999999999999,
+            "weight": 0.08,
+            "explanation": "the affected page converts at 3.14%"
+          },
+          {
+            "name": "Implementation effort",
+            "score": 0.5,
+            "weight": 0.06,
+            "explanation": "medium effort to implement"
+          }
+        ],
+        "rationale": "Scored 86.4/100, driven by 9.1K impressions in the period, ranking 14.8 on page 2, one step from page 1 and modeled 2.5K incremental monthly revenue.",
+        "effort": "medium",
+        "estimatedMonthlyClicks": 708,
+        "estimatedMonthlyRevenue": 2526
+      },
+      "evidence": [
+        {
+          "label": "Average position",
+          "value": 14.8,
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Impressions",
+          "value": "9.1K",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Clicks",
+          "value": "208",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "CTR",
+          "value": "2.28%",
+          "source": "gsc",
+          "confidence": "derived"
+        },
+        {
+          "label": "Modeled monthly clicks if it reaches position 6",
+          "value": "+708",
+          "source": "derived",
+          "confidence": "modeled"
+        },
+        {
+          "label": "Organic sessions on this page",
+          "value": "1.2K",
+          "source": "ga4",
+          "confidence": "observed"
+        },
+        {
+          "label": "Modeled monthly revenue",
+          "value": "2.5K USD",
+          "source": "derived",
+          "confidence": "modeled"
+        }
+      ],
+      "state": "unchanged",
+      "firstSeen": "2025-03-10T08:00:00.000Z",
+      "lastSeen": "2025-03-17T08:00:00.000Z",
+      "action": {
+        "type": "page-optimization",
+        "optimization": {
+          "url": "/blog/best-running-shoes",
+          "currentTitle": "The Best Running Shoes of 2025: Our Complete Guide to Every Category and Terrain",
+          "suggestedTitle": "Top Rated Running Shoes: Tested & Compared (2026)",
+          "currentH1": "The Best Running Shoes of 2025",
+          "suggestedH1": "Top Rated Running Shoes",
+          "suggestedMetaDescription": "Compare the best options for top rated running shoes, including best running shoes. Updated with real data.",
+          "headingsToAdd": [
+            "Best Running Shoes",
+            "Best Running Shoes 2025",
+            "Running Shoes for Flat Feet",
+            "Best Running Shoes Flat Feet"
+          ],
+          "contentGaps": [
+            "\"running shoes for flat feet\" — 12.4K impressions, position 13.8, not addressed by the current heading structure",
+            "\"best running shoes flat feet\" — 6.8K impressions, position 13.5, not addressed by the current heading structure",
+            "\"flat feet running shoes support\" — 5.2K impressions, position 15, not addressed by the current heading structure",
+            "\"running shoe size guide\" — 4.2K impressions, position 19.7, not addressed by the current heading structure",
+            "\"running shoe reviews\" — 3.9K impressions, position 9.4, not addressed by the current heading structure"
+          ],
+          "internalLinksToAdd": [
+            {
+              "sourceUrl": "/blog/best-running-shoes",
+              "targetUrl": "/products/running-shoes",
+              "anchorText": "running shoes",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "running shoes generated 18.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            },
+            {
+              "sourceUrl": "/blog/best-running-shoes",
+              "targetUrl": "/products/trail-runners",
+              "anchorText": "trail runners",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "trail runners generated 3.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            }
+          ],
+          "ctaRecommendation": "Add a prominent CTA above the fold linking to /products/running-shoes, and repeat it after the comparison section.",
+          "targetQueries": [
+            "top rated running shoes",
+            "best running shoes",
+            "best running shoes 2025",
+            "running shoes for flat feet",
+            "best running shoes flat feet",
+            "flat feet running shoes support"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p2_b3dc23c650f4",
+      "kind": "page-two-keyword",
+      "title": "\"best running shoes flat feet\" is on page 2 at position 17.9",
+      "summary": "6.8K impressions are already reaching this page. Moving from position 17.9 to page 1 is modeled at +1.1K clicks/month.",
+      "url": "/blog/best-running-shoes",
+      "query": "best running shoes flat feet",
+      "priority": {
+        "priority": "high",
+        "score": 76.8,
+        "factors": [
+          {
+            "name": "Opportunity size",
+            "score": 0.9581327914370438,
+            "weight": 0.26,
+            "explanation": "6.8K impressions in the period"
+          },
+          {
+            "name": "Ranking proximity",
+            "score": 0.4984759178374662,
+            "weight": 0.22,
+            "explanation": "ranking 17.9 on page 2, one step from page 1"
+          },
+          {
+            "name": "Commercial intent",
+            "score": 0.8,
+            "weight": 0.14,
+            "explanation": "commercial intent"
+          },
+          {
+            "name": "Revenue value",
+            "score": 1,
+            "weight": 0.14,
+            "explanation": "modeled 3.9K incremental monthly revenue"
+          },
+          {
+            "name": "Conversion value",
+            "score": 0.6279999999999999,
+            "weight": 0.08,
+            "explanation": "the affected page converts at 3.14%"
+          },
+          {
+            "name": "Implementation effort",
+            "score": 0.5,
+            "weight": 0.06,
+            "explanation": "medium effort to implement"
+          }
+        ],
+        "rationale": "Scored 76.8/100, driven by 6.8K impressions in the period, modeled 3.9K incremental monthly revenue and commercial intent.",
+        "effort": "medium",
+        "estimatedMonthlyClicks": 1092,
+        "estimatedMonthlyRevenue": 3896
+      },
+      "evidence": [
+        {
+          "label": "Average position",
+          "value": 17.9,
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Impressions",
+          "value": "6.8K",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Clicks",
+          "value": "24",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "CTR",
+          "value": "0.35%",
+          "source": "gsc",
+          "confidence": "derived"
+        },
+        {
+          "label": "Modeled monthly clicks if it reaches position 6",
+          "value": "+1.1K",
+          "source": "derived",
+          "confidence": "modeled"
+        },
+        {
+          "label": "Organic sessions on this page",
+          "value": "1.2K",
+          "source": "ga4",
+          "confidence": "observed"
+        },
+        {
+          "label": "Modeled monthly revenue",
+          "value": "3.9K USD",
+          "source": "derived",
+          "confidence": "modeled"
+        }
+      ],
+      "state": "unchanged",
+      "firstSeen": "2025-03-10T08:00:00.000Z",
+      "lastSeen": "2025-03-17T08:00:00.000Z",
+      "action": {
+        "type": "page-optimization",
+        "optimization": {
+          "url": "/blog/best-running-shoes",
+          "currentTitle": "The Best Running Shoes of 2025: Our Complete Guide to Every Category and Terrain",
+          "suggestedTitle": "Best Running Shoes Flat Feet: Tested & Compared (2026)",
+          "currentH1": "The Best Running Shoes of 2025",
+          "suggestedH1": "Best Running Shoes Flat Feet",
+          "suggestedMetaDescription": "Compare the best options for best running shoes flat feet, including best running shoes. Updated with real data.",
+          "headingsToAdd": [
+            "Best Running Shoes",
+            "Best Running Shoes 2025",
+            "Running Shoes for Flat Feet",
+            "Top Rated Running Shoes"
+          ],
+          "contentGaps": [
+            "\"running shoes for flat feet\" — 12.4K impressions, position 13.8, not addressed by the current heading structure",
+            "\"top rated running shoes\" — 9.1K impressions, position 10.4, not addressed by the current heading structure",
+            "\"flat feet running shoes support\" — 5.2K impressions, position 15, not addressed by the current heading structure",
+            "\"running shoe size guide\" — 4.2K impressions, position 19.7, not addressed by the current heading structure",
+            "\"running shoe reviews\" — 3.9K impressions, position 9.4, not addressed by the current heading structure"
+          ],
+          "internalLinksToAdd": [
+            {
+              "sourceUrl": "/blog/best-running-shoes",
+              "targetUrl": "/products/running-shoes",
+              "anchorText": "running shoes",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "running shoes generated 18.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            },
+            {
+              "sourceUrl": "/blog/best-running-shoes",
+              "targetUrl": "/products/trail-runners",
+              "anchorText": "trail runners",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "trail runners generated 3.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            }
+          ],
+          "ctaRecommendation": "Add a prominent CTA above the fold linking to /products/running-shoes, and repeat it after the comparison section.",
+          "targetQueries": [
+            "best running shoes flat feet",
+            "best running shoes",
+            "best running shoes 2025",
+            "running shoes for flat feet",
+            "top rated running shoes",
+            "flat feet running shoes support"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p2_d5db755509d2",
+      "kind": "page-two-keyword",
+      "title": "\"running shoes for flat feet\" is on page 2 at position 18.2",
+      "summary": "12.4K impressions are already reaching this page. Moving from position 18.2 to page 1 is modeled at +1.9K clicks/month.",
+      "url": "/blog/best-running-shoes",
+      "query": "running shoes for flat feet",
+      "priority": {
+        "priority": "high",
+        "score": 71.7,
+        "factors": [
+          {
+            "name": "Opportunity size",
+            "score": 1,
+            "weight": 0.26,
+            "explanation": "12.4K impressions in the period"
+          },
+          {
+            "name": "Ranking proximity",
+            "score": 0.4635690174959986,
+            "weight": 0.22,
+            "explanation": "ranking 18.2 on page 2, one step from page 1"
+          },
+          {
+            "name": "Commercial intent",
+            "score": 0.45,
+            "weight": 0.14,
+            "explanation": "informational intent"
+          },
+          {
+            "name": "Revenue value",
+            "score": 1,
+            "weight": 0.14,
+            "explanation": "modeled 6.8K incremental monthly revenue"
+          },
+          {
+            "name": "Conversion value",
+            "score": 0.6279999999999999,
+            "weight": 0.08,
+            "explanation": "the affected page converts at 3.14%"
+          },
+          {
+            "name": "Implementation effort",
+            "score": 0.5,
+            "weight": 0.06,
+            "explanation": "medium effort to implement"
+          }
+        ],
+        "rationale": "Scored 71.7/100, driven by 12.4K impressions in the period, modeled 6.8K incremental monthly revenue and ranking 18.2 on page 2, one step from page 1.",
+        "effort": "medium",
+        "estimatedMonthlyClicks": 1913,
+        "estimatedMonthlyRevenue": 6825
+      },
+      "evidence": [
+        {
+          "label": "Average position",
+          "value": 18.2,
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Impressions",
+          "value": "12.4K",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Clicks",
+          "value": "62",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "CTR",
+          "value": "0.5%",
+          "source": "gsc",
+          "confidence": "derived"
+        },
+        {
+          "label": "Modeled monthly clicks if it reaches position 6",
+          "value": "+1.9K",
+          "source": "derived",
+          "confidence": "modeled"
+        },
+        {
+          "label": "Organic sessions on this page",
+          "value": "1.2K",
+          "source": "ga4",
+          "confidence": "observed"
+        },
+        {
+          "label": "Modeled monthly revenue",
+          "value": "6.8K USD",
+          "source": "derived",
+          "confidence": "modeled"
+        }
+      ],
+      "state": "unchanged",
+      "firstSeen": "2025-03-10T08:00:00.000Z",
+      "lastSeen": "2025-03-17T08:00:00.000Z",
+      "action": {
+        "type": "page-optimization",
+        "optimization": {
+          "url": "/blog/best-running-shoes",
+          "currentTitle": "The Best Running Shoes of 2025: Our Complete Guide to Every Category and Terrain",
+          "suggestedTitle": "Running Shoes for Flat Feet: A Practical Guide",
+          "currentH1": "The Best Running Shoes of 2025",
+          "suggestedH1": "Running Shoes for Flat Feet",
+          "suggestedMetaDescription": "Everything you need to know about running shoes for flat feet, including best running shoes. Clear, practical answers.",
+          "headingsToAdd": [
+            "Best Running Shoes",
+            "Best Running Shoes 2025",
+            "Top Rated Running Shoes",
+            "Best Running Shoes Flat Feet"
+          ],
+          "contentGaps": [
+            "\"top rated running shoes\" — 9.1K impressions, position 10.4, not addressed by the current heading structure",
+            "\"best running shoes flat feet\" — 6.8K impressions, position 13.5, not addressed by the current heading structure",
+            "\"flat feet running shoes support\" — 5.2K impressions, position 15, not addressed by the current heading structure",
+            "\"running shoe size guide\" — 4.2K impressions, position 19.7, not addressed by the current heading structure",
+            "\"running shoe reviews\" — 3.9K impressions, position 9.4, not addressed by the current heading structure"
+          ],
+          "internalLinksToAdd": [
+            {
+              "sourceUrl": "/blog/best-running-shoes",
+              "targetUrl": "/products/running-shoes",
+              "anchorText": "running shoes",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "running shoes generated 18.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            },
+            {
+              "sourceUrl": "/blog/best-running-shoes",
+              "targetUrl": "/products/trail-runners",
+              "anchorText": "trail runners",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "trail runners generated 3.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            }
+          ],
+          "ctaRecommendation": "Close with a soft, contextual CTA to /products/running-shoes once the question has been fully answered.",
+          "targetQueries": [
+            "running shoes for flat feet",
+            "best running shoes",
+            "best running shoes 2025",
+            "top rated running shoes",
+            "best running shoes flat feet",
+            "flat feet running shoes support"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ctr_e61ed6ec7d32",
+      "kind": "ctr-gap",
+      "title": "\"running shoes for beginners\" ranks 4.2 but earns only 0.71% CTR",
+      "summary": "At position 4.2 this query should earn about 6.74%. Closing the gap is worth roughly +3.3K clicks/month with no ranking change — only the title and description need to improve.",
+      "url": "/blog/beginners-guide",
+      "query": "running shoes for beginners",
+      "priority": {
+        "priority": "high",
+        "score": 71.7,
+        "factors": [
+          {
+            "name": "Opportunity size",
+            "score": 1,
+            "weight": 0.26,
+            "explanation": "12.8K impressions in the period"
+          },
+          {
+            "name": "Ranking proximity",
+            "score": 0.35,
+            "weight": 0.22,
+            "explanation": "ranking 4.2, within striking distance of the top 3"
+          },
+          {
+            "name": "Commercial intent",
+            "score": 0.45,
+            "weight": 0.14,
+            "explanation": "informational intent"
+          },
+          {
+            "name": "Revenue value",
+            "score": 1,
+            "weight": 0.14,
+            "explanation": "modeled 8.9K incremental monthly revenue"
+          },
+          {
+            "name": "Conversion value",
+            "score": 0.564,
+            "weight": 0.08,
+            "explanation": "the affected page converts at 2.82%"
+          },
+          {
+            "name": "Implementation effort",
+            "score": 1,
+            "weight": 0.06,
+            "explanation": "trivial effort to implement"
+          }
+        ],
+        "rationale": "Scored 71.7/100, driven by 12.8K impressions in the period, modeled 8.9K incremental monthly revenue and informational intent.",
+        "effort": "trivial",
+        "estimatedMonthlyClicks": 3309,
+        "estimatedMonthlyRevenue": 8855
+      },
+      "evidence": [
+        {
+          "label": "Average position",
+          "value": 4.2,
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Actual CTR",
+          "value": "0.71%",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Expected CTR at this position",
+          "value": "6.74%",
+          "source": "derived",
+          "confidence": "modeled"
+        },
+        {
+          "label": "Impressions",
+          "value": "12.8K",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Modeled monthly clicks recovered",
+          "value": "+3.3K",
+          "source": "derived",
+          "confidence": "modeled"
+        }
+      ],
+      "state": "unchanged",
+      "firstSeen": "2025-03-10T08:00:00.000Z",
+      "lastSeen": "2025-03-17T08:00:00.000Z",
+      "action": {
+        "type": "page-optimization",
+        "optimization": {
+          "url": "/blog/beginners-guide",
+          "currentTitle": "Running Shoes for Beginners",
+          "suggestedTitle": "Running Shoes for Beginners: A Practical Guide",
+          "currentH1": "Running Shoes for Beginners",
+          "suggestedH1": "Running Shoes for Beginners",
+          "suggestedMetaDescription": "Everything you need to know about running shoes for beginners, including beginner running shoes guide. Clear, practical answers.",
+          "headingsToAdd": [
+            "Beginner Running Shoes Guide",
+            "Do Running Shoes Matter"
+          ],
+          "contentGaps": [
+            "\"beginner running shoes guide\" — 4.1K impressions, position 5.1, not addressed by the current heading structure",
+            "\"do running shoes matter\" — 41 impressions, position 32.1, not addressed by the current heading structure"
+          ],
+          "internalLinksToAdd": [
+            {
+              "sourceUrl": "/blog/beginners-guide",
+              "targetUrl": "/products/running-shoes",
+              "anchorText": "running shoes",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "running shoes generated 18.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            },
+            {
+              "sourceUrl": "/blog/beginners-guide",
+              "targetUrl": "/products/trail-runners",
+              "anchorText": "trail runners",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "trail runners generated 3.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            }
+          ],
+          "ctaRecommendation": "Close with a soft, contextual CTA to /products/running-shoes once the question has been fully answered.",
+          "targetQueries": [
+            "running shoes for beginners",
+            "beginner running shoes guide",
+            "do running shoes matter"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ctr_de24d422f55a",
+      "kind": "ctr-gap",
+      "title": "\"beginner running shoes guide\" ranks 5.1 but earns only 0.83% CTR",
+      "summary": "At position 5.1 this query should earn about 5.18%. Closing the gap is worth roughly +763 clicks/month with no ranking change — only the title and description need to improve.",
+      "url": "/blog/beginners-guide",
+      "query": "beginner running shoes guide",
+      "priority": {
+        "priority": "medium",
+        "score": 68.9,
+        "factors": [
+          {
+            "name": "Opportunity size",
+            "score": 0.9032126363055656,
+            "weight": 0.26,
+            "explanation": "4.1K impressions in the period"
+          },
+          {
+            "name": "Ranking proximity",
+            "score": 0.35,
+            "weight": 0.22,
+            "explanation": "ranking 5.1, within striking distance of the top 3"
+          },
+          {
+            "name": "Commercial intent",
+            "score": 0.45,
+            "weight": 0.14,
+            "explanation": "informational intent"
+          },
+          {
+            "name": "Revenue value",
+            "score": 1,
+            "weight": 0.14,
+            "explanation": "modeled 2K incremental monthly revenue"
+          },
+          {
+            "name": "Conversion value",
+            "score": 0.564,
+            "weight": 0.08,
+            "explanation": "the affected page converts at 2.82%"
+          },
+          {
+            "name": "Implementation effort",
+            "score": 1,
+            "weight": 0.06,
+            "explanation": "trivial effort to implement"
+          }
+        ],
+        "rationale": "Scored 68.9/100, driven by 4.1K impressions in the period, modeled 2K incremental monthly revenue and informational intent.",
+        "effort": "trivial",
+        "estimatedMonthlyClicks": 763,
+        "estimatedMonthlyRevenue": 2042
+      },
+      "evidence": [
+        {
+          "label": "Average position",
+          "value": 5.1,
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Actual CTR",
+          "value": "0.83%",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Expected CTR at this position",
+          "value": "5.18%",
+          "source": "derived",
+          "confidence": "modeled"
+        },
+        {
+          "label": "Impressions",
+          "value": "4.1K",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Modeled monthly clicks recovered",
+          "value": "+763",
+          "source": "derived",
+          "confidence": "modeled"
+        }
+      ],
+      "state": "unchanged",
+      "firstSeen": "2025-03-10T08:00:00.000Z",
+      "lastSeen": "2025-03-17T08:00:00.000Z",
+      "action": {
+        "type": "page-optimization",
+        "optimization": {
+          "url": "/blog/beginners-guide",
+          "currentTitle": "Running Shoes for Beginners",
+          "suggestedTitle": "Beginner Running Shoes Guide: A Practical Guide",
+          "currentH1": "Running Shoes for Beginners",
+          "suggestedH1": "Beginner Running Shoes Guide",
+          "suggestedMetaDescription": "Everything you need to know about beginner running shoes guide, including running shoes for beginners. Clear, practical answers.",
+          "headingsToAdd": [
+            "Running Shoes for Beginners",
+            "Do Running Shoes Matter"
+          ],
+          "contentGaps": [
+            "\"do running shoes matter\" — 41 impressions, position 32.1, not addressed by the current heading structure"
+          ],
+          "internalLinksToAdd": [
+            {
+              "sourceUrl": "/blog/beginners-guide",
+              "targetUrl": "/products/running-shoes",
+              "anchorText": "running shoes",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "running shoes generated 18.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            },
+            {
+              "sourceUrl": "/blog/beginners-guide",
+              "targetUrl": "/products/trail-runners",
+              "anchorText": "trail runners",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "trail runners generated 3.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            }
+          ],
+          "ctaRecommendation": "Close with a soft, contextual CTA to /products/running-shoes once the question has been fully answered.",
+          "targetQueries": [
+            "beginner running shoes guide",
+            "running shoes for beginners",
+            "do running shoes matter"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p2_f771fbdc4a14",
+      "kind": "page-two-keyword",
+      "title": "\"flat feet running shoes support\" is on page 2 at position 19.4",
+      "summary": "5.2K impressions are already reaching this page. Moving from position 19.4 to page 1 is modeled at +837 clicks/month.",
+      "url": "/blog/best-running-shoes",
+      "query": "flat feet running shoes support",
+      "priority": {
+        "priority": "medium",
+        "score": 66.5,
+        "factors": [
+          {
+            "name": "Opportunity size",
+            "score": 0.9290116273324208,
+            "weight": 0.26,
+            "explanation": "5.2K impressions in the period"
+          },
+          {
+            "name": "Ranking proximity",
+            "score": 0.33447270571756416,
+            "weight": 0.22,
+            "explanation": "ranking 19.4 on page 2, one step from page 1"
+          },
+          {
+            "name": "Commercial intent",
+            "score": 0.45,
+            "weight": 0.14,
+            "explanation": "informational intent"
+          },
+          {
+            "name": "Revenue value",
+            "score": 1,
+            "weight": 0.14,
+            "explanation": "modeled 3K incremental monthly revenue"
+          },
+          {
+            "name": "Conversion value",
+            "score": 0.6279999999999999,
+            "weight": 0.08,
+            "explanation": "the affected page converts at 3.14%"
+          },
+          {
+            "name": "Implementation effort",
+            "score": 0.5,
+            "weight": 0.06,
+            "explanation": "medium effort to implement"
+          }
+        ],
+        "rationale": "Scored 66.5/100, driven by 5.2K impressions in the period, modeled 3K incremental monthly revenue and informational intent.",
+        "effort": "medium",
+        "estimatedMonthlyClicks": 837,
+        "estimatedMonthlyRevenue": 2986
+      },
+      "evidence": [
+        {
+          "label": "Average position",
+          "value": 19.4,
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Impressions",
+          "value": "5.2K",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Clicks",
+          "value": "18",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "CTR",
+          "value": "0.35%",
+          "source": "gsc",
+          "confidence": "derived"
+        },
+        {
+          "label": "Modeled monthly clicks if it reaches position 6",
+          "value": "+837",
+          "source": "derived",
+          "confidence": "modeled"
+        },
+        {
+          "label": "Organic sessions on this page",
+          "value": "1.2K",
+          "source": "ga4",
+          "confidence": "observed"
+        },
+        {
+          "label": "Modeled monthly revenue",
+          "value": "3K USD",
+          "source": "derived",
+          "confidence": "modeled"
+        }
+      ],
+      "state": "unchanged",
+      "firstSeen": "2025-03-10T08:00:00.000Z",
+      "lastSeen": "2025-03-17T08:00:00.000Z",
+      "action": {
+        "type": "page-optimization",
+        "optimization": {
+          "url": "/blog/best-running-shoes",
+          "currentTitle": "The Best Running Shoes of 2025: Our Complete Guide to Every Category and Terrain",
+          "suggestedTitle": "Flat Feet Running Shoes Support: A Practical Guide",
+          "currentH1": "The Best Running Shoes of 2025",
+          "suggestedH1": "Flat Feet Running Shoes Support",
+          "suggestedMetaDescription": "Everything you need to know about flat feet running shoes support, including best running shoes. Clear, practical answers.",
+          "headingsToAdd": [
+            "Best Running Shoes",
+            "Best Running Shoes 2025",
+            "Running Shoes for Flat Feet",
+            "Top Rated Running Shoes"
+          ],
+          "contentGaps": [
+            "\"running shoes for flat feet\" — 12.4K impressions, position 13.8, not addressed by the current heading structure",
+            "\"top rated running shoes\" — 9.1K impressions, position 10.4, not addressed by the current heading structure",
+            "\"best running shoes flat feet\" — 6.8K impressions, position 13.5, not addressed by the current heading structure",
+            "\"running shoe size guide\" — 4.2K impressions, position 19.7, not addressed by the current heading structure",
+            "\"running shoe reviews\" — 3.9K impressions, position 9.4, not addressed by the current heading structure"
+          ],
+          "internalLinksToAdd": [
+            {
+              "sourceUrl": "/blog/best-running-shoes",
+              "targetUrl": "/products/running-shoes",
+              "anchorText": "running shoes",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "running shoes generated 18.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            },
+            {
+              "sourceUrl": "/blog/best-running-shoes",
+              "targetUrl": "/products/trail-runners",
+              "anchorText": "trail runners",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "trail runners generated 3.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            }
+          ],
+          "ctaRecommendation": "Close with a soft, contextual CTA to /products/running-shoes once the question has been fully answered.",
+          "targetQueries": [
+            "flat feet running shoes support",
+            "best running shoes",
+            "best running shoes 2025",
+            "running shoes for flat feet",
+            "top rated running shoes",
+            "best running shoes flat feet"
+          ]
+        }
+      }
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster_efda1c925291",
+      "pillar": "Best Running Shoes",
+      "intent": "commercial",
+      "totalImpressions": 151117,
+      "totalClicks": 4763,
+      "averagePosition": 11.15,
+      "pillarUrl": "/blog/best-running-shoes",
+      "spokes": [
+        {
+          "topic": "Best Running Shoes",
+          "queries": [
+            "best running shoes",
+            "best running shoes 2025",
+            "best running shoes flat feet",
+            "best trail running shoes"
+          ],
+          "url": "/blog/best-running-shoes",
+          "impressions": 65624,
+          "clicks": 2686,
+          "position": 10.2
+        },
+        {
+          "topic": "Running Shoes for Flat Feet",
+          "queries": [
+            "running shoes for flat feet",
+            "flat feet running shoes support"
+          ],
+          "impressions": 17600,
+          "clicks": 80,
+          "position": 18.55
+        },
+        {
+          "topic": "Running Shoes for Beginners",
+          "queries": [
+            "running shoes for beginners",
+            "beginner running shoes guide"
+          ],
+          "url": "/blog/beginners-guide",
+          "impressions": 16900,
+          "clicks": 125,
+          "position": 4.42
+        },
+        {
+          "topic": "Trail Running Shoes",
+          "queries": [
+            "trail running shoes",
+            "trail running shoes waterproof"
+          ],
+          "url": "/blog/trail-running-guide",
+          "impressions": 12000,
+          "clicks": 362,
+          "position": 12.53
+        },
+        {
+          "topic": "Top Rated Running Shoes",
+          "queries": [
+            "top rated running shoes"
+          ],
+          "impressions": 9104,
+          "clicks": 208,
+          "position": 14.8
+        },
+        {
+          "topic": "Running Shoe Reviews",
+          "queries": [
+            "running shoe reviews"
+          ],
+          "url": "/blog/running-shoe-reviews",
+          "impressions": 7400,
+          "clicks": 88,
+          "position": 11.2
+        },
+        {
+          "topic": "Running Shoe Size Guide",
+          "queries": [
+            "running shoe size guide",
+            "how to measure running shoe size"
+          ],
+          "impressions": 7100,
+          "clicks": 20,
+          "position": 25
+        },
+        {
+          "topic": "Buy Running Shoes Online",
+          "queries": [
+            "buy running shoes online"
+          ],
+          "url": "/products/running-shoes",
+          "impressions": 6100,
+          "clicks": 512,
+          "position": 3.2
+        },
+        {
+          "topic": "Running Shoes Sale",
+          "queries": [
+            "running shoes sale"
+          ],
+          "impressions": 4800,
+          "clicks": 289,
+          "position": 4.1
+        },
+        {
+          "topic": "Running Shoe Care Tips",
+          "queries": [
+            "running shoe care tips"
+          ],
+          "url": "/blog/shoe-care",
+          "impressions": 3800,
+          "clicks": 145,
+          "position": 6.8
+        },
+        {
+          "topic": "Stride Labs Shoes",
+          "queries": [
+            "stride labs shoes"
+          ],
+          "impressions": 620,
+          "clicks": 245,
+          "position": 1.4
+        },
+        {
+          "topic": "Do Running Shoes Matter",
+          "queries": [
+            "do running shoes matter"
+          ],
+          "impressions": 41,
+          "clicks": 2,
+          "position": 32.1
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "Running Shoes for Flat Feet",
+          "queries": [
+            "running shoes for flat feet",
+            "flat feet running shoes support"
+          ],
+          "impressions": 17600,
+          "bestPosition": 18.2,
+          "reason": "A general page ranks at position 18.2 for these queries, but no page on the site is dedicated to this sub-topic."
+        },
+        {
+          "topic": "Top Rated Running Shoes",
+          "queries": [
+            "top rated running shoes"
+          ],
+          "impressions": 9104,
+          "bestPosition": 14.8,
+          "reason": "A general page ranks at position 14.8 for these queries, but no page on the site is dedicated to this sub-topic."
+        },
+        {
+          "topic": "Running Shoe Size Guide",
+          "queries": [
+            "running shoe size guide",
+            "how to measure running shoe size"
+          ],
+          "impressions": 7100,
+          "bestPosition": 24.1,
+          "reason": "A general page ranks at position 24.1 for these queries, but no page on the site is dedicated to this sub-topic."
+        }
+      ],
+      "cannibalization": [
+        {
+          "query": "running shoe reviews",
+          "urls": [
+            {
+              "url": "/blog/running-shoe-reviews",
+              "impressions": 7400,
+              "clicks": 88,
+              "position": 11.2
+            },
+            {
+              "url": "/blog/best-running-shoes",
+              "impressions": 3900,
+              "clicks": 66,
+              "position": 9.4
+            },
+            {
+              "url": "/reviews",
+              "impressions": 2600,
+              "clicks": 26,
+              "position": 15.1
+            }
+          ],
+          "severity": "medium",
+          "recommendation": "Consolidate on /blog/running-shoe-reviews (88 clicks, position 11.2). Fold the unique content from best running shoes, reviews into it, then 301-redirect those URLs to /blog/running-shoe-reviews. If both pages must remain, differentiate their titles and H1s so they target clearly distinct intents, and cross-link them."
+        }
+      ]
+    }
+  ],
+  "technicalIssues": [
+    {
+      "id": "tech_81d8a13f9c54",
+      "type": "canonical-mismatch",
+      "title": "1 page points their canonical at a different URL",
+      "severity": "high",
+      "affectedUrls": [
+        "https://stridelabs.example/blog/beginners-guide"
+      ],
+      "evidence": [
+        {
+          "label": "/blog/beginners-guide",
+          "value": "canonical → /blog/best-running-shoes",
+          "source": "crawler",
+          "confidence": "observed"
+        }
+      ],
+      "impact": "A cross-canonical tells Google to index a different URL instead. If unintended, the page is removed from search results while still being crawled — traffic disappears with no visible error.",
+      "recommendation": "Confirm each cross-canonical is deliberate. Where it is not, change it to a self-referencing canonical.",
+      "ticket": {
+        "id": "SEO-3F9C54",
+        "title": "1 page points their canonical at a different URL",
+        "severity": "high",
+        "affectedUrls": [
+          "https://stridelabs.example/blog/beginners-guide"
+        ],
+        "problem": "These pages declare a canonical URL that differs from their own address.",
+        "expectedBehavior": "Canonical tags point at the page itself, unless the page is genuinely a duplicate of another.",
+        "evidence": [
+          {
+            "label": "/blog/beginners-guide",
+            "value": "canonical → /blog/best-running-shoes",
+            "source": "crawler",
+            "confidence": "observed"
+          }
+        ],
+        "acceptanceCriteria": [
+          "Every unintentional cross-canonical is replaced with a self-referencing canonical.",
+          "Intentional cross-canonicals are documented with the reason.",
+          "Affected URLs are re-inspected in Search Console and report the expected canonical."
+        ],
+        "estimatedEffort": "medium"
+      },
+      "state": "unchanged",
+      "trafficAtRisk": 127
+    },
+    {
+      "id": "tech_c700fdac2180",
+      "type": "title-length",
+      "title": "3 title tags are outside the 20-60 character range",
+      "severity": "medium",
+      "affectedUrls": [
+        "https://stridelabs.example/blog/best-running-shoes",
+        "https://stridelabs.example/blog/trail-running-guide",
+        "https://stridelabs.example/products/trail-runners"
+      ],
+      "evidence": [
+        {
+          "label": "/blog/best-running-shoes",
+          "value": "80 characters",
+          "source": "crawler",
+          "confidence": "observed"
+        },
+        {
+          "label": "/blog/trail-running-guide",
+          "value": "19 characters",
+          "source": "crawler",
+          "confidence": "observed"
+        },
+        {
+          "label": "/products/trail-runners",
+          "value": "13 characters",
+          "source": "crawler",
+          "confidence": "observed"
+        }
+      ],
+      "impact": "Titles beyond ~60 characters are truncated in results, so the differentiating words are never seen. Very short titles waste the strongest on-page ranking signal.",
+      "recommendation": "Rewrite titles to sit between 20 and 60 characters with the primary keyword first.",
+      "ticket": {
+        "id": "SEO-AC2180",
+        "title": "3 title tags are outside the 20-60 character range",
+        "severity": "medium",
+        "affectedUrls": [
+          "https://stridelabs.example/blog/best-running-shoes",
+          "https://stridelabs.example/blog/trail-running-guide",
+          "https://stridelabs.example/products/trail-runners"
+        ],
+        "problem": "Title tags are too long or too short to render well in search results.",
+        "expectedBehavior": "Titles are between 20 and 60 characters.",
+        "evidence": [
+          {
+            "label": "/blog/best-running-shoes",
+            "value": "80 characters",
+            "source": "crawler",
+            "confidence": "observed"
+          },
+          {
+            "label": "/blog/trail-running-guide",
+            "value": "19 characters",
+            "source": "crawler",
+            "confidence": "observed"
+          },
+          {
+            "label": "/products/trail-runners",
+            "value": "13 characters",
+            "source": "crawler",
+            "confidence": "observed"
+          }
+        ],
+        "acceptanceCriteria": [
+          "Every title is between 20 and 60 characters.",
+          "The primary keyword appears in the first 40 characters."
+        ],
+        "estimatedEffort": "trivial"
+      },
+      "state": "unchanged",
+      "trafficAtRisk": 3633
+    },
+    {
+      "id": "tech_c928e4b79d8b",
+      "type": "orphan-page",
+      "title": "3 orphan-like pages with search impressions",
+      "severity": "medium",
+      "affectedUrls": [
+        "/blog/running-shoe-reviews",
+        "/reviews",
+        "/blog/shoe-care"
+      ],
+      "evidence": [
+        {
+          "label": "/blog/running-shoe-reviews",
+          "value": "7.4K impressions, no internal links found",
+          "source": "crawler",
+          "confidence": "observed"
+        },
+        {
+          "label": "/reviews",
+          "value": "2.6K impressions, no internal links found",
+          "source": "crawler",
+          "confidence": "observed"
+        },
+        {
+          "label": "/blog/shoe-care",
+          "value": "3.8K impressions, no internal links found",
+          "source": "crawler",
+          "confidence": "observed"
+        }
+      ],
+      "impact": "Pages with no internal links receive no link equity from the rest of the site and are crawled less often, so they rank below their potential.",
+      "recommendation": "Add contextual internal links from related, well-linked pages. See the internal linking recommendations for specific source pages and anchors.",
+      "ticket": {
+        "id": "SEO-B79D8B",
+        "title": "3 orphan-like pages with search impressions",
+        "severity": "medium",
+        "affectedUrls": [
+          "/blog/running-shoe-reviews",
+          "/reviews",
+          "/blog/shoe-care"
+        ],
+        "problem": "These pages earn search impressions but the crawl found no internal links pointing at them.",
+        "expectedBehavior": "Every page that should rank has at least three contextual internal links pointing at it.",
+        "evidence": [
+          {
+            "label": "/blog/running-shoe-reviews",
+            "value": "7.4K impressions, no internal links found",
+            "source": "crawler",
+            "confidence": "observed"
+          },
+          {
+            "label": "/reviews",
+            "value": "2.6K impressions, no internal links found",
+            "source": "crawler",
+            "confidence": "observed"
+          },
+          {
+            "label": "/blog/shoe-care",
+            "value": "3.8K impressions, no internal links found",
+            "source": "crawler",
+            "confidence": "observed"
+          }
+        ],
+        "acceptanceCriteria": [
+          "Each affected page has at least three internal links from topically related pages.",
+          "Anchor text is descriptive and varied rather than exact-match repeated.",
+          "A re-crawl confirms the links are present in the rendered HTML."
+        ],
+        "estimatedEffort": "medium"
+      },
+      "state": "unchanged",
+      "trafficAtRisk": 260
+    },
+    {
+      "id": "tech_9a2b159cea44",
+      "type": "title-duplicate",
+      "title": "1 duplicated title tag",
+      "severity": "medium",
+      "affectedUrls": [
+        "https://stridelabs.example/blog/running-shoe-reviews",
+        "https://stridelabs.example/reviews"
+      ],
+      "evidence": [
+        {
+          "label": "\"running shoe reviews\"",
+          "value": "used on 2 pages",
+          "source": "crawler",
+          "confidence": "observed"
+        }
+      ],
+      "impact": "Duplicate titles make pages look interchangeable to Google and suppress click-through, because the snippet does not describe the specific page.",
+      "recommendation": "Give each page a title that describes what is unique about it.",
+      "ticket": {
+        "id": "SEO-9CEA44",
+        "title": "1 duplicated title tag",
+        "severity": "medium",
+        "affectedUrls": [
+          "https://stridelabs.example/blog/running-shoe-reviews",
+          "https://stridelabs.example/reviews"
+        ],
+        "problem": "Multiple pages share an identical title tag.",
+        "expectedBehavior": "Every indexable page has a distinct title.",
+        "evidence": [
+          {
+            "label": "\"running shoe reviews\"",
+            "value": "used on 2 pages",
+            "source": "crawler",
+            "confidence": "observed"
+          }
+        ],
+        "acceptanceCriteria": [
+          "No two indexable pages share a title tag.",
+          "Each title reflects the specific content of its page."
+        ],
+        "estimatedEffort": "trivial"
+      },
+      "state": "unchanged",
+      "trafficAtRisk": 114
+    },
+    {
+      "id": "tech_120163db528b",
+      "type": "thin-content",
+      "title": "2 thin pages receiving search impressions",
+      "severity": "medium",
+      "affectedUrls": [
+        "https://stridelabs.example/blog/running-shoe-reviews",
+        "https://stridelabs.example/reviews"
+      ],
+      "evidence": [
+        {
+          "label": "/blog/running-shoe-reviews",
+          "value": "210 words, 7.4K impressions",
+          "source": "crawler",
+          "confidence": "observed"
+        },
+        {
+          "label": "/reviews",
+          "value": "180 words, 2.6K impressions",
+          "source": "crawler",
+          "confidence": "observed"
+        }
+      ],
+      "impact": "Pages with very little content rarely satisfy the query fully, which caps their ranking and invites a competitor to displace them.",
+      "recommendation": "Expand each page to genuinely answer its target query, or consolidate it into a stronger page and redirect.",
+      "ticket": {
+        "id": "SEO-DB528B",
+        "title": "2 thin pages receiving search impressions",
+        "severity": "medium",
+        "affectedUrls": [
+          "https://stridelabs.example/blog/running-shoe-reviews",
+          "https://stridelabs.example/reviews"
+        ],
+        "problem": "Pages with fewer than 300 words are receiving meaningful search impressions.",
+        "expectedBehavior": "Pages targeting search traffic contain enough substance to fully answer the query.",
+        "evidence": [
+          {
+            "label": "/blog/running-shoe-reviews",
+            "value": "210 words, 7.4K impressions",
+            "source": "crawler",
+            "confidence": "observed"
+          },
+          {
+            "label": "/reviews",
+            "value": "180 words, 2.6K impressions",
+            "source": "crawler",
+            "confidence": "observed"
+          }
+        ],
+        "acceptanceCriteria": [
+          "Each affected page either covers its topic substantively or is merged into a stronger page.",
+          "Merged pages 301-redirect to their replacement."
+        ],
+        "estimatedEffort": "medium"
+      },
+      "state": "unchanged",
+      "trafficAtRisk": 114
+    },
+    {
+      "id": "tech_3ea1e9647a96",
+      "type": "canonical-missing",
+      "title": "1 page has no canonical tag",
+      "severity": "medium",
+      "affectedUrls": [
+        "https://stridelabs.example/reviews"
+      ],
+      "evidence": [
+        {
+          "label": "/reviews",
+          "value": "no rel=canonical found",
+          "source": "crawler",
+          "confidence": "observed"
+        }
+      ],
+      "impact": "Without a canonical, Google decides for itself which URL variant to index. Parameterised and duplicate URLs can then compete with the page they were meant to support.",
+      "recommendation": "Add a self-referencing canonical tag to every indexable page.",
+      "ticket": {
+        "id": "SEO-647A96",
+        "title": "1 page has no canonical tag",
+        "severity": "medium",
+        "affectedUrls": [
+          "https://stridelabs.example/reviews"
+        ],
+        "problem": "These pages do not declare a canonical URL.",
+        "expectedBehavior": "Every indexable page includes a self-referencing <link rel=\"canonical\"> with an absolute URL.",
+        "evidence": [
+          {
+            "label": "/reviews",
+            "value": "no rel=canonical found",
+            "source": "crawler",
+            "confidence": "observed"
+          }
+        ],
+        "acceptanceCriteria": [
+          "Every affected page returns a rel=canonical tag in the initial HTML response.",
+          "The canonical URL is absolute and matches the page's own preferred URL.",
+          "The canonical URL returns HTTP 200."
+        ],
+        "estimatedEffort": "medium"
+      },
+      "state": "unchanged",
+      "trafficAtRisk": 26
+    },
+    {
+      "id": "tech_c6e0cdf3c787",
+      "type": "broken-internal-link",
+      "title": "1 broken internal link target",
+      "severity": "medium",
+      "affectedUrls": [
+        "/blog/trail-gear-2024"
+      ],
+      "evidence": [
+        {
+          "label": "/blog/trail-gear-2024",
+          "value": "HTTP 404, linked from 1 page",
+          "source": "crawler",
+          "confidence": "observed"
+        }
+      ],
+      "impact": "Broken internal links waste crawl budget, strand link equity, and send users to error pages.",
+      "recommendation": "Update or remove each broken link. Where the target moved, point the link at the new URL directly rather than relying on a redirect.",
+      "ticket": {
+        "id": "SEO-F3C787",
+        "title": "1 broken internal link target",
+        "severity": "medium",
+        "affectedUrls": [
+          "/blog/trail-gear-2024"
+        ],
+        "problem": "Internal links point at URLs that return a 4xx or 5xx status.",
+        "expectedBehavior": "Every internal link resolves to a URL returning HTTP 200.",
+        "evidence": [
+          {
+            "label": "/blog/trail-gear-2024",
+            "value": "HTTP 404, linked from 1 page",
+            "source": "crawler",
+            "confidence": "observed"
+          }
+        ],
+        "acceptanceCriteria": [
+          "No internal link on the site points at a URL returning 4xx or 5xx.",
+          "Links to moved content point at the new URL directly, not through a redirect.",
+          "A re-crawl reports zero broken internal link targets."
+        ],
+        "estimatedEffort": "medium"
+      },
+      "state": "unchanged",
+      "trafficAtRisk": 0
+    },
+    {
+      "id": "tech_017ec02caaf6",
+      "type": "meta-description-missing",
+      "title": "2 pages with search impressions have no meta description",
+      "severity": "low",
+      "affectedUrls": [
+        "https://stridelabs.example/reviews",
+        "https://stridelabs.example/products/trail-runners"
+      ],
+      "evidence": [
+        {
+          "label": "/reviews",
+          "value": "2.6K impressions, no description",
+          "source": "crawler",
+          "confidence": "observed"
+        },
+        {
+          "label": "/products/trail-runners",
+          "value": "2.2K impressions, no description",
+          "source": "crawler",
+          "confidence": "observed"
+        }
+      ],
+      "impact": "Google falls back to scraping body text for the snippet, which reliably under-performs a written description on click-through.",
+      "recommendation": "Write a 140-155 character description for each page that states the benefit and includes the primary keyword.",
+      "ticket": {
+        "id": "SEO-2CAAF6",
+        "title": "2 pages with search impressions have no meta description",
+        "severity": "low",
+        "affectedUrls": [
+          "https://stridelabs.example/reviews",
+          "https://stridelabs.example/products/trail-runners"
+        ],
+        "problem": "Pages receiving search impressions have no meta description.",
+        "expectedBehavior": "Every page with search impressions has a unique 140-155 character description.",
+        "evidence": [
+          {
+            "label": "/reviews",
+            "value": "2.6K impressions, no description",
+            "source": "crawler",
+            "confidence": "observed"
+          },
+          {
+            "label": "/products/trail-runners",
+            "value": "2.2K impressions, no description",
+            "source": "crawler",
+            "confidence": "observed"
+          }
+        ],
+        "acceptanceCriteria": [
+          "Every affected page returns a non-empty meta description.",
+          "Descriptions are between 120 and 158 characters.",
+          "Descriptions are unique across the site."
+        ],
+        "estimatedEffort": "trivial"
+      },
+      "state": "unchanged",
+      "trafficAtRisk": 122
+    },
+    {
+      "id": "tech_fa2f0d7f0647",
+      "type": "h1-duplicate",
+      "title": "1 page has multiple H1 elements",
+      "severity": "low",
+      "affectedUrls": [
+        "https://stridelabs.example/blog/running-shoe-reviews"
+      ],
+      "evidence": [
+        {
+          "label": "/blog/running-shoe-reviews",
+          "value": "2 H1 elements",
+          "source": "crawler",
+          "confidence": "observed"
+        }
+      ],
+      "impact": "Multiple H1s dilute the page's topical signal and produce a confusing heading outline for screen readers.",
+      "recommendation": "Keep one H1 and demote the rest to H2.",
+      "ticket": {
+        "id": "SEO-7F0647",
+        "title": "1 page has multiple H1 elements",
+        "severity": "low",
+        "affectedUrls": [
+          "https://stridelabs.example/blog/running-shoe-reviews"
+        ],
+        "problem": "Pages contain more than one H1 element.",
+        "expectedBehavior": "Each page has exactly one H1.",
+        "evidence": [
+          {
+            "label": "/blog/running-shoe-reviews",
+            "value": "2 H1 elements",
+            "source": "crawler",
+            "confidence": "observed"
+          }
+        ],
+        "acceptanceCriteria": [
+          "Every affected page renders exactly one <h1>.",
+          "Demoted headings use the correct level for their position in the outline."
+        ],
+        "estimatedEffort": "medium"
+      },
+      "state": "unchanged",
+      "trafficAtRisk": 88
+    },
+    {
+      "id": "tech_e62d19eee1a5",
+      "type": "redirect-chain",
+      "title": "Redirect chains of 2+ hops on 1 URL",
+      "severity": "low",
+      "affectedUrls": [
+        "https://stridelabs.example/blog/marathon-training"
+      ],
+      "evidence": [
+        {
+          "label": "https://stridelabs.example/blog/marathon-training",
+          "value": "301 → /training/marathon 301 → /blog/marathon-training",
+          "source": "crawler",
+          "confidence": "observed"
+        }
+      ],
+      "impact": "Every extra hop loses link equity and adds latency. Google follows a limited number of hops before giving up.",
+      "recommendation": "Collapse each chain so the first URL redirects straight to the final destination in one hop.",
+      "ticket": {
+        "id": "SEO-EEE1A5",
+        "title": "Redirect chains of 2+ hops on 1 URL",
+        "severity": "low",
+        "affectedUrls": [
+          "https://stridelabs.example/blog/marathon-training"
+        ],
+        "problem": "These URLs pass through two or more redirects before reaching their destination.",
+        "expectedBehavior": "Each source URL redirects directly to its final destination in a single 301.",
+        "evidence": [
+          {
+            "label": "https://stridelabs.example/blog/marathon-training",
+            "value": "301 → /training/marathon 301 → /blog/marathon-training",
+            "source": "crawler",
+            "confidence": "observed"
+          }
+        ],
+        "acceptanceCriteria": [
+          "Every affected URL reaches its destination in exactly one redirect.",
+          "All redirects use 301 (permanent) rather than 302, unless the move is genuinely temporary.",
+          "Internal links are updated to point at the final destination directly."
+        ],
+        "estimatedEffort": "medium"
+      },
+      "state": "unchanged",
+      "trafficAtRisk": 0
+    }
+  ],
+  "internalLinks": [
+    {
+      "sourceUrl": "/blog/running-shoe-reviews",
+      "targetUrl": "/blog/trail-running-guide",
+      "anchorText": "trail running shoes",
+      "placement": "Within the main content of running shoe reviews, in the section that discusses this sub-topic.",
+      "reason": "running shoe reviews and trail running guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 1.3K USD from organic traffic this period. The target has only 1 inbound internal link.",
+      "priority": "high"
+    },
+    {
+      "sourceUrl": "/reviews",
+      "targetUrl": "/blog/trail-running-guide",
+      "anchorText": "trail running shoes waterproof",
+      "placement": "Within the main content of reviews, in the section that discusses this sub-topic.",
+      "reason": "reviews and trail running guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 1.3K USD from organic traffic this period. The target has only 1 inbound internal link.",
+      "priority": "high"
+    },
+    {
+      "sourceUrl": "/blog/running-shoe-reviews",
+      "targetUrl": "/blog/beginners-guide",
+      "anchorText": "running shoes for beginners",
+      "placement": "Within the main content of running shoe reviews, in the section that discusses this sub-topic.",
+      "reason": "running shoe reviews and beginners guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 380 USD from organic traffic this period. The target has only 2 inbound internal links.",
+      "priority": "high"
+    },
+    {
+      "sourceUrl": "/blog/trail-running-guide",
+      "targetUrl": "/blog/beginners-guide",
+      "anchorText": "beginner running shoes guide",
+      "placement": "Within the main content of trail running guide, in the section that discusses this sub-topic.",
+      "reason": "trail running guide and beginners guide share 25% of their ranking vocabulary, so the link is contextually natural. The target earned 380 USD from organic traffic this period. The target has only 2 inbound internal links.",
+      "priority": "high"
+    },
+    {
+      "sourceUrl": "/reviews",
+      "targetUrl": "/blog/beginners-guide",
+      "anchorText": "do running shoes matter",
+      "placement": "Within the main content of reviews, in the section that discusses this sub-topic.",
+      "reason": "reviews and beginners guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 380 USD from organic traffic this period. The target has only 2 inbound internal links.",
+      "priority": "high"
+    },
+    {
+      "sourceUrl": "/blog/trail-running-guide",
+      "targetUrl": "/blog/running-shoe-reviews",
+      "anchorText": "running shoe reviews",
+      "placement": "Within the main content of trail running guide, in the section that discusses this sub-topic.",
+      "reason": "trail running guide and running shoe reviews share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 210 USD from organic traffic this period. The target currently has no internal links pointing at it.",
+      "priority": "high"
+    },
+    {
+      "sourceUrl": "/blog/beginners-guide",
+      "targetUrl": "/blog/shoe-care",
+      "anchorText": "running shoe care tips",
+      "placement": "Within the main content of beginners guide, in the section that discusses this sub-topic.",
+      "reason": "beginners guide and shoe care share 25% of their ranking vocabulary, so the link is contextually natural. The target earned 45 USD from organic traffic this period. The target currently has no internal links pointing at it.",
+      "priority": "high"
+    },
+    {
+      "sourceUrl": "/blog/trail-running-guide",
+      "targetUrl": "/products/trail-runners",
+      "anchorText": "trail runners for sale",
+      "placement": "In the body of trail running guide, at the first point where the reader would plausibly want to act — not in a footer or sidebar, which carry far less weight.",
+      "reason": "trail running guide and trail runners share 14% of their ranking vocabulary, so the link is contextually natural. The target earned 3.4K USD from organic traffic this period. The target has only 1 inbound internal link.",
+      "priority": "medium"
+    },
+    {
+      "sourceUrl": "/blog/shoe-care",
+      "targetUrl": "/reviews",
+      "anchorText": "running shoe reviews",
+      "placement": "Within the main content of shoe care, in the section that discusses this sub-topic.",
+      "reason": "shoe care and reviews share 33% of their ranking vocabulary, so the link is contextually natural. The target currently has no internal links pointing at it.",
+      "priority": "medium"
+    },
+    {
+      "sourceUrl": "/blog/running-shoe-reviews",
+      "targetUrl": "/blog/best-running-shoes",
+      "anchorText": "best running shoes",
+      "placement": "Within the main content of running shoe reviews, in the section that discusses this sub-topic.",
+      "reason": "running shoe reviews and best running shoes share 20% of their ranking vocabulary, so the link is contextually natural. The target earned 4.2K USD from organic traffic this period. The target has only 3 inbound internal links.",
+      "priority": "low"
+    },
+    {
+      "sourceUrl": "/blog/beginners-guide",
+      "targetUrl": "/blog/best-running-shoes",
+      "anchorText": "best running shoes 2025",
+      "placement": "Within the main content of beginners guide, in the section that discusses this sub-topic.",
+      "reason": "beginners guide and best running shoes share 18% of their ranking vocabulary, so the link is contextually natural. The target earned 4.2K USD from organic traffic this period. The target has only 3 inbound internal links.",
+      "priority": "low"
+    },
+    {
+      "sourceUrl": "/reviews",
+      "targetUrl": "/blog/best-running-shoes",
+      "anchorText": "running shoes for flat feet",
+      "placement": "Within the main content of reviews, in the section that discusses this sub-topic.",
+      "reason": "reviews and best running shoes share 20% of their ranking vocabulary, so the link is contextually natural. The target earned 4.2K USD from organic traffic this period. The target has only 3 inbound internal links.",
+      "priority": "low"
+    },
+    {
+      "sourceUrl": "/blog/best-running-shoes",
+      "targetUrl": "/blog/trail-running-guide",
+      "anchorText": "best trail running shoes",
+      "placement": "Within the main content of best running shoes, in the section that discusses this sub-topic.",
+      "reason": "best running shoes and trail running guide share 18% of their ranking vocabulary, so the link is contextually natural. The target earned 1.3K USD from organic traffic this period. The target has only 1 inbound internal link.",
+      "priority": "low"
+    },
+    {
+      "sourceUrl": "/blog/best-running-shoes",
+      "targetUrl": "/reviews",
+      "anchorText": "Reviews",
+      "placement": "Within the main content of best running shoes, in the section that discusses this sub-topic.",
+      "reason": "best running shoes and reviews share 20% of their ranking vocabulary, so the link is contextually natural. The target currently has no internal links pointing at it.",
+      "priority": "low"
+    }
+  ],
+  "calendar": [
+    {
+      "id": "cal_82536cd5810c",
+      "topic": "Running Shoes for Flat Feet",
+      "primaryKeyword": "running shoes for flat feet",
+      "supportingKeywords": [
+        "flat feet running shoes support"
+      ],
+      "intent": "informational",
+      "action": "CREATE",
+      "priority": "high",
+      "priorityScore": 72,
+      "reason": "17.6K impressions in this period with no page that owns the topic. A general page ranks at position 18.2 for these queries, but no page on the site is dedicated to this sub-topic.",
+      "suggestedTitle": "Running Shoes for Flat Feet",
+      "targetAudience": "People learning about best running shoes who may not know the options available yet.",
+      "recommendedDate": "2025-04-11",
+      "internalLinkTargets": [
+        "/blog/best-running-shoes",
+        "/products/running-shoes"
+      ],
+      "commercialTarget": "/products/running-shoes",
+      "status": "IDEA",
+      "createdAt": "2025-03-10T08:00:00.000Z",
+      "updatedAt": "2025-03-17T08:00:00.000Z",
+      "brief": {
+        "workingTitle": "Running Shoes for Flat Feet",
+        "primaryKeyword": "running shoes for flat feet",
+        "supportingKeywords": [
+          "flat feet running shoes support"
+        ],
+        "intent": "informational",
+        "targetAudience": "People learning about best running shoes who may not know the options available yet.",
+        "suggestedUrl": "/running-shoes-for-flat-feet",
+        "outline": [
+          {
+            "heading": "Running Shoes for Flat Feet",
+            "intent": "Answer the query directly in the first 100 words.",
+            "talkingPoints": [
+              "State the direct answer to \"running shoes for flat feet\" before any preamble.",
+              "Establish credibility with a concrete data point or first-hand detail."
+            ]
+          },
+          {
+            "heading": "Flat Feet Running Shoes Support",
+            "intent": "Serve the related query \"flat feet running shoes support\", which has its own measured demand.",
+            "talkingPoints": [
+              "Cover \"flat feet running shoes support\" thoroughly enough to stand as the best answer on the page.",
+              "Include a specific example, comparison, or number rather than generalities."
+            ]
+          },
+          {
+            "heading": "Common Questions",
+            "intent": "Capture long-tail variants and satisfy remaining intent.",
+            "talkingPoints": [
+              "Answer the follow-up questions a reader would have after the main body.",
+              "Keep answers short and directly quotable."
+            ]
+          }
+        ],
+        "internalLinkTargets": [
+          "/blog/best-running-shoes",
+          "/products/running-shoes"
+        ],
+        "commercialTarget": "/products/running-shoes",
+        "wordCountTarget": 1800
+      },
+      "baseline": {
+        "capturedAt": "2025-03-10T08:00:00.000Z",
+        "impressions": 17600,
+        "clicks": 0,
+        "position": 18.2
+      },
+      "history": [
+        {
+          "at": "2025-03-10T08:00:00.000Z",
+          "change": "created",
+          "to": "IDEA",
+          "reason": "17.6K impressions in this period with no page that owns the topic. A general page ranks at position 18.2 for these queries, but no page on the site is dedicated to this sub-topic."
+        }
+      ]
+    },
+    {
+      "id": "cal_1ad6f11d5e5a",
+      "topic": "Top Rated Running Shoes",
+      "primaryKeyword": "top rated running shoes",
+      "supportingKeywords": [],
+      "intent": "commercial",
+      "action": "CREATE",
+      "priority": "high",
+      "priorityScore": 88,
+      "reason": "9.1K impressions in this period with no page that owns the topic. A general page ranks at position 14.8 for these queries, but no page on the site is dedicated to this sub-topic.",
+      "suggestedTitle": "Top Rated Running Shoes",
+      "targetAudience": "Researchers evaluating best running shoes who have not yet chosen a provider.",
+      "recommendedDate": "2025-03-21",
+      "internalLinkTargets": [
+        "/blog/best-running-shoes",
+        "/products/running-shoes"
+      ],
+      "commercialTarget": "/products/running-shoes",
+      "status": "IDEA",
+      "createdAt": "2025-03-10T08:00:00.000Z",
+      "updatedAt": "2025-03-17T08:00:00.000Z",
+      "brief": {
+        "workingTitle": "Top Rated Running Shoes",
+        "primaryKeyword": "top rated running shoes",
+        "supportingKeywords": [],
+        "intent": "commercial",
+        "targetAudience": "Researchers evaluating best running shoes who have not yet chosen a provider.",
+        "suggestedUrl": "/top-rated-running-shoes",
+        "outline": [
+          {
+            "heading": "Top Rated Running Shoes",
+            "intent": "Answer the query directly in the first 100 words.",
+            "talkingPoints": [
+              "State the direct answer to \"top rated running shoes\" before any preamble.",
+              "Establish credibility with a concrete data point or first-hand detail."
+            ]
+          },
+          {
+            "heading": "How to Choose",
+            "intent": "Capture long-tail variants and satisfy remaining intent.",
+            "talkingPoints": [
+              "Answer the follow-up questions a reader would have after the main body.",
+              "Keep answers short and directly quotable."
+            ]
+          }
+        ],
+        "internalLinkTargets": [
+          "/blog/best-running-shoes",
+          "/products/running-shoes"
+        ],
+        "commercialTarget": "/products/running-shoes",
+        "wordCountTarget": 1200
+      },
+      "baseline": {
+        "capturedAt": "2025-03-10T08:00:00.000Z",
+        "impressions": 9104,
+        "clicks": 0,
+        "position": 14.8
+      },
+      "history": [
+        {
+          "at": "2025-03-10T08:00:00.000Z",
+          "change": "created",
+          "to": "IDEA",
+          "reason": "9.1K impressions in this period with no page that owns the topic. A general page ranks at position 14.8 for these queries, but no page on the site is dedicated to this sub-topic."
+        }
+      ]
+    },
+    {
+      "id": "cal_238dfebb60c1",
+      "topic": "Running Shoe Size Guide",
+      "primaryKeyword": "running shoe size guide",
+      "supportingKeywords": [
+        "how to measure running shoe size"
+      ],
+      "intent": "informational",
+      "action": "CREATE",
+      "priority": "medium",
+      "priorityScore": 52,
+      "reason": "7.1K impressions in this period with no page that owns the topic. A general page ranks at position 24.1 for these queries, but no page on the site is dedicated to this sub-topic.",
+      "suggestedTitle": "Running Shoe Size Guide",
+      "targetAudience": "People learning about best running shoes who may not know the options available yet.",
+      "recommendedDate": "2025-04-22",
+      "internalLinkTargets": [
+        "/blog/best-running-shoes",
+        "/products/running-shoes"
+      ],
+      "commercialTarget": "/products/running-shoes",
+      "status": "IDEA",
+      "createdAt": "2025-03-10T08:00:00.000Z",
+      "updatedAt": "2025-03-17T08:00:00.000Z",
+      "brief": {
+        "workingTitle": "Running Shoe Size Guide",
+        "primaryKeyword": "running shoe size guide",
+        "supportingKeywords": [
+          "how to measure running shoe size"
+        ],
+        "intent": "informational",
+        "targetAudience": "People learning about best running shoes who may not know the options available yet.",
+        "suggestedUrl": "/running-shoe-size-guide",
+        "outline": [
+          {
+            "heading": "Running Shoe Size Guide",
+            "intent": "Answer the query directly in the first 100 words.",
+            "talkingPoints": [
+              "State the direct answer to \"running shoe size guide\" before any preamble.",
+              "Establish credibility with a concrete data point or first-hand detail."
+            ]
+          },
+          {
+            "heading": "How to Measure Running Shoe Size",
+            "intent": "Serve the related query \"how to measure running shoe size\", which has its own measured demand.",
+            "talkingPoints": [
+              "Cover \"how to measure running shoe size\" thoroughly enough to stand as the best answer on the page.",
+              "Include a specific example, comparison, or number rather than generalities."
+            ]
+          },
+          {
+            "heading": "Common Questions",
+            "intent": "Capture long-tail variants and satisfy remaining intent.",
+            "talkingPoints": [
+              "Answer the follow-up questions a reader would have after the main body.",
+              "Keep answers short and directly quotable."
+            ]
+          }
+        ],
+        "internalLinkTargets": [
+          "/blog/best-running-shoes",
+          "/products/running-shoes"
+        ],
+        "commercialTarget": "/products/running-shoes",
+        "wordCountTarget": 1800
+      },
+      "baseline": {
+        "capturedAt": "2025-03-10T08:00:00.000Z",
+        "impressions": 7100,
+        "clicks": 0,
+        "position": 24.1
+      },
+      "history": [
+        {
+          "at": "2025-03-10T08:00:00.000Z",
+          "change": "created",
+          "to": "IDEA",
+          "reason": "7.1K impressions in this period with no page that owns the topic. A general page ranks at position 24.1 for these queries, but no page on the site is dedicated to this sub-topic."
+        }
+      ]
+    },
+    {
+      "id": "cal_eb2fa26935a6",
+      "topic": "Best Running Shoes",
+      "primaryKeyword": "best running shoes",
+      "supportingKeywords": [
+        "best running shoes 2025",
+        "running shoes for flat feet",
+        "top rated running shoes",
+        "best running shoes flat feet",
+        "flat feet running shoes support"
+      ],
+      "intent": "commercial",
+      "existingUrl": "/blog/best-running-shoes",
+      "action": "WAIT",
+      "priority": "low",
+      "priorityScore": 90.2,
+      "reason": "Now ranking at position 7.5 — monitor rather than act. 2.1K clicks in the current period.",
+      "suggestedTitle": "Best Running Shoes: Tested & Compared (2026)",
+      "targetAudience": "Researchers evaluating best running shoes who have not yet chosen a provider.",
+      "recommendedDate": "2025-03-11",
+      "internalLinkTargets": [
+        "/products/running-shoes",
+        "/products/trail-runners"
+      ],
+      "commercialTarget": "/products/running-shoes",
+      "status": "MONITORING",
+      "createdAt": "2025-03-10T08:00:00.000Z",
+      "updatedAt": "2025-03-17T08:00:00.000Z",
+      "baseline": {
+        "capturedAt": "2025-03-10T08:00:00.000Z",
+        "impressions": 97147,
+        "clicks": 1887,
+        "position": 15.21
+      },
+      "history": [
+        {
+          "at": "2025-03-10T08:00:00.000Z",
+          "change": "created",
+          "to": "IDEA",
+          "reason": "38.4K impressions are already reaching this page. Moving from position 12.4 to page 1 is modeled at +2K clicks/month."
+        },
+        {
+          "at": "2025-03-17T08:00:00.000Z",
+          "change": "status",
+          "from": "IDEA",
+          "to": "MONITORING",
+          "reason": "\"best running shoes\" now ranks at position 7.5, so this is no longer the right investment. It was at position 15.2 when this was queued. Moved out of the queue to monitoring."
+        }
+      ]
+    },
+    {
+      "id": "cal_508ee59c7a03",
+      "topic": "Best Running Shoes 2025",
+      "primaryKeyword": "best running shoes 2025",
+      "supportingKeywords": [
+        "best running shoes",
+        "running shoes for flat feet",
+        "top rated running shoes",
+        "best running shoes flat feet",
+        "flat feet running shoes support"
+      ],
+      "intent": "commercial",
+      "existingUrl": "/blog/best-running-shoes",
+      "action": "UPDATE",
+      "priority": "high",
+      "priorityScore": 89.7,
+      "reason": "14.2K impressions are already reaching this page. Moving from position 13.1 to page 1 is modeled at +730 clicks/month.",
+      "suggestedTitle": "Best Running Shoes 2025: Tested & Compared",
+      "targetAudience": "Researchers evaluating best running shoes 2025 who have not yet chosen a provider.",
+      "recommendedDate": "2025-03-18",
+      "internalLinkTargets": [
+        "/products/running-shoes",
+        "/products/trail-runners"
+      ],
+      "commercialTarget": "/products/running-shoes",
+      "status": "IDEA",
+      "createdAt": "2025-03-10T08:00:00.000Z",
+      "updatedAt": "2025-03-17T08:00:00.000Z",
+      "baseline": {
+        "capturedAt": "2025-03-10T08:00:00.000Z",
+        "impressions": 97147,
+        "clicks": 1887,
+        "position": 15.21
+      },
+      "history": [
+        {
+          "at": "2025-03-10T08:00:00.000Z",
+          "change": "created",
+          "to": "IDEA",
+          "reason": "14.2K impressions are already reaching this page. Moving from position 13.1 to page 1 is modeled at +730 clicks/month."
+        }
+      ]
+    },
+    {
+      "id": "cal_761254b972a2",
+      "topic": "Best Trail Running Shoes",
+      "primaryKeyword": "best trail running shoes",
+      "supportingKeywords": [
+        "trail running shoes",
+        "trail running shoes waterproof"
+      ],
+      "intent": "commercial",
+      "existingUrl": "/blog/trail-running-guide",
+      "action": "UPDATE",
+      "priority": "high",
+      "priorityScore": 87.5,
+      "reason": "6.2K impressions are already reaching this page. Moving from position 11.8 to page 1 is modeled at +421 clicks/month.",
+      "suggestedTitle": "Best Trail Running Shoes: Tested & Compared (2026)",
+      "targetAudience": "Researchers evaluating best trail running shoes who have not yet chosen a provider.",
+      "recommendedDate": "2025-03-25",
+      "internalLinkTargets": [
+        "/products/running-shoes",
+        "/products/trail-runners"
+      ],
+      "commercialTarget": "/products/running-shoes",
+      "status": "IDEA",
+      "createdAt": "2025-03-10T08:00:00.000Z",
+      "updatedAt": "2025-03-17T08:00:00.000Z",
+      "baseline": {
+        "capturedAt": "2025-03-10T08:00:00.000Z",
+        "impressions": 18200,
+        "clicks": 518,
+        "position": 12.28
+      },
+      "history": [
+        {
+          "at": "2025-03-10T08:00:00.000Z",
+          "change": "created",
+          "to": "IDEA",
+          "reason": "6.2K impressions are already reaching this page. Moving from position 11.8 to page 1 is modeled at +421 clicks/month."
+        }
+      ]
+    },
+    {
+      "id": "cal_cd49996f7bda",
+      "topic": "Running Shoe Reviews",
+      "primaryKeyword": "running shoe reviews",
+      "supportingKeywords": [],
+      "intent": "commercial",
+      "existingUrl": "/blog/running-shoe-reviews",
+      "action": "UPDATE",
+      "priority": "high",
+      "priorityScore": 87.1,
+      "reason": "7.4K impressions are already reaching this page. Moving from position 11.2 to page 1 is modeled at +923 clicks/month.",
+      "suggestedTitle": "Running Shoe Reviews: Tested & Compared (2026)",
+      "targetAudience": "Researchers evaluating running shoe reviews who have not yet chosen a provider.",
+      "recommendedDate": "2025-03-28",
+      "internalLinkTargets": [
+        "/products/running-shoes",
+        "/products/trail-runners"
+      ],
+      "commercialTarget": "/products/running-shoes",
+      "status": "IDEA",
+      "createdAt": "2025-03-10T08:00:00.000Z",
+      "updatedAt": "2025-03-17T08:00:00.000Z",
+      "baseline": {
+        "capturedAt": "2025-03-10T08:00:00.000Z",
+        "impressions": 7400,
+        "clicks": 88,
+        "position": 11.2
+      },
+      "history": [
+        {
+          "at": "2025-03-10T08:00:00.000Z",
+          "change": "created",
+          "to": "IDEA",
+          "reason": "7.4K impressions are already reaching this page. Moving from position 11.2 to page 1 is modeled at +923 clicks/month."
+        }
+      ]
+    },
+    {
+      "id": "cal_58433fc8c754",
+      "topic": "Top Rated Running Shoes",
+      "primaryKeyword": "top rated running shoes",
+      "supportingKeywords": [
+        "best running shoes",
+        "best running shoes 2025",
+        "running shoes for flat feet",
+        "best running shoes flat feet",
+        "flat feet running shoes support"
+      ],
+      "intent": "commercial",
+      "existingUrl": "/blog/best-running-shoes",
+      "action": "UPDATE",
+      "priority": "high",
+      "priorityScore": 86.4,
+      "reason": "9.1K impressions are already reaching this page. Moving from position 14.8 to page 1 is modeled at +708 clicks/month.",
+      "suggestedTitle": "Top Rated Running Shoes: Tested & Compared (2026)",
+      "targetAudience": "Researchers evaluating top rated running shoes who have not yet chosen a provider.",
+      "recommendedDate": "2025-04-01",
+      "internalLinkTargets": [
+        "/products/running-shoes",
+        "/products/trail-runners"
+      ],
+      "commercialTarget": "/products/running-shoes",
+      "status": "IDEA",
+      "createdAt": "2025-03-10T08:00:00.000Z",
+      "updatedAt": "2025-03-17T08:00:00.000Z",
+      "baseline": {
+        "capturedAt": "2025-03-10T08:00:00.000Z",
+        "impressions": 97147,
+        "clicks": 1887,
+        "position": 15.21
+      },
+      "history": [
+        {
+          "at": "2025-03-10T08:00:00.000Z",
+          "change": "created",
+          "to": "IDEA",
+          "reason": "9.1K impressions are already reaching this page. Moving from position 14.8 to page 1 is modeled at +708 clicks/month."
+        }
+      ]
+    },
+    {
+      "id": "cal_cf3702662342",
+      "topic": "Best Running Shoes Flat Feet",
+      "primaryKeyword": "best running shoes flat feet",
+      "supportingKeywords": [
+        "best running shoes",
+        "best running shoes 2025",
+        "running shoes for flat feet",
+        "top rated running shoes",
+        "flat feet running shoes support"
+      ],
+      "intent": "commercial",
+      "existingUrl": "/blog/best-running-shoes",
+      "action": "UPDATE",
+      "priority": "high",
+      "priorityScore": 76.8,
+      "reason": "6.8K impressions are already reaching this page. Moving from position 17.9 to page 1 is modeled at +1.1K clicks/month.",
+      "suggestedTitle": "Best Running Shoes Flat Feet: Tested & Compared (2026)",
+      "targetAudience": "Researchers evaluating best running shoes flat feet who have not yet chosen a provider.",
+      "recommendedDate": "2025-04-08",
+      "internalLinkTargets": [
+        "/products/running-shoes",
+        "/products/trail-runners"
+      ],
+      "commercialTarget": "/products/running-shoes",
+      "status": "IDEA",
+      "createdAt": "2025-03-10T08:00:00.000Z",
+      "updatedAt": "2025-03-17T08:00:00.000Z",
+      "baseline": {
+        "capturedAt": "2025-03-10T08:00:00.000Z",
+        "impressions": 97147,
+        "clicks": 1887,
+        "position": 15.21
+      },
+      "history": [
+        {
+          "at": "2025-03-10T08:00:00.000Z",
+          "change": "created",
+          "to": "IDEA",
+          "reason": "6.8K impressions are already reaching this page. Moving from position 17.9 to page 1 is modeled at +1.1K clicks/month."
+        }
+      ]
+    },
+    {
+      "id": "cal_b2341eb36a2d",
+      "topic": "Running Shoes for Flat Feet",
+      "primaryKeyword": "running shoes for flat feet",
+      "supportingKeywords": [
+        "best running shoes",
+        "best running shoes 2025",
+        "top rated running shoes",
+        "best running shoes flat feet",
+        "flat feet running shoes support"
+      ],
+      "intent": "informational",
+      "existingUrl": "/blog/best-running-shoes",
+      "action": "UPDATE",
+      "priority": "high",
+      "priorityScore": 71.7,
+      "reason": "12.4K impressions are already reaching this page. Moving from position 18.2 to page 1 is modeled at +1.9K clicks/month.",
+      "suggestedTitle": "Running Shoes for Flat Feet: A Practical Guide",
+      "targetAudience": "People learning about running shoes for flat feet who may not know the options available yet.",
+      "recommendedDate": "2025-04-15",
+      "internalLinkTargets": [
+        "/products/running-shoes",
+        "/products/trail-runners"
+      ],
+      "commercialTarget": "/products/running-shoes",
+      "status": "IDEA",
+      "createdAt": "2025-03-10T08:00:00.000Z",
+      "updatedAt": "2025-03-17T08:00:00.000Z",
+      "baseline": {
+        "capturedAt": "2025-03-10T08:00:00.000Z",
+        "impressions": 97147,
+        "clicks": 1887,
+        "position": 15.21
+      },
+      "history": [
+        {
+          "at": "2025-03-10T08:00:00.000Z",
+          "change": "created",
+          "to": "IDEA",
+          "reason": "12.4K impressions are already reaching this page. Moving from position 18.2 to page 1 is modeled at +1.9K clicks/month."
+        }
+      ]
+    },
+    {
+      "id": "cal_07860744805f",
+      "topic": "Flat Feet Running Shoes Support",
+      "primaryKeyword": "flat feet running shoes support",
+      "supportingKeywords": [
+        "best running shoes",
+        "best running shoes 2025",
+        "running shoes for flat feet",
+        "top rated running shoes",
+        "best running shoes flat feet"
+      ],
+      "intent": "informational",
+      "existingUrl": "/blog/best-running-shoes",
+      "action": "UPDATE",
+      "priority": "medium",
+      "priorityScore": 66.5,
+      "reason": "5.2K impressions are already reaching this page. Moving from position 19.4 to page 1 is modeled at +837 clicks/month.",
+      "suggestedTitle": "Flat Feet Running Shoes Support: A Practical Guide",
+      "targetAudience": "People learning about flat feet running shoes support who may not know the options available yet.",
+      "recommendedDate": "2025-04-18",
+      "internalLinkTargets": [
+        "/products/running-shoes",
+        "/products/trail-runners"
+      ],
+      "commercialTarget": "/products/running-shoes",
+      "status": "IDEA",
+      "createdAt": "2025-03-10T08:00:00.000Z",
+      "updatedAt": "2025-03-17T08:00:00.000Z",
+      "baseline": {
+        "capturedAt": "2025-03-10T08:00:00.000Z",
+        "impressions": 97147,
+        "clicks": 1887,
+        "position": 15.21
+      },
+      "history": [
+        {
+          "at": "2025-03-10T08:00:00.000Z",
+          "change": "created",
+          "to": "IDEA",
+          "reason": "5.2K impressions are already reaching this page. Moving from position 19.4 to page 1 is modeled at +837 clicks/month."
+        }
+      ]
+    },
+    {
+      "id": "cal_73642e64de41",
+      "topic": "Running Shoes for Beginners",
+      "primaryKeyword": "running shoes for beginners",
+      "supportingKeywords": [
+        "beginner running shoes guide",
+        "do running shoes matter"
+      ],
+      "intent": "informational",
+      "existingUrl": "/blog/beginners-guide",
+      "action": "WAIT",
+      "priority": "low",
+      "priorityScore": 71.7,
+      "reason": "Now ranking at position 4.2 — monitor rather than act. 91 clicks in the current period.",
+      "suggestedTitle": "Running Shoes for Beginners: A Practical Guide",
+      "targetAudience": "People learning about running shoes for beginners who may not know the options available yet.",
+      "recommendedDate": "2025-04-15",
+      "internalLinkTargets": [
+        "/products/running-shoes",
+        "/products/trail-runners"
+      ],
+      "commercialTarget": "/products/running-shoes",
+      "status": "MONITORING",
+      "createdAt": "2025-03-10T08:00:00.000Z",
+      "updatedAt": "2025-03-17T08:00:00.000Z",
+      "baseline": {
+        "capturedAt": "2025-03-10T08:00:00.000Z",
+        "impressions": 16941,
+        "clicks": 127,
+        "position": 4.49
+      },
+      "history": [
+        {
+          "at": "2025-03-10T08:00:00.000Z",
+          "change": "created",
+          "to": "IDEA",
+          "reason": "At position 4.2 this query should earn about 6.74%. Closing the gap is worth roughly +3.3K clicks/month with no ranking change — only the title and description need to improve."
+        },
+        {
+          "at": "2025-03-17T08:00:00.000Z",
+          "change": "status",
+          "from": "IDEA",
+          "to": "MONITORING",
+          "reason": "\"running shoes for beginners\" now ranks at position 4.2, so this is no longer the right investment. It was at position 4.5 when this was queued. Moved out of the queue to monitoring."
+        }
+      ]
+    },
+    {
+      "id": "cal_b7ae720d13d1",
+      "topic": "Beginner Running Shoes Guide",
+      "primaryKeyword": "beginner running shoes guide",
+      "supportingKeywords": [
+        "running shoes for beginners",
+        "do running shoes matter"
+      ],
+      "intent": "informational",
+      "existingUrl": "/blog/beginners-guide",
+      "action": "WAIT",
+      "priority": "low",
+      "priorityScore": 68.9,
+      "reason": "Now ranking at position 5.1 — monitor rather than act. 34 clicks in the current period.",
+      "suggestedTitle": "Beginner Running Shoes Guide: A Practical Guide",
+      "targetAudience": "People learning about beginner running shoes guide who may not know the options available yet.",
+      "recommendedDate": "2025-04-18",
+      "internalLinkTargets": [
+        "/products/running-shoes",
+        "/products/trail-runners"
+      ],
+      "commercialTarget": "/products/running-shoes",
+      "status": "MONITORING",
+      "createdAt": "2025-03-10T08:00:00.000Z",
+      "updatedAt": "2025-03-17T08:00:00.000Z",
+      "baseline": {
+        "capturedAt": "2025-03-10T08:00:00.000Z",
+        "impressions": 16941,
+        "clicks": 127,
+        "position": 4.49
+      },
+      "history": [
+        {
+          "at": "2025-03-10T08:00:00.000Z",
+          "change": "created",
+          "to": "IDEA",
+          "reason": "At position 5.1 this query should earn about 5.18%. Closing the gap is worth roughly +763 clicks/month with no ranking change — only the title and description need to improve."
+        },
+        {
+          "at": "2025-03-17T08:00:00.000Z",
+          "change": "status",
+          "from": "IDEA",
+          "to": "MONITORING",
+          "reason": "\"beginner running shoes guide\" now ranks at position 5.1, so this is no longer the right investment. It was at position 4.5 when this was queued. Moved out of the queue to monitoring."
+        }
+      ]
+    },
+    {
+      "id": "cal_107cac28476c",
+      "topic": "Consolidate \"running shoe reviews\"",
+      "primaryKeyword": "running shoe reviews",
+      "supportingKeywords": [],
+      "intent": "commercial",
+      "existingUrl": "/blog/running-shoe-reviews",
+      "action": "MERGE",
+      "priority": "high",
+      "priorityScore": 85.5,
+      "reason": "3 URLs compete for this query, splitting its signals. Consolidate on /blog/running-shoe-reviews (88 clicks, position 11.2). Fold the unique content from best running shoes, reviews into it, then 301-redirect those URLs to /blog/running-shoe-reviews. If both pages must remain, differentiate their titles and H1s so they target clearly distinct intents, and cross-link them.",
+      "suggestedTitle": "Running Shoe Reviews",
+      "targetAudience": "Researchers evaluating running shoe reviews who have not yet chosen a provider.",
+      "recommendedDate": "2025-04-04",
+      "internalLinkTargets": [
+        "/blog/best-running-shoes",
+        "/reviews"
+      ],
+      "status": "IDEA",
+      "createdAt": "2025-03-10T08:00:00.000Z",
+      "updatedAt": "2025-03-17T08:00:00.000Z",
+      "baseline": {
+        "capturedAt": "2025-03-10T08:00:00.000Z",
+        "impressions": 13900,
+        "clicks": 155,
+        "position": 11.2
+      },
+      "history": [
+        {
+          "at": "2025-03-10T08:00:00.000Z",
+          "change": "created",
+          "to": "IDEA",
+          "reason": "3 URLs compete for this query, splitting its signals. Consolidate on /blog/running-shoe-reviews (88 clicks, position 11.2). Fold the unique content from best running shoes, reviews into it, then 301-redirect those URLs to /blog/running-shoe-reviews. If both pages must remain, differentiate their titles and H1s so they target clearly distinct intents, and cross-link them."
+        }
+      ]
+    }
+  ],
+  "changes": {
+    "wins": [
+      {
+        "label": "best running shoes",
+        "detail": "moved up 4.9 to position 7.5, +992 clicks (38.4K impressions)",
+        "query": "best running shoes",
+        "url": "/blog/best-running-shoes",
+        "metric": "clicks",
+        "current": 2094,
+        "previous": 1102,
+        "delta": 992,
+        "state": "improved"
+      }
+    ],
+    "losses": [],
+    "newOpportunities": [],
+    "resolvedIssues": [
+      {
+        "label": "\"best running shoes\" is on page 2 at position 12.4",
+        "detail": "No longer detected — treated as resolved.",
+        "metric": "status",
+        "current": 0,
+        "previous": 1,
+        "delta": -1,
+        "state": "resolved"
+      }
+    ],
+    "overdue": []
+  },
+  "topPriorities": [
+    {
+      "id": "p2_ebb94c77af15",
+      "kind": "page-two-keyword",
+      "title": "\"best running shoes 2025\" is on page 2 at position 13.1",
+      "summary": "14.2K impressions are already reaching this page. Moving from position 13.1 to page 1 is modeled at +730 clicks/month.",
+      "url": "/blog/best-running-shoes",
+      "query": "best running shoes 2025",
+      "priority": {
+        "priority": "high",
+        "score": 89.7,
+        "factors": [
+          {
+            "name": "Opportunity size",
+            "score": 1,
+            "weight": 0.26,
+            "explanation": "14.2K impressions in the period"
+          },
+          {
+            "name": "Ranking proximity",
+            "score": 0.9760904721403703,
+            "weight": 0.22,
+            "explanation": "ranking 13.1 on page 2, one step from page 1"
+          },
+          {
+            "name": "Commercial intent",
+            "score": 0.8,
+            "weight": 0.14,
+            "explanation": "commercial intent"
+          },
+          {
+            "name": "Revenue value",
+            "score": 1,
+            "weight": 0.14,
+            "explanation": "modeled 2.6K incremental monthly revenue"
+          },
+          {
+            "name": "Conversion value",
+            "score": 0.6279999999999999,
+            "weight": 0.08,
+            "explanation": "the affected page converts at 3.14%"
+          },
+          {
+            "name": "Implementation effort",
+            "score": 0.5,
+            "weight": 0.06,
+            "explanation": "medium effort to implement"
+          }
+        ],
+        "rationale": "Scored 89.7/100, driven by 14.2K impressions in the period, ranking 13.1 on page 2, one step from page 1 and modeled 2.6K incremental monthly revenue.",
+        "effort": "medium",
+        "estimatedMonthlyClicks": 730,
+        "estimatedMonthlyRevenue": 2604
+      },
+      "evidence": [
+        {
+          "label": "Average position",
+          "value": 13.1,
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Impressions",
+          "value": "14.2K",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Clicks",
+          "value": "412",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "CTR",
+          "value": "2.9%",
+          "source": "gsc",
+          "confidence": "derived"
+        },
+        {
+          "label": "Modeled monthly clicks if it reaches position 6",
+          "value": "+730",
+          "source": "derived",
+          "confidence": "modeled"
+        },
+        {
+          "label": "Organic sessions on this page",
+          "value": "1.2K",
+          "source": "ga4",
+          "confidence": "observed"
+        },
+        {
+          "label": "Modeled monthly revenue",
+          "value": "2.6K USD",
+          "source": "derived",
+          "confidence": "modeled"
+        }
+      ],
+      "state": "unchanged",
+      "firstSeen": "2025-03-10T08:00:00.000Z",
+      "lastSeen": "2025-03-17T08:00:00.000Z",
+      "action": {
+        "type": "page-optimization",
+        "optimization": {
+          "url": "/blog/best-running-shoes",
+          "currentTitle": "The Best Running Shoes of 2025: Our Complete Guide to Every Category and Terrain",
+          "suggestedTitle": "Best Running Shoes 2025: Tested & Compared",
+          "currentH1": "The Best Running Shoes of 2025",
+          "suggestedH1": "Best Running Shoes 2025",
+          "suggestedMetaDescription": "Compare the best options for best running shoes 2025, including best running shoes. Updated with real data.",
+          "headingsToAdd": [
+            "Best Running Shoes",
+            "Running Shoes for Flat Feet",
+            "Top Rated Running Shoes",
+            "Best Running Shoes Flat Feet"
+          ],
+          "contentGaps": [
+            "\"running shoes for flat feet\" — 12.4K impressions, position 13.8, not addressed by the current heading structure",
+            "\"top rated running shoes\" — 9.1K impressions, position 10.4, not addressed by the current heading structure",
+            "\"best running shoes flat feet\" — 6.8K impressions, position 13.5, not addressed by the current heading structure",
+            "\"flat feet running shoes support\" — 5.2K impressions, position 15, not addressed by the current heading structure",
+            "\"running shoe size guide\" — 4.2K impressions, position 19.7, not addressed by the current heading structure"
+          ],
+          "internalLinksToAdd": [
+            {
+              "sourceUrl": "/blog/best-running-shoes",
+              "targetUrl": "/products/running-shoes",
+              "anchorText": "running shoes",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "running shoes generated 18.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            },
+            {
+              "sourceUrl": "/blog/best-running-shoes",
+              "targetUrl": "/products/trail-runners",
+              "anchorText": "trail runners",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "trail runners generated 3.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            }
+          ],
+          "ctaRecommendation": "Add a prominent CTA above the fold linking to /products/running-shoes, and repeat it after the comparison section.",
+          "targetQueries": [
+            "best running shoes 2025",
+            "best running shoes",
+            "running shoes for flat feet",
+            "top rated running shoes",
+            "best running shoes flat feet",
+            "flat feet running shoes support"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tech_81d8a13f9c54",
+      "kind": "technical-issue",
+      "title": "1 page points their canonical at a different URL",
+      "summary": "A cross-canonical tells Google to index a different URL instead. If unintended, the page is removed from search results while still being crawled — traffic disappears with no visible error.",
+      "url": "https://stridelabs.example/blog/beginners-guide",
+      "priority": {
+        "priority": "high",
+        "score": 78,
+        "factors": [],
+        "rationale": "A cross-canonical tells Google to index a different URL instead. If unintended, the page is removed from search results while still being crawled — traffic disappears with no visible error.",
+        "effort": "medium"
+      },
+      "evidence": [
+        {
+          "label": "/blog/beginners-guide",
+          "value": "canonical → /blog/best-running-shoes",
+          "source": "crawler",
+          "confidence": "observed"
+        }
+      ],
+      "state": "unchanged",
+      "firstSeen": "",
+      "lastSeen": "",
+      "action": {
+        "type": "dev-ticket",
+        "ticket": {
+          "id": "SEO-3F9C54",
+          "title": "1 page points their canonical at a different URL",
+          "severity": "high",
+          "affectedUrls": [
+            "https://stridelabs.example/blog/beginners-guide"
+          ],
+          "problem": "These pages declare a canonical URL that differs from their own address.",
+          "expectedBehavior": "Canonical tags point at the page itself, unless the page is genuinely a duplicate of another.",
+          "evidence": [
+            {
+              "label": "/blog/beginners-guide",
+              "value": "canonical → /blog/best-running-shoes",
+              "source": "crawler",
+              "confidence": "observed"
+            }
+          ],
+          "acceptanceCriteria": [
+            "Every unintentional cross-canonical is replaced with a self-referencing canonical.",
+            "Intentional cross-canonicals are documented with the reason.",
+            "Affected URLs are re-inspected in Search Console and report the expected canonical."
+          ],
+          "estimatedEffort": "medium"
+        }
+      }
+    },
+    {
+      "id": "ctr_e61ed6ec7d32",
+      "kind": "ctr-gap",
+      "title": "\"running shoes for beginners\" ranks 4.2 but earns only 0.71% CTR",
+      "summary": "At position 4.2 this query should earn about 6.74%. Closing the gap is worth roughly +3.3K clicks/month with no ranking change — only the title and description need to improve.",
+      "url": "/blog/beginners-guide",
+      "query": "running shoes for beginners",
+      "priority": {
+        "priority": "high",
+        "score": 71.7,
+        "factors": [
+          {
+            "name": "Opportunity size",
+            "score": 1,
+            "weight": 0.26,
+            "explanation": "12.8K impressions in the period"
+          },
+          {
+            "name": "Ranking proximity",
+            "score": 0.35,
+            "weight": 0.22,
+            "explanation": "ranking 4.2, within striking distance of the top 3"
+          },
+          {
+            "name": "Commercial intent",
+            "score": 0.45,
+            "weight": 0.14,
+            "explanation": "informational intent"
+          },
+          {
+            "name": "Revenue value",
+            "score": 1,
+            "weight": 0.14,
+            "explanation": "modeled 8.9K incremental monthly revenue"
+          },
+          {
+            "name": "Conversion value",
+            "score": 0.564,
+            "weight": 0.08,
+            "explanation": "the affected page converts at 2.82%"
+          },
+          {
+            "name": "Implementation effort",
+            "score": 1,
+            "weight": 0.06,
+            "explanation": "trivial effort to implement"
+          }
+        ],
+        "rationale": "Scored 71.7/100, driven by 12.8K impressions in the period, modeled 8.9K incremental monthly revenue and informational intent.",
+        "effort": "trivial",
+        "estimatedMonthlyClicks": 3309,
+        "estimatedMonthlyRevenue": 8855
+      },
+      "evidence": [
+        {
+          "label": "Average position",
+          "value": 4.2,
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Actual CTR",
+          "value": "0.71%",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Expected CTR at this position",
+          "value": "6.74%",
+          "source": "derived",
+          "confidence": "modeled"
+        },
+        {
+          "label": "Impressions",
+          "value": "12.8K",
+          "source": "gsc",
+          "confidence": "observed"
+        },
+        {
+          "label": "Modeled monthly clicks recovered",
+          "value": "+3.3K",
+          "source": "derived",
+          "confidence": "modeled"
+        }
+      ],
+      "state": "unchanged",
+      "firstSeen": "2025-03-10T08:00:00.000Z",
+      "lastSeen": "2025-03-17T08:00:00.000Z",
+      "action": {
+        "type": "page-optimization",
+        "optimization": {
+          "url": "/blog/beginners-guide",
+          "currentTitle": "Running Shoes for Beginners",
+          "suggestedTitle": "Running Shoes for Beginners: A Practical Guide",
+          "currentH1": "Running Shoes for Beginners",
+          "suggestedH1": "Running Shoes for Beginners",
+          "suggestedMetaDescription": "Everything you need to know about running shoes for beginners, including beginner running shoes guide. Clear, practical answers.",
+          "headingsToAdd": [
+            "Beginner Running Shoes Guide",
+            "Do Running Shoes Matter"
+          ],
+          "contentGaps": [
+            "\"beginner running shoes guide\" — 4.1K impressions, position 5.1, not addressed by the current heading structure",
+            "\"do running shoes matter\" — 41 impressions, position 32.1, not addressed by the current heading structure"
+          ],
+          "internalLinksToAdd": [
+            {
+              "sourceUrl": "/blog/beginners-guide",
+              "targetUrl": "/products/running-shoes",
+              "anchorText": "running shoes",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "running shoes generated 18.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            },
+            {
+              "sourceUrl": "/blog/beginners-guide",
+              "targetUrl": "/products/trail-runners",
+              "anchorText": "trail runners",
+              "placement": "Within the body copy, at the first point the reader is ready to act.",
+              "reason": "trail runners generated 3.4K USD from organic traffic in this period.",
+              "priority": "medium"
+            }
+          ],
+          "ctaRecommendation": "Close with a soft, contextual CTA to /products/running-shoes once the question has been fully answered.",
+          "targetQueries": [
+            "running shoes for beginners",
+            "beginner running shoes guide",
+            "do running shoes matter"
+          ]
+        }
+      }
+    }
+  ],
+  "capabilities": {
+    "capabilities": [
+      {
+        "id": "search-console",
+        "status": "available",
+        "required": true,
+        "provider": "fixture"
+      },
+      {
+        "id": "analytics",
+        "status": "available",
+        "required": false,
+        "provider": "fixture"
+      },
+      {
+        "id": "crawler",
+        "status": "available",
+        "required": false,
+        "provider": "fixture"
+      },
+      {
+        "id": "backlinks",
+        "status": "unavailable",
+        "required": false,
+        "reason": "Not connected in this fixture.",
+        "remediation": "Connect the provider."
+      },
+      {
+        "id": "performance",
+        "status": "unavailable",
+        "required": false,
+        "reason": "Not connected in this fixture.",
+        "remediation": "Connect the provider."
+      }
+    ],
+    "degraded": [
+      "Backlink intelligence",
+      "Outreach targets",
+      "Core Web Vitals scoring"
+    ]
+  }
+}

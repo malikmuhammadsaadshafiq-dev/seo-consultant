@@ -1,0 +1,1708 @@
+<!doctype html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>SEO Dashboard — Stride Labs</title>
+<style>:root {
+  color-scheme: light dark;
+
+  /* Neutrals */
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #fbfbfd;
+  --surface-hover: #f4f5f8;
+  --border: #e4e6ec;
+  --border-strong: #d2d5de;
+  --text: #14161c;
+  --text-secondary: #565b69;
+  --text-muted: #838a99;
+
+  /* Brand */
+  --accent: #4f46e5;
+  --accent-soft: #eef0ff;
+  --accent-text: #4338ca;
+
+  /* Semantic */
+  --positive: #0f9d63;
+  --positive-soft: #e6f6ef;
+  --warning: #c2740a;
+  --warning-soft: #fdf3e3;
+  --negative: #d5384f;
+  --negative-soft: #fdecef;
+  --neutral: #6b7280;
+
+  /* Priority */
+  --critical: #d5384f;
+  --high: #de6b1f;
+  --medium: #b08a12;
+  --low: #6b7280;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(18, 20, 28, 0.04), 0 4px 12px rgba(18, 20, 28, 0.04);
+  --shadow-lg: 0 2px 4px rgba(18, 20, 28, 0.05), 0 12px 32px rgba(18, 20, 28, 0.08);
+
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0b0d12;
+    --surface: #14171f;
+    --surface-2: #171b24;
+    --surface-hover: #1c212b;
+    --border: #262b36;
+    --border-strong: #333947;
+    --text: #eef0f5;
+    --text-secondary: #a8b0c0;
+    --text-muted: #79828f;
+
+    --accent: #8b85f5;
+    --accent-soft: #1e1f3d;
+    --accent-text: #a5a0ff;
+
+    --positive: #34d399;
+    --positive-soft: #0d2b21;
+    --warning: #fbbf24;
+    --warning-soft: #2b2210;
+    --negative: #fb7185;
+    --negative-soft: #2e1418;
+    --neutral: #8b94a3;
+
+    --critical: #fb7185;
+    --high: #fb923c;
+    --medium: #fbbf24;
+    --low: #8b94a3;
+
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0b0d12;
+  --surface: #14171f;
+  --surface-2: #171b24;
+  --surface-hover: #1c212b;
+  --border: #262b36;
+  --border-strong: #333947;
+  --text: #eef0f5;
+  --text-secondary: #a8b0c0;
+  --text-muted: #79828f;
+  --accent: #8b85f5;
+  --accent-soft: #1e1f3d;
+  --accent-text: #a5a0ff;
+  --positive: #34d399;
+  --positive-soft: #0d2b21;
+  --warning: #fbbf24;
+  --warning-soft: #2b2210;
+  --negative: #fb7185;
+  --negative-soft: #2e1418;
+  --neutral: #8b94a3;
+  --critical: #fb7185;
+  --high: #fb923c;
+  --medium: #fbbf24;
+  --low: #8b94a3;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
+h1 { font-size: 1.35rem; }
+h2 { font-size: 1.05rem; }
+h3 { font-size: 0.95rem; }
+p { margin: 0; }
+a { color: var(--accent-text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* --------------------------------------------------------------------- */
+/* Layout                                                                 */
+/* --------------------------------------------------------------------- */
+
+.shell { max-width: 1240px; margin: 0 auto; padding: 0 24px 72px; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+.topbar-inner {
+  max-width: 1240px; margin: 0 auto; padding: 14px 24px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark { flex: none; width: 30px; height: 30px; }
+.brand-text { min-width: 0; }
+.brand-title { font-size: 0.95rem; font-weight: 650; letter-spacing: -0.015em; }
+.brand-sub {
+  font-size: 0.78rem; color: var(--text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.topbar-spacer { flex: 1 1 auto; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+.icon-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text-secondary); cursor: pointer; transition: background 120ms, color 120ms;
+}
+.icon-button:hover { background: var(--surface-hover); color: var(--text); }
+
+/* --------------------------------------------------------------------- */
+/* Cards                                                                  */
+/* --------------------------------------------------------------------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border);
+}
+.card-head h2 { display: flex; align-items: center; gap: 8px; }
+.card-body { padding: 20px; }
+.card-note { font-size: 0.8rem; color: var(--text-muted); }
+
+.section { margin-bottom: 28px; scroll-margin-top: 80px; }
+.section-title {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 14px; font-size: 0.78rem; font-weight: 650;
+  text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted);
+}
+.section-title::after {
+  content: ''; flex: 1 1 auto; height: 1px; background: var(--border);
+}
+
+.grid { display: grid; gap: 16px; }
+.grid--kpi { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.grid--split { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: start; }
+.grid--two { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+
+@media (max-width: 880px) {
+  .grid--split { grid-template-columns: minmax(0, 1fr); }
+  .shell { padding: 0 16px 48px; }
+  .topbar-inner { padding: 12px 16px; }
+}
+
+/* --------------------------------------------------------------------- */
+/* KPI cards                                                              */
+/* --------------------------------------------------------------------- */
+
+.kpi { padding: 16px 18px; }
+.kpi-label {
+  font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--text-muted);
+}
+.kpi-value {
+  margin-top: 6px; font-size: 1.75rem; font-weight: 640;
+  letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+}
+.kpi-foot { margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kpi-delta {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.kpi-delta--up { color: var(--positive); }
+.kpi-delta--down { color: var(--negative); }
+.kpi-delta--flat { color: var(--text-muted); font-weight: 500; }
+
+.sparkline { width: 88px; height: 28px; overflow: visible; }
+.sparkline--up path { stroke: var(--positive); }
+.sparkline--down path { stroke: var(--negative); }
+
+/* --------------------------------------------------------------------- */
+/* Health                                                                 */
+/* --------------------------------------------------------------------- */
+
+.gauge { width: 100%; max-width: 210px; display: block; margin: 0 auto; }
+.gauge-track { stroke: var(--border); }
+.gauge-fill--excellent { stroke: var(--positive); }
+.gauge-fill--good { stroke: var(--accent); }
+.gauge-fill--fair { stroke: var(--warning); }
+.gauge-fill--poor { stroke: var(--negative); }
+.gauge-score {
+  font-size: 46px; font-weight: 660; fill: var(--text);
+  letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
+}
+.gauge-grade { font-size: 11px; font-weight: 650; fill: var(--text-muted); letter-spacing: 0.12em; }
+.gauge-meta { font-size: 11px; }
+.gauge-delta--up { fill: var(--positive); font-weight: 600; }
+.gauge-delta--down { fill: var(--negative); font-weight: 600; }
+.gauge-delta--flat { fill: var(--text-muted); }
+
+.category-list { display: flex; flex-direction: column; gap: 14px; }
+.category { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+.category-name { font-size: 0.86rem; font-weight: 550; }
+.category-score {
+  font-size: 0.86rem; font-weight: 620; font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+.category-bar-wrap { grid-column: 1 / -1; }
+.category-explain { grid-column: 1 / -1; font-size: 0.79rem; color: var(--text-muted); }
+
+.score-bar {
+  height: 6px; border-radius: 999px; background: var(--border);
+  overflow: hidden;
+}
+.score-bar--unmeasured {
+  background: repeating-linear-gradient(
+    -45deg, var(--border), var(--border) 4px, transparent 4px, transparent 8px
+  );
+}
+.score-bar-fill { height: 100%; border-radius: 999px; transition: width 400ms ease; }
+.score-bar-fill--excellent { background: var(--positive); }
+.score-bar-fill--good { background: var(--accent); }
+.score-bar-fill--fair { background: var(--warning); }
+.score-bar-fill--poor { background: var(--negative); }
+
+/* --------------------------------------------------------------------- */
+/* Charts                                                                 */
+/* --------------------------------------------------------------------- */
+
+.chart-figure { margin: 0; }
+.chart-caption {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+  font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);
+}
+.chart { width: 100%; height: 220px; }
+.chart-grid { stroke: var(--border); stroke-width: 1; }
+.chart-dot { stroke: var(--surface); stroke-width: 1.5; }
+.chart-axis-label { font-size: 11px; fill: var(--text-muted); }
+.chart-legend { display: flex; gap: 14px; font-weight: 500; color: var(--text-muted); }
+.chart-legend--wrap { flex-wrap: wrap; margin-top: 10px; font-size: 0.79rem; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-swatch { width: 9px; height: 9px; border-radius: 3px; background: var(--accent); }
+.legend-swatch--top3 { background: var(--positive); }
+.legend-swatch--page1 { background: var(--accent); }
+.legend-swatch--page2 { background: var(--warning); }
+.legend-swatch--beyond { background: var(--border-strong); }
+
+.chart-figure--empty .chart-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; height: 180px; border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm); color: var(--text-muted);
+  font-size: 0.85rem; text-align: center; padding: 16px;
+}
+
+.dist-bar {
+  display: flex; height: 30px; border-radius: var(--radius-sm);
+  overflow: hidden; background: var(--border);
+}
+.dist-segment { transition: filter 120ms; }
+.dist-segment:hover { filter: brightness(1.08); }
+.dist-segment--top3 { background: var(--positive); }
+.dist-segment--page1 { background: var(--accent); }
+.dist-segment--page2 { background: var(--warning); }
+.dist-segment--beyond { background: var(--border-strong); }
+
+/* --------------------------------------------------------------------- */
+/* Priorities                                                             */
+/* --------------------------------------------------------------------- */
+
+.priority-list { display: flex; flex-direction: column; gap: 14px; }
+.priority {
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px; padding: 18px 20px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); box-shadow: var(--shadow);
+}
+.priority-rank {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent-text);
+  font-weight: 680; font-size: 0.92rem; font-variant-numeric: tabular-nums;
+}
+.priority-title { font-size: 1rem; font-weight: 620; margin-bottom: 4px; }
+.priority-summary { color: var(--text-secondary); font-size: 0.89rem; margin-bottom: 12px; }
+.priority-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+.evidence {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 12px; border-radius: var(--radius-sm);
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.evidence-item { display: flex; flex-direction: column; min-width: 96px; }
+.evidence-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.evidence-value { font-size: 0.92rem; font-weight: 620; font-variant-numeric: tabular-nums; }
+.evidence-item--modeled .evidence-value::after {
+  content: 'modeled'; margin-left: 6px; font-size: 0.62rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.05em; color: var(--warning);
+  background: var(--warning-soft); padding: 1px 5px; border-radius: 4px; vertical-align: middle;
+}
+
+.rationale {
+  margin-top: 12px; padding-left: 12px; border-left: 2px solid var(--border-strong);
+  font-size: 0.84rem; color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------- */
+/* Badges                                                                 */
+/* --------------------------------------------------------------------- */
+
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 9px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 640;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.badge--critical { color: #fff; background: var(--critical); }
+.badge--high { color: #fff; background: var(--high); }
+.badge--medium { color: #fff; background: var(--medium); }
+.badge--low { color: var(--text-secondary); background: transparent; border-color: var(--border-strong); }
+.badge--neutral { color: var(--text-secondary); background: var(--surface-2); border-color: var(--border); }
+.badge--new { color: var(--accent-text); background: var(--accent-soft); }
+.badge--improved { color: var(--positive); background: var(--positive-soft); }
+.badge--declining { color: var(--negative); background: var(--negative-soft); }
+.badge--resolved { color: var(--positive); background: var(--positive-soft); }
+.badge--overdue { color: var(--negative); background: var(--negative-soft); }
+.badge--unchanged { color: var(--text-muted); background: var(--surface-2); border-color: var(--border); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.pill strong { color: var(--text); }
+
+/* --------------------------------------------------------------------- */
+/* Tables                                                                 */
+/* --------------------------------------------------------------------- */
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+thead th {
+  position: sticky; top: 0; z-index: 1;
+  padding: 9px 12px; text-align: left; white-space: nowrap;
+  font-size: 0.71rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--text-muted); background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--surface-hover); }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mono { font-family: var(--font-mono); font-size: 0.82em; }
+.truncate { max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wrap { max-width: 380px; }
+
+/* --------------------------------------------------------------------- */
+/* Filter                                                                 */
+/* --------------------------------------------------------------------- */
+
+.toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.search {
+  flex: 1 1 200px; min-width: 160px;
+  padding: 7px 11px; font: inherit; font-size: 0.85rem;
+  color: var(--text); background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.search::placeholder { color: var(--text-muted); }
+.chip {
+  padding: 5px 11px; font: inherit; font-size: 0.78rem; font-weight: 600;
+  color: var(--text-secondary); background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
+  transition: background 120ms, color 120ms, border-color 120ms;
+}
+.chip:hover { background: var(--surface-hover); color: var(--text); }
+.chip[aria-pressed='true'] {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+
+/* --------------------------------------------------------------------- */
+/* Disclosure                                                             */
+/* --------------------------------------------------------------------- */
+
+details { border-top: 1px solid var(--border); }
+details:first-of-type { border-top: none; }
+summary {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 4px; cursor: pointer; list-style: none;
+  font-size: 0.89rem; font-weight: 550;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: ''; flex: none; margin-left: auto;
+  width: 7px; height: 7px; border-right: 1.5px solid var(--text-muted);
+  border-bottom: 1.5px solid var(--text-muted); transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+details[open] > summary::after { transform: rotate(-135deg); }
+summary:hover { color: var(--accent-text); }
+.details-body { padding: 0 4px 16px; font-size: 0.86rem; color: var(--text-secondary); }
+.details-body h4 { margin: 14px 0 6px; font-size: 0.8rem; color: var(--text); }
+.details-body ul { margin: 6px 0; padding-left: 20px; }
+.details-body li { margin-bottom: 4px; }
+.details-body code {
+  font-family: var(--font-mono); font-size: 0.85em;
+  background: var(--surface-2); border: 1px solid var(--border);
+  padding: 1px 5px; border-radius: 4px;
+}
+.checklist { list-style: none; padding-left: 0; }
+.checklist li { position: relative; padding-left: 22px; }
+.checklist li::before {
+  content: ''; position: absolute; left: 0; top: 4px;
+  width: 12px; height: 12px; border: 1.5px solid var(--border-strong); border-radius: 3px;
+}
+
+.copy-block {
+  position: relative; margin: 8px 0;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 0.8rem;
+  color: var(--text); white-space: pre-wrap; word-break: break-word;
+}
+
+/* --------------------------------------------------------------------- */
+/* Empty / notice states                                                  */
+/* --------------------------------------------------------------------- */
+
+.empty {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 36px 20px; text-align: center; color: var(--text-muted);
+  border: 1px dashed var(--border-strong); border-radius: var(--radius-sm);
+}
+.empty strong { color: var(--text-secondary); font-weight: 600; }
+.empty-inline { color: var(--text-muted); font-size: 0.85rem; }
+
+.notice {
+  display: flex; gap: 10px; padding: 12px 14px;
+  border-radius: var(--radius-sm); font-size: 0.85rem;
+  border: 1px solid var(--border); background: var(--surface-2);
+}
+.notice--warn { border-color: color-mix(in srgb, var(--warning) 35%, var(--border)); background: var(--warning-soft); }
+.notice-icon { flex: none; margin-top: 1px; }
+.notice-title { font-weight: 620; margin-bottom: 2px; }
+
+.footer {
+  margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--text-muted);
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+
+@media print {
+  .topbar { position: static; backdrop-filter: none; }
+  .topbar-actions, .toolbar { display: none; }
+  .card, .priority { box-shadow: none; break-inside: avoid; }
+  details { break-inside: avoid; }
+  details:not([open]) > summary::after { display: none; }
+  body { background: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" role="img" aria-label="SEO Consultant" focusable="false">
+  <defs>
+    <linearGradient id="brand-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--accent)"/>
+      <stop offset="100%" stop-color="var(--positive)"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#brand-gradient)"/>
+  <circle cx="14" cy="14" r="6.6" fill="none" stroke="#fff" stroke-width="2" opacity=".95"/>
+  <path d="M10.6 15.6l2.4-2.6 2.1 1.8 2.8-3.6" fill="none" stroke="#fff" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19.1 19.1l4 4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
+      <div class="brand-text">
+        <div class="brand-title">Stride Labs</div>
+        <div class="brand-sub">Mar 10 – Mar 16, 2025 · Weekly report</div>
+      </div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-actions">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg></button>
+      <button class="icon-button" id="print-button" type="button" aria-label="Print or save as PDF" title="Print or save as PDF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 9V4h10v5"/><path d="M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 15h10v6H7z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <section class="section" id="overview">
+  <h2 class="section-title">Overview</h2>
+  <div class="grid grid--split">
+    <div class="card">
+      <div class="card-head"><h2>SEO Health</h2></div>
+      <div class="card-body">
+        <svg class="gauge" viewBox="0 0 200 200" role="img" aria-labelledby="gauge-title-1">
+  <title>SEO health score: 64 out of 100 (fair)</title>
+  <path d="M 20.33 146 A 92 92 0 1 1 179.67 146" class="gauge-track" fill="none" stroke-width="16" stroke-linecap="round" />
+  <path d="M 20.33 146 A 92 92 0 1 1 179.67 146" class="gauge-fill gauge-fill--fair" fill="none" stroke-width="16"
+        stroke-linecap="round" stroke-dasharray="245.87 578.05" />
+  <text x="100" y="96" class="gauge-score" text-anchor="middle">64</text>
+  <text x="100" y="122" class="gauge-grade" text-anchor="middle">FAIR</text>
+  <text x="100" y="146" class="gauge-meta" text-anchor="middle"><tspan class="gauge-delta gauge-delta--up">▲ 1.6 vs last run</tspan></text>
+</svg>
+        <div class="category-list" style="margin-top:20px">
+          <div class="category">
+  <span class="category-name">Technical SEO</span>
+  <span class="category-score">78<span style="opacity:.55;font-weight:500"> · 24% weight</span></span>
+  <div class="category-bar-wrap"><div class="score-bar" role="img" aria-label="Score 78 out of 100"><div class="score-bar-fill score-bar-fill--good" style="width: 78%"></div></div></div>
+  <span class="category-explain">10 technical issues detected (0 critical, 1 high), weighted by the organic traffic each one puts at risk.</span>
+</div><div class="category">
+  <span class="category-name">Content</span>
+  <span class="category-score">62<span style="opacity:.55;font-weight:500"> · 22% weight</span></span>
+  <div class="category-bar-wrap"><div class="score-bar" role="img" aria-label="Score 62 out of 100"><div class="score-bar-fill score-bar-fill--fair" style="width: 62%"></div></div></div>
+  <span class="category-explain">3 unserved topic gaps, 1 cannibalization conflict, 2 thin pages.</span>
+</div><div class="category">
+  <span class="category-name">Organic visibility</span>
+  <span class="category-score">35<span style="opacity:.55;font-weight:500"> · 24% weight</span></span>
+  <div class="category-bar-wrap"><div class="score-bar" role="img" aria-label="Score 35 out of 100"><div class="score-bar-fill score-bar-fill--poor" style="width: 35.3%"></div></div></div>
+  <span class="category-explain">22% of impressions rank on page 1, 78% on page 2.</span>
+</div><div class="category">
+  <span class="category-name">Click-through rate</span>
+  <span class="category-score">91<span style="opacity:.55;font-weight:500"> · 17% weight</span></span>
+  <div class="category-bar-wrap"><div class="score-bar" role="img" aria-label="Score 91 out of 100"><div class="score-bar-fill score-bar-fill--excellent" style="width: 90.5%"></div></div></div>
+  <span class="category-explain">Pages earn 121% of the clicks their positions should produce. 2 pages are materially under-performing.</span>
+</div><div class="category">
+  <span class="category-name">Internal linking</span>
+  <span class="category-score">58<span style="opacity:.55;font-weight:500"> · 13% weight</span></span>
+  <div class="category-bar-wrap"><div class="score-bar" role="img" aria-label="Score 58 out of 100"><div class="score-bar-fill score-bar-fill--fair" style="width: 57.5%"></div></div></div>
+  <span class="category-explain">4 orphan-like pages, and 1 of 2 commercial pages have fewer than 3 internal links pointing at them.</span>
+</div><div class="category">
+  <span class="category-name">Page performance</span>
+  <span class="category-score">—<span style="opacity:.55;font-weight:500"> · not measured</span></span>
+  <div class="category-bar-wrap"><div class="score-bar score-bar--unmeasured"><span class="visually-hidden">Not measured</span></div></div>
+  <span class="category-explain">Not measured — no page performance data was collected.</span>
+</div>
+        </div>
+        <details style="margin-top:16px">
+          <summary>How this score is calculated</summary>
+          <div class="details-body">Each category is scored 0-100 from observed data, then combined using the weights shown. Categories that cannot be measured (because a data source is not connected) are excluded, and their weight is redistributed proportionally across the remaining categories, so the score always reflects what is actually known about this site rather than what is missing.</div>
+        </details>
+      </div>
+    </div>
+    <div>
+      <div class="grid grid--kpi"><div class="card kpi">
+  <div class="kpi-label">Organic clicks</div>
+  <div class="kpi-value">5,956</div>
+  <div class="kpi-foot">
+    <span class="kpi-delta kpi-delta--up">▲ +23.5%</span>
+    <svg class="sparkline sparkline--up" viewBox="0 0 88 28" role="img" aria-hidden="true" focusable="false"><path d="M 0 26 L 88 2" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </div>
+</div><div class="card kpi">
+  <div class="kpi-label">Impressions</div>
+  <div class="kpi-value">161,036</div>
+  <div class="kpi-foot">
+    <span class="kpi-delta kpi-delta--flat"> 0%</span>
+    <svg class="sparkline sparkline--down" viewBox="0 0 88 28" role="img" aria-hidden="true" focusable="false"><path d="M 0 26 L 88 26" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </div>
+</div><div class="card kpi">
+  <div class="kpi-label">CTR</div>
+  <div class="kpi-value">4%</div>
+  <div class="kpi-foot">
+    <span class="kpi-delta kpi-delta--up">▲ +23.5%</span>
+    <svg class="sparkline sparkline--up" viewBox="0 0 88 28" role="img" aria-hidden="true" focusable="false"><path d="M 0 26 L 88 2" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </div>
+</div><div class="card kpi">
+  <div class="kpi-label">Avg. position</div>
+  <div class="kpi-value">9.7</div>
+  <div class="kpi-foot">
+    <span class="kpi-delta kpi-delta--up">▲ -21.5%</span>
+    <svg class="sparkline sparkline--up" viewBox="0 0 88 28" role="img" aria-hidden="true" focusable="false"><path d="M 0 2 L 88 26" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </div>
+</div><div class="card kpi">
+  <div class="kpi-label">Organic sessions</div>
+  <div class="kpi-value">4,182</div>
+  <div class="kpi-foot">
+    <span class="kpi-delta kpi-delta--flat"> 0%</span>
+    <svg class="sparkline sparkline--down" viewBox="0 0 88 28" role="img" aria-hidden="true" focusable="false"><path d="M 0 26 L 88 26" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </div>
+</div><div class="card kpi">
+  <div class="kpi-label">Conversions</div>
+  <div class="kpi-value">183</div>
+  <div class="kpi-foot">
+    <span class="kpi-delta kpi-delta--flat"> 0%</span>
+    <svg class="sparkline sparkline--down" viewBox="0 0 88 28" role="img" aria-hidden="true" focusable="false"><path d="M 0 26 L 88 26" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </div>
+</div><div class="card kpi">
+  <div class="kpi-label">Revenue</div>
+  <div class="kpi-value">$30,055</div>
+  <div class="kpi-foot">
+    <span class="kpi-delta kpi-delta--flat"> 0%</span>
+    <svg class="sparkline sparkline--down" viewBox="0 0 88 28" role="img" aria-hidden="true" focusable="false"><path d="M 0 26 L 88 26" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </div>
+</div></div>
+      <div class="card" style="margin-top:16px">
+  <div class="card-head">
+    <h2>Where impressions rank</h2>
+    <span class="card-note">Share of total impressions by position band</span>
+  </div>
+  <div class="card-body"><div class="dist"><div class="dist-bar" role="img" aria-label="Impression distribution by ranking position"><div class="dist-segment dist-segment--top3" style="width: 1.12%" title="Positions 1–3: 1.8K impressions (1.1%)"><span class="visually-hidden">Positions 1–3: 1.1%</span></div><div class="dist-segment dist-segment--page1" style="width: 21.05%" title="Positions 4–10: 33.9K impressions (21.1%)"><span class="visually-hidden">Positions 4–10: 21.1%</span></div><div class="dist-segment dist-segment--page2" style="width: 77.81%" title="Positions 11–20: 125.3K impressions (77.8%)"><span class="visually-hidden">Positions 11–20: 77.8%</span></div><div class="dist-segment dist-segment--beyond" style="width: 0.02%" title="Beyond 20: 36 impressions (0%)"><span class="visually-hidden">Beyond 20: 0%</span></div></div><div class="chart-legend chart-legend--wrap"><span class="legend-item"><span class="legend-swatch legend-swatch--top3"></span>Positions 1–3 <strong>1%</strong></span><span class="legend-item"><span class="legend-swatch legend-swatch--page1"></span>Positions 4–10 <strong>21%</strong></span><span class="legend-item"><span class="legend-swatch legend-swatch--page2"></span>Positions 11–20 <strong>78%</strong></span><span class="legend-item"><span class="legend-swatch legend-swatch--beyond"></span>Beyond 20 <strong>0%</strong></span></div></div></div>
+</div>
+    </div>
+  </div>
+</section>
+  <section class="section" id="priorities">
+  <h2 class="section-title">Do this next</h2>
+  <div class="priority-list">
+    <article class="priority">
+  <div class="priority-rank">1</div>
+  <div>
+    <div class="priority-title">&quot;best running shoes 2025&quot; is on page 2 at position 13.1</div>
+    <p class="priority-summary">14.2K impressions are already reaching this page. Moving from position 13.1 to page 1 is modeled at +730 clicks/month.</p>
+    <div class="priority-meta">
+      <span class="badge badge--high">high</span>
+      <span class="badge badge--unchanged">unchanged</span>
+      <span class="pill">Effort <strong>medium</strong></span>
+      <span class="pill">Modeled <strong>+730 clicks/mo</strong></span>
+      <span class="pill mono">/blog/best-running-shoes</span>
+    </div>
+    <div class="evidence"><div class="evidence-item">
+        <span class="evidence-label">Average position</span>
+        <span class="evidence-value">13.1</span>
+      </div><div class="evidence-item">
+        <span class="evidence-label">Impressions</span>
+        <span class="evidence-value">14.2K</span>
+      </div><div class="evidence-item">
+        <span class="evidence-label">Clicks</span>
+        <span class="evidence-value">412</span>
+      </div><div class="evidence-item">
+        <span class="evidence-label">CTR</span>
+        <span class="evidence-value">2.9%</span>
+      </div><div class="evidence-item evidence-item--modeled">
+        <span class="evidence-label">Modeled monthly clicks if it reaches position 6</span>
+        <span class="evidence-value">+730</span>
+      </div><div class="evidence-item">
+        <span class="evidence-label">Organic sessions on this page</span>
+        <span class="evidence-value">1.2K</span>
+      </div><div class="evidence-item evidence-item--modeled">
+        <span class="evidence-label">Modeled monthly revenue</span>
+        <span class="evidence-value">2.6K USD</span>
+      </div></div>
+    <p class="rationale">Scored 89.7/100, driven by 14.2K impressions in the period, ranking 13.1 on page 2, one step from page 1 and modeled 2.6K incremental monthly revenue.</p>
+    <details>
+  <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0 5 5l-1.6 1.6a1 1 0 0 1-1.4 0l-.8-.8-6.4 6.4a2.1 2.1 0 0 1-3-3l6.4-6.4-.8-.8a1 1 0 0 1 0-1.4z"/></svg> Ship the fix</summary>
+  <div class="details-body">
+    <h4>Title tag</h4>
+    <p style="color:var(--text-muted)">Current: The Best Running Shoes of 2025: Our Complete Guide to Every Category and Terrain</p>
+    <div class="copy-block">Best Running Shoes 2025: Tested &amp; Compared</div>
+    <h4>H1</h4>
+    <div class="copy-block">Best Running Shoes 2025</div>
+    <h4>Meta description</h4>
+    <div class="copy-block">Compare the best options for best running shoes 2025, including best running shoes. Updated with real data.</div>
+    <h4>Sections to add</h4><ul><li>Best Running Shoes</li><li>Running Shoes for Flat Feet</li><li>Top Rated Running Shoes</li><li>Best Running Shoes Flat Feet</li></ul>
+    <h4>Content gaps to close</h4><ul><li>&quot;running shoes for flat feet&quot; — 12.4K impressions, position 13.8, not addressed by the current heading structure</li><li>&quot;top rated running shoes&quot; — 9.1K impressions, position 10.4, not addressed by the current heading structure</li><li>&quot;best running shoes flat feet&quot; — 6.8K impressions, position 13.5, not addressed by the current heading structure</li><li>&quot;flat feet running shoes support&quot; — 5.2K impressions, position 15, not addressed by the current heading structure</li><li>&quot;running shoe size guide&quot; — 4.2K impressions, position 19.7, not addressed by the current heading structure</li></ul>
+    <h4>Internal links to add</h4><ul><li><code>/products/running-shoes</code> — anchor "running shoes". running shoes generated 18.4K USD from organic traffic in this period.</li><li><code>/products/trail-runners</code> — anchor "trail runners". trail runners generated 3.4K USD from organic traffic in this period.</li></ul>
+    <h4>Call to action</h4><p>Add a prominent CTA above the fold linking to /products/running-shoes, and repeat it after the comparison section.</p>
+  </div>
+</details>
+  </div>
+</article><article class="priority">
+  <div class="priority-rank">2</div>
+  <div>
+    <div class="priority-title">1 page points their canonical at a different URL</div>
+    <p class="priority-summary">A cross-canonical tells Google to index a different URL instead. If unintended, the page is removed from search results while still being crawled — traffic disappears with no visible error.</p>
+    <div class="priority-meta">
+      <span class="badge badge--high">high</span>
+      <span class="badge badge--unchanged">unchanged</span>
+      <span class="pill">Effort <strong>medium</strong></span>
+      
+      <span class="pill mono">https://stridelabs.example/blog/beginners-guide</span>
+    </div>
+    <div class="evidence"><div class="evidence-item">
+        <span class="evidence-label">/blog/beginners-guide</span>
+        <span class="evidence-value">canonical → /blog/best-running-shoes</span>
+      </div></div>
+    <p class="rationale">A cross-canonical tells Google to index a different URL instead. If unintended, the page is removed from search results while still being crawled — traffic disappears with no visible error.</p>
+    <details>
+  <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v12" stroke-dasharray="2 2"/></svg> Developer ticket <code>SEO-3F9C54</code></summary>
+  <div class="details-body">
+    <h4>Problem</h4><p>These pages declare a canonical URL that differs from their own address.</p>
+    <h4>Expected behaviour</h4><p>Canonical tags point at the page itself, unless the page is genuinely a duplicate of another.</p>
+    <h4>Acceptance criteria</h4>
+    <ul class="checklist"><li>Every unintentional cross-canonical is replaced with a self-referencing canonical.</li><li>Intentional cross-canonicals are documented with the reason.</li><li>Affected URLs are re-inspected in Search Console and report the expected canonical.</li></ul>
+    <h4>Affected URLs (1)</h4>
+    <ul><li><code>https://stridelabs.example/blog/beginners-guide</code></li></ul>
+    
+  </div>
+</details>
+  </div>
+</article><article class="priority">
+  <div class="priority-rank">3</div>
+  <div>
+    <div class="priority-title">&quot;running shoes for beginners&quot; ranks 4.2 but earns only 0.71% CTR</div>
+    <p class="priority-summary">At position 4.2 this query should earn about 6.74%. Closing the gap is worth roughly +3.3K clicks/month with no ranking change — only the title and description need to improve.</p>
+    <div class="priority-meta">
+      <span class="badge badge--high">high</span>
+      <span class="badge badge--unchanged">unchanged</span>
+      <span class="pill">Effort <strong>trivial</strong></span>
+      <span class="pill">Modeled <strong>+3.3K clicks/mo</strong></span>
+      <span class="pill mono">/blog/beginners-guide</span>
+    </div>
+    <div class="evidence"><div class="evidence-item">
+        <span class="evidence-label">Average position</span>
+        <span class="evidence-value">4.2</span>
+      </div><div class="evidence-item">
+        <span class="evidence-label">Actual CTR</span>
+        <span class="evidence-value">0.71%</span>
+      </div><div class="evidence-item evidence-item--modeled">
+        <span class="evidence-label">Expected CTR at this position</span>
+        <span class="evidence-value">6.74%</span>
+      </div><div class="evidence-item">
+        <span class="evidence-label">Impressions</span>
+        <span class="evidence-value">12.8K</span>
+      </div><div class="evidence-item evidence-item--modeled">
+        <span class="evidence-label">Modeled monthly clicks recovered</span>
+        <span class="evidence-value">+3.3K</span>
+      </div></div>
+    <p class="rationale">Scored 71.7/100, driven by 12.8K impressions in the period, modeled 8.9K incremental monthly revenue and informational intent.</p>
+    <details>
+  <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0 5 5l-1.6 1.6a1 1 0 0 1-1.4 0l-.8-.8-6.4 6.4a2.1 2.1 0 0 1-3-3l6.4-6.4-.8-.8a1 1 0 0 1 0-1.4z"/></svg> Ship the fix</summary>
+  <div class="details-body">
+    <h4>Title tag</h4>
+    <p style="color:var(--text-muted)">Current: Running Shoes for Beginners</p>
+    <div class="copy-block">Running Shoes for Beginners: A Practical Guide</div>
+    <h4>H1</h4>
+    <div class="copy-block">Running Shoes for Beginners</div>
+    <h4>Meta description</h4>
+    <div class="copy-block">Everything you need to know about running shoes for beginners, including beginner running shoes guide. Clear, practical answers.</div>
+    <h4>Sections to add</h4><ul><li>Beginner Running Shoes Guide</li><li>Do Running Shoes Matter</li></ul>
+    <h4>Content gaps to close</h4><ul><li>&quot;beginner running shoes guide&quot; — 4.1K impressions, position 5.1, not addressed by the current heading structure</li><li>&quot;do running shoes matter&quot; — 41 impressions, position 32.1, not addressed by the current heading structure</li></ul>
+    <h4>Internal links to add</h4><ul><li><code>/products/running-shoes</code> — anchor "running shoes". running shoes generated 18.4K USD from organic traffic in this period.</li><li><code>/products/trail-runners</code> — anchor "trail runners". trail runners generated 3.4K USD from organic traffic in this period.</li></ul>
+    <h4>Call to action</h4><p>Close with a soft, contextual CTA to /products/running-shoes once the question has been fully answered.</p>
+  </div>
+</details>
+  </div>
+</article>
+  </div>
+</section>
+  <section class="section" id="trends">
+  <h2 class="section-title">Trends</h2>
+  <div class="grid grid--two">
+    <div class="card"><div class="card-body"><figure class="chart-figure">
+  <figcaption class="chart-caption">
+    <span>Search performance over time</span>
+    <span class="chart-legend"><span class="legend-item"><span class="legend-swatch" style="background: var(--accent)"></span>Clicks</span><span class="legend-item"><span class="legend-swatch" style="background: var(--neutral)"></span>Impressions</span></span>
+  </figcaption>
+  <svg class="chart" viewBox="0 0 720 220" preserveAspectRatio="none" role="img">
+    <title>Search performance over time</title>
+    <defs>
+      <linearGradient id="trend-gradient-2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.18" />
+        <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <line class="chart-grid" x1="16" y1="16" x2="704" y2="16" />
+    <line class="chart-grid" x1="16" y1="74.7" x2="704" y2="74.7" />
+    <line class="chart-grid" x1="16" y1="133.3" x2="704" y2="133.3" />
+    <line class="chart-grid" x1="16" y1="192" x2="704" y2="192" />
+    <path d="M 16 49.5 L 704 16 L 704 192 L 16 192 Z" fill="url(#trend-gradient-2)" />
+    <path d="M 16 49.5 L 704 16" fill="none" class="chart-line" style="stroke: var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx="16" cy="49.5" r="3.5" class="chart-dot" style="fill: var(--accent)"><title>Clicks — 03-03: 4.8K</title></circle>
+    <circle cx="704" cy="16" r="3.5" class="chart-dot" style="fill: var(--accent)"><title>Clicks — 03-10: 6K</title></circle>
+    <path d="M 16 16 L 704 16" fill="none" class="chart-line" style="stroke: var(--neutral)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx="16" cy="16" r="3.5" class="chart-dot" style="fill: var(--neutral)"><title>Impressions — 03-03: 161K</title></circle>
+    <circle cx="704" cy="16" r="3.5" class="chart-dot" style="fill: var(--neutral)"><title>Impressions — 03-10: 161K</title></circle>
+    <text x="16" y="212" class="chart-axis-label" text-anchor="start">03-03</text>
+    <text x="704" y="212" class="chart-axis-label" text-anchor="end">03-10</text>
+  </svg>
+</figure></div></div>
+    <div class="card"><div class="card-body"><figure class="chart-figure">
+  <figcaption class="chart-caption">
+    <span>Health score over time</span>
+    <span class="chart-legend"><span class="legend-item"><span class="legend-swatch" style="background: var(--positive)"></span>Health score</span></span>
+  </figcaption>
+  <svg class="chart" viewBox="0 0 720 220" preserveAspectRatio="none" role="img">
+    <title>Health score over time</title>
+    <defs>
+      <linearGradient id="trend-gradient-3" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.18" />
+        <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <line class="chart-grid" x1="16" y1="16" x2="704" y2="16" />
+    <line class="chart-grid" x1="16" y1="74.7" x2="704" y2="74.7" />
+    <line class="chart-grid" x1="16" y1="133.3" x2="704" y2="133.3" />
+    <line class="chart-grid" x1="16" y1="192" x2="704" y2="192" />
+    <path d="M 16 20.4 L 704 16 L 704 192 L 16 192 Z" fill="url(#trend-gradient-3)" />
+    <path d="M 16 20.4 L 704 16" fill="none" class="chart-line" style="stroke: var(--positive)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx="16" cy="20.4" r="3.5" class="chart-dot" style="fill: var(--positive)"><title>Health score — 03-03: 62.2</title></circle>
+    <circle cx="704" cy="16" r="3.5" class="chart-dot" style="fill: var(--positive)"><title>Health score — 03-10: 63.8</title></circle>
+    <text x="16" y="212" class="chart-axis-label" text-anchor="start">03-03</text>
+    <text x="704" y="212" class="chart-axis-label" text-anchor="end">03-10</text>
+  </svg>
+</figure></div></div>
+  </div>
+  <div class="grid grid--two" style="margin-top:16px">
+  <div class="card">
+  <div class="card-head"><h2><span class="badge badge--improved">1</span> Wins</h2></div>
+  <div class="card-body">
+    <div style="margin-bottom:10px"><div style="font-weight:600;font-size:.88rem">best running shoes</div><div style="color:var(--text-secondary);font-size:.83rem">moved up 4.9 to position 7.5, +992 clicks (38.4K impressions)</div></div>
+  </div>
+</div>
+  
+  <div class="card">
+  <div class="card-head"><h2><span class="badge badge--resolved">1</span> Resolved</h2></div>
+  <div class="card-body">
+    <div style="margin-bottom:10px"><div style="font-weight:600;font-size:.88rem">&quot;best running shoes&quot; is on page 2 at position 12.4</div><div style="color:var(--text-secondary);font-size:.83rem">No longer detected — treated as resolved.</div></div>
+  </div>
+</div>
+  
+</div>
+</section>
+  <section class="section" id="opportunities">
+  <h2 class="section-title">Opportunities</h2>
+  <div class="card">
+    <div class="card-head">
+      <h2>9 opportunities</h2>
+      <div class="toolbar" data-filter-scope="opportunities">
+        <input class="search" type="search" placeholder="Search keyword or URL…" data-filter-search aria-label="Search opportunities">
+        <button class="chip" type="button" data-filter-key="priority" data-filter-value="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter-key="priority" data-filter-value="critical" aria-pressed="false">Critical</button>
+        <button class="chip" type="button" data-filter-key="priority" data-filter-value="high" aria-pressed="false">High</button>
+        <button class="chip" type="button" data-filter-key="priority" data-filter-value="medium" aria-pressed="false">Medium</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table data-filter-table="opportunities">
+        <thead><tr>
+          <th>Priority</th><th>Keyword</th><th>Page</th>
+          <th class="num">Position</th><th class="num">Impressions</th>
+          <th class="num">Modeled clicks/mo</th><th>State</th>
+        </tr></thead>
+        <tbody>
+<tr data-priority="high" data-kind="page-two-keyword" data-search="&quot;best running shoes 2025&quot; is on page 2 at position 13.1 best running shoes 2025 /blog/best-running-shoes">
+  <td><span class="badge badge--high">high</span></td>
+  <td class="wrap">best running shoes 2025</td>
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td class="num">13.1</td>
+  <td class="num">14.2K</td>
+  <td class="num">+730</td>
+  <td><span class="badge badge--unchanged">unchanged</span></td>
+</tr>
+<tr data-priority="high" data-kind="page-two-keyword" data-search="&quot;best trail running shoes&quot; is on page 2 at position 11.8 best trail running shoes /blog/trail-running-guide">
+  <td><span class="badge badge--high">high</span></td>
+  <td class="wrap">best trail running shoes</td>
+  <td class="mono truncate">/blog/trail-running-guide</td>
+  <td class="num">11.8</td>
+  <td class="num">6.2K</td>
+  <td class="num">+421</td>
+  <td><span class="badge badge--unchanged">unchanged</span></td>
+</tr>
+<tr data-priority="high" data-kind="page-two-keyword" data-search="&quot;running shoe reviews&quot; is on page 2 at position 11.2 running shoe reviews /blog/running-shoe-reviews">
+  <td><span class="badge badge--high">high</span></td>
+  <td class="wrap">running shoe reviews</td>
+  <td class="mono truncate">/blog/running-shoe-reviews</td>
+  <td class="num">11.2</td>
+  <td class="num">7.4K</td>
+  <td class="num">+923</td>
+  <td><span class="badge badge--unchanged">unchanged</span></td>
+</tr>
+<tr data-priority="high" data-kind="page-two-keyword" data-search="&quot;top rated running shoes&quot; is on page 2 at position 14.8 top rated running shoes /blog/best-running-shoes">
+  <td><span class="badge badge--high">high</span></td>
+  <td class="wrap">top rated running shoes</td>
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td class="num">14.8</td>
+  <td class="num">9.1K</td>
+  <td class="num">+708</td>
+  <td><span class="badge badge--unchanged">unchanged</span></td>
+</tr>
+<tr data-priority="high" data-kind="page-two-keyword" data-search="&quot;best running shoes flat feet&quot; is on page 2 at position 17.9 best running shoes flat feet /blog/best-running-shoes">
+  <td><span class="badge badge--high">high</span></td>
+  <td class="wrap">best running shoes flat feet</td>
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td class="num">17.9</td>
+  <td class="num">6.8K</td>
+  <td class="num">+1.1K</td>
+  <td><span class="badge badge--unchanged">unchanged</span></td>
+</tr>
+<tr data-priority="high" data-kind="page-two-keyword" data-search="&quot;running shoes for flat feet&quot; is on page 2 at position 18.2 running shoes for flat feet /blog/best-running-shoes">
+  <td><span class="badge badge--high">high</span></td>
+  <td class="wrap">running shoes for flat feet</td>
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td class="num">18.2</td>
+  <td class="num">12.4K</td>
+  <td class="num">+1.9K</td>
+  <td><span class="badge badge--unchanged">unchanged</span></td>
+</tr>
+<tr data-priority="high" data-kind="ctr-gap" data-search="&quot;running shoes for beginners&quot; ranks 4.2 but earns only 0.71% ctr running shoes for beginners /blog/beginners-guide">
+  <td><span class="badge badge--high">high</span></td>
+  <td class="wrap">running shoes for beginners</td>
+  <td class="mono truncate">/blog/beginners-guide</td>
+  <td class="num">4.2</td>
+  <td class="num">12.8K</td>
+  <td class="num">+3.3K</td>
+  <td><span class="badge badge--unchanged">unchanged</span></td>
+</tr>
+<tr data-priority="medium" data-kind="ctr-gap" data-search="&quot;beginner running shoes guide&quot; ranks 5.1 but earns only 0.83% ctr beginner running shoes guide /blog/beginners-guide">
+  <td><span class="badge badge--medium">medium</span></td>
+  <td class="wrap">beginner running shoes guide</td>
+  <td class="mono truncate">/blog/beginners-guide</td>
+  <td class="num">5.1</td>
+  <td class="num">4.1K</td>
+  <td class="num">+763</td>
+  <td><span class="badge badge--unchanged">unchanged</span></td>
+</tr>
+<tr data-priority="medium" data-kind="page-two-keyword" data-search="&quot;flat feet running shoes support&quot; is on page 2 at position 19.4 flat feet running shoes support /blog/best-running-shoes">
+  <td><span class="badge badge--medium">medium</span></td>
+  <td class="wrap">flat feet running shoes support</td>
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td class="num">19.4</td>
+  <td class="num">5.2K</td>
+  <td class="num">+837</td>
+  <td><span class="badge badge--unchanged">unchanged</span></td>
+</tr></tbody>
+      </table>
+      <p class="empty-inline" data-filter-empty="opportunities" hidden style="padding:20px;text-align:center">No opportunities match this filter.</p>
+    </div>
+  </div>
+</section>
+  <section class="section" id="content">
+  <h2 class="section-title">Content calendar</h2>
+  <div class="card">
+    <div class="card-head">
+      <h2>Content plan</h2>
+      <div class="toolbar" data-filter-scope="calendar">
+        <span class="pill">11 <strong>queued</strong></span>
+        <span class="pill">0 <strong>in progress</strong></span>
+        <span class="pill">0 <strong>shipped</strong></span>
+        <input class="search" type="search" placeholder="Search topics…" data-filter-search aria-label="Search content calendar">
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table data-filter-table="calendar">
+        <thead><tr><th>Action</th><th>Topic</th><th>Page</th><th>Status</th><th class="num">Due</th><th>Why</th></tr></thead>
+        <tbody>
+<tr data-action="CREATE" data-search="running shoes for flat feet running shoes for flat feet">
+  <td><span class="badge badge--high">CREATE</span></td>
+  <td class="wrap"><div style="font-weight:600">Running Shoes for Flat Feet</div><div style="color:var(--text-muted);font-size:.8rem">running shoes for flat feet</div></td>
+  <td class="mono truncate"><span style="color:var(--text-muted)">new page</span></td>
+  <td><span class="badge badge--neutral">IDEA</span></td>
+  <td class="num">2025-04-11</td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">17.6K impressions in this period with no page that owns the topic. A general page ranks at position 18.2 for these queries, but no page on the site is dedicated to this sub-topic.</td>
+</tr>
+<tr data-action="CREATE" data-search="top rated running shoes top rated running shoes">
+  <td><span class="badge badge--high">CREATE</span></td>
+  <td class="wrap"><div style="font-weight:600">Top Rated Running Shoes</div><div style="color:var(--text-muted);font-size:.8rem">top rated running shoes</div></td>
+  <td class="mono truncate"><span style="color:var(--text-muted)">new page</span></td>
+  <td><span class="badge badge--neutral">IDEA</span></td>
+  <td class="num">2025-03-21</td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">9.1K impressions in this period with no page that owns the topic. A general page ranks at position 14.8 for these queries, but no page on the site is dedicated to this sub-topic.</td>
+</tr>
+<tr data-action="CREATE" data-search="running shoe size guide running shoe size guide">
+  <td><span class="badge badge--medium">CREATE</span></td>
+  <td class="wrap"><div style="font-weight:600">Running Shoe Size Guide</div><div style="color:var(--text-muted);font-size:.8rem">running shoe size guide</div></td>
+  <td class="mono truncate"><span style="color:var(--text-muted)">new page</span></td>
+  <td><span class="badge badge--neutral">IDEA</span></td>
+  <td class="num">2025-04-22</td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">7.1K impressions in this period with no page that owns the topic. A general page ranks at position 24.1 for these queries, but no page on the site is dedicated to this sub-topic.</td>
+</tr>
+<tr data-action="WAIT" data-search="best running shoes best running shoes">
+  <td><span class="badge badge--low">WAIT</span></td>
+  <td class="wrap"><div style="font-weight:600">Best Running Shoes</div><div style="color:var(--text-muted);font-size:.8rem">best running shoes</div></td>
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td><span class="badge badge--neutral">MONITORING</span></td>
+  <td class="num">2025-03-11</td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">Now ranking at position 7.5 — monitor rather than act. 2.1K clicks in the current period.</td>
+</tr>
+<tr data-action="UPDATE" data-search="best running shoes 2025 best running shoes 2025">
+  <td><span class="badge badge--high">UPDATE</span></td>
+  <td class="wrap"><div style="font-weight:600">Best Running Shoes 2025</div><div style="color:var(--text-muted);font-size:.8rem">best running shoes 2025</div></td>
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td><span class="badge badge--neutral">IDEA</span></td>
+  <td class="num">2025-03-18</td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">14.2K impressions are already reaching this page. Moving from position 13.1 to page 1 is modeled at +730 clicks/month.</td>
+</tr>
+<tr data-action="UPDATE" data-search="best trail running shoes best trail running shoes">
+  <td><span class="badge badge--high">UPDATE</span></td>
+  <td class="wrap"><div style="font-weight:600">Best Trail Running Shoes</div><div style="color:var(--text-muted);font-size:.8rem">best trail running shoes</div></td>
+  <td class="mono truncate">/blog/trail-running-guide</td>
+  <td><span class="badge badge--neutral">IDEA</span></td>
+  <td class="num">2025-03-25</td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">6.2K impressions are already reaching this page. Moving from position 11.8 to page 1 is modeled at +421 clicks/month.</td>
+</tr>
+<tr data-action="UPDATE" data-search="running shoe reviews running shoe reviews">
+  <td><span class="badge badge--high">UPDATE</span></td>
+  <td class="wrap"><div style="font-weight:600">Running Shoe Reviews</div><div style="color:var(--text-muted);font-size:.8rem">running shoe reviews</div></td>
+  <td class="mono truncate">/blog/running-shoe-reviews</td>
+  <td><span class="badge badge--neutral">IDEA</span></td>
+  <td class="num">2025-03-28</td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">7.4K impressions are already reaching this page. Moving from position 11.2 to page 1 is modeled at +923 clicks/month.</td>
+</tr>
+<tr data-action="UPDATE" data-search="top rated running shoes top rated running shoes">
+  <td><span class="badge badge--high">UPDATE</span></td>
+  <td class="wrap"><div style="font-weight:600">Top Rated Running Shoes</div><div style="color:var(--text-muted);font-size:.8rem">top rated running shoes</div></td>
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td><span class="badge badge--neutral">IDEA</span></td>
+  <td class="num">2025-04-01</td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">9.1K impressions are already reaching this page. Moving from position 14.8 to page 1 is modeled at +708 clicks/month.</td>
+</tr>
+<tr data-action="UPDATE" data-search="best running shoes flat feet best running shoes flat feet">
+  <td><span class="badge badge--high">UPDATE</span></td>
+  <td class="wrap"><div style="font-weight:600">Best Running Shoes Flat Feet</div><div style="color:var(--text-muted);font-size:.8rem">best running shoes flat feet</div></td>
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td><span class="badge badge--neutral">IDEA</span></td>
+  <td class="num">2025-04-08</td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">6.8K impressions are already reaching this page. Moving from position 17.9 to page 1 is modeled at +1.1K clicks/month.</td>
+</tr>
+<tr data-action="UPDATE" data-search="running shoes for flat feet running shoes for flat feet">
+  <td><span class="badge badge--high">UPDATE</span></td>
+  <td class="wrap"><div style="font-weight:600">Running Shoes for Flat Feet</div><div style="color:var(--text-muted);font-size:.8rem">running shoes for flat feet</div></td>
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td><span class="badge badge--neutral">IDEA</span></td>
+  <td class="num">2025-04-15</td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">12.4K impressions are already reaching this page. Moving from position 18.2 to page 1 is modeled at +1.9K clicks/month.</td>
+</tr>
+<tr data-action="UPDATE" data-search="flat feet running shoes support flat feet running shoes support">
+  <td><span class="badge badge--medium">UPDATE</span></td>
+  <td class="wrap"><div style="font-weight:600">Flat Feet Running Shoes Support</div><div style="color:var(--text-muted);font-size:.8rem">flat feet running shoes support</div></td>
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td><span class="badge badge--neutral">IDEA</span></td>
+  <td class="num">2025-04-18</td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">5.2K impressions are already reaching this page. Moving from position 19.4 to page 1 is modeled at +837 clicks/month.</td>
+</tr>
+<tr data-action="WAIT" data-search="running shoes for beginners running shoes for beginners">
+  <td><span class="badge badge--low">WAIT</span></td>
+  <td class="wrap"><div style="font-weight:600">Running Shoes for Beginners</div><div style="color:var(--text-muted);font-size:.8rem">running shoes for beginners</div></td>
+  <td class="mono truncate">/blog/beginners-guide</td>
+  <td><span class="badge badge--neutral">MONITORING</span></td>
+  <td class="num">2025-04-15</td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">Now ranking at position 4.2 — monitor rather than act. 91 clicks in the current period.</td>
+</tr>
+<tr data-action="WAIT" data-search="beginner running shoes guide beginner running shoes guide">
+  <td><span class="badge badge--low">WAIT</span></td>
+  <td class="wrap"><div style="font-weight:600">Beginner Running Shoes Guide</div><div style="color:var(--text-muted);font-size:.8rem">beginner running shoes guide</div></td>
+  <td class="mono truncate">/blog/beginners-guide</td>
+  <td><span class="badge badge--neutral">MONITORING</span></td>
+  <td class="num">2025-04-18</td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">Now ranking at position 5.1 — monitor rather than act. 34 clicks in the current period.</td>
+</tr>
+<tr data-action="MERGE" data-search="consolidate &quot;running shoe reviews&quot; running shoe reviews">
+  <td><span class="badge badge--high">MERGE</span></td>
+  <td class="wrap"><div style="font-weight:600">Consolidate &quot;running shoe reviews&quot;</div><div style="color:var(--text-muted);font-size:.8rem">running shoe reviews</div></td>
+  <td class="mono truncate">/blog/running-shoe-reviews</td>
+  <td><span class="badge badge--neutral">IDEA</span></td>
+  <td class="num">2025-04-04</td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">3 URLs compete for this query, splitting its signals. Consolidate on /blog/running-shoe-reviews (88 clicks, position 11.2). Fold the unique content from best running shoes, reviews into it, then 301-redirect those URLs to /blog/running-shoe-reviews. If both pages must remain, differentiate their titles and H1s so they target clearly distinct intents, and cross-link them.</td>
+</tr></tbody>
+      </table>
+      <p class="empty-inline" data-filter-empty="calendar" hidden style="padding:20px;text-align:center">No entries match this search.</p>
+    </div>
+    <details>
+  <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg> 3 items removed from the queue</summary>
+  <div class="details-body">
+    <ul>
+      <li><strong>Best Running Shoes</strong> — &quot;best running shoes&quot; now ranks at position 7.5, so this is no longer the right investment. It was at position 15.2 when this was queued. Moved out of the queue to monitoring.</li><li><strong>Running Shoes for Beginners</strong> — &quot;running shoes for beginners&quot; now ranks at position 4.2, so this is no longer the right investment. It was at position 4.5 when this was queued. Moved out of the queue to monitoring.</li><li><strong>Beginner Running Shoes Guide</strong> — &quot;beginner running shoes guide&quot; now ranks at position 5.1, so this is no longer the right investment. It was at position 4.5 when this was queued. Moved out of the queue to monitoring.</li>
+    </ul>
+  </div>
+</details>
+  </div>
+</section>
+  <section class="section" id="technical">
+  <h2 class="section-title">Technical SEO</h2>
+  <div class="card">
+    <div class="card-head">
+      <h2>10 issues</h2>
+      <div class="toolbar">
+        <span class="pill"><span class="badge badge--critical">0</span> critical</span>
+        <span class="pill"><span class="badge badge--high">1</span> high</span>
+        <span class="pill"><span class="badge badge--medium">6</span> medium</span>
+        <span class="pill"><span class="badge badge--low">3</span> low</span>
+      </div>
+    </div>
+    <div class="card-body" style="padding-top:4px;padding-bottom:4px">
+      <details>
+  <summary>
+    <span class="badge badge--high">high</span>
+    <span>1 page points their canonical at a different URL</span>
+    <span class="pill" style="margin-left:8px">127 clicks at risk</span>
+  </summary>
+  <div class="details-body">
+    <p>A cross-canonical tells Google to index a different URL instead. If unintended, the page is removed from search results while still being crawled — traffic disappears with no visible error.</p>
+    <h4>Recommended fix</h4>
+    <p>Confirm each cross-canonical is deliberate. Where it is not, change it to a self-referencing canonical.</p>
+    <h4>Evidence</h4>
+    <ul><li><code>/blog/beginners-guide</code> — canonical → /blog/best-running-shoes</li></ul>
+    <h4>Acceptance criteria <span style="font-weight:400;color:var(--text-muted)">(ticket SEO-3F9C54)</span></h4>
+    <ul class="checklist"><li>Every unintentional cross-canonical is replaced with a self-referencing canonical.</li><li>Intentional cross-canonicals are documented with the reason.</li><li>Affected URLs are re-inspected in Search Console and report the expected canonical.</li></ul>
+  </div>
+</details><details>
+  <summary>
+    <span class="badge badge--medium">medium</span>
+    <span>3 title tags are outside the 20-60 character range</span>
+    <span class="pill" style="margin-left:8px">3.6K clicks at risk</span>
+  </summary>
+  <div class="details-body">
+    <p>Titles beyond ~60 characters are truncated in results, so the differentiating words are never seen. Very short titles waste the strongest on-page ranking signal.</p>
+    <h4>Recommended fix</h4>
+    <p>Rewrite titles to sit between 20 and 60 characters with the primary keyword first.</p>
+    <h4>Evidence</h4>
+    <ul><li><code>/blog/best-running-shoes</code> — 80 characters</li><li><code>/blog/trail-running-guide</code> — 19 characters</li><li><code>/products/trail-runners</code> — 13 characters</li></ul>
+    <h4>Acceptance criteria <span style="font-weight:400;color:var(--text-muted)">(ticket SEO-AC2180)</span></h4>
+    <ul class="checklist"><li>Every title is between 20 and 60 characters.</li><li>The primary keyword appears in the first 40 characters.</li></ul>
+  </div>
+</details><details>
+  <summary>
+    <span class="badge badge--medium">medium</span>
+    <span>3 orphan-like pages with search impressions</span>
+    <span class="pill" style="margin-left:8px">260 clicks at risk</span>
+  </summary>
+  <div class="details-body">
+    <p>Pages with no internal links receive no link equity from the rest of the site and are crawled less often, so they rank below their potential.</p>
+    <h4>Recommended fix</h4>
+    <p>Add contextual internal links from related, well-linked pages. See the internal linking recommendations for specific source pages and anchors.</p>
+    <h4>Evidence</h4>
+    <ul><li><code>/blog/running-shoe-reviews</code> — 7.4K impressions, no internal links found</li><li><code>/reviews</code> — 2.6K impressions, no internal links found</li><li><code>/blog/shoe-care</code> — 3.8K impressions, no internal links found</li></ul>
+    <h4>Acceptance criteria <span style="font-weight:400;color:var(--text-muted)">(ticket SEO-B79D8B)</span></h4>
+    <ul class="checklist"><li>Each affected page has at least three internal links from topically related pages.</li><li>Anchor text is descriptive and varied rather than exact-match repeated.</li><li>A re-crawl confirms the links are present in the rendered HTML.</li></ul>
+  </div>
+</details><details>
+  <summary>
+    <span class="badge badge--medium">medium</span>
+    <span>1 duplicated title tag</span>
+    <span class="pill" style="margin-left:8px">114 clicks at risk</span>
+  </summary>
+  <div class="details-body">
+    <p>Duplicate titles make pages look interchangeable to Google and suppress click-through, because the snippet does not describe the specific page.</p>
+    <h4>Recommended fix</h4>
+    <p>Give each page a title that describes what is unique about it.</p>
+    <h4>Evidence</h4>
+    <ul><li><code>&quot;running shoe reviews&quot;</code> — used on 2 pages</li></ul>
+    <h4>Acceptance criteria <span style="font-weight:400;color:var(--text-muted)">(ticket SEO-9CEA44)</span></h4>
+    <ul class="checklist"><li>No two indexable pages share a title tag.</li><li>Each title reflects the specific content of its page.</li></ul>
+  </div>
+</details><details>
+  <summary>
+    <span class="badge badge--medium">medium</span>
+    <span>2 thin pages receiving search impressions</span>
+    <span class="pill" style="margin-left:8px">114 clicks at risk</span>
+  </summary>
+  <div class="details-body">
+    <p>Pages with very little content rarely satisfy the query fully, which caps their ranking and invites a competitor to displace them.</p>
+    <h4>Recommended fix</h4>
+    <p>Expand each page to genuinely answer its target query, or consolidate it into a stronger page and redirect.</p>
+    <h4>Evidence</h4>
+    <ul><li><code>/blog/running-shoe-reviews</code> — 210 words, 7.4K impressions</li><li><code>/reviews</code> — 180 words, 2.6K impressions</li></ul>
+    <h4>Acceptance criteria <span style="font-weight:400;color:var(--text-muted)">(ticket SEO-DB528B)</span></h4>
+    <ul class="checklist"><li>Each affected page either covers its topic substantively or is merged into a stronger page.</li><li>Merged pages 301-redirect to their replacement.</li></ul>
+  </div>
+</details><details>
+  <summary>
+    <span class="badge badge--medium">medium</span>
+    <span>1 page has no canonical tag</span>
+    <span class="pill" style="margin-left:8px">26 clicks at risk</span>
+  </summary>
+  <div class="details-body">
+    <p>Without a canonical, Google decides for itself which URL variant to index. Parameterised and duplicate URLs can then compete with the page they were meant to support.</p>
+    <h4>Recommended fix</h4>
+    <p>Add a self-referencing canonical tag to every indexable page.</p>
+    <h4>Evidence</h4>
+    <ul><li><code>/reviews</code> — no rel=canonical found</li></ul>
+    <h4>Acceptance criteria <span style="font-weight:400;color:var(--text-muted)">(ticket SEO-647A96)</span></h4>
+    <ul class="checklist"><li>Every affected page returns a rel=canonical tag in the initial HTML response.</li><li>The canonical URL is absolute and matches the page&#39;s own preferred URL.</li><li>The canonical URL returns HTTP 200.</li></ul>
+  </div>
+</details><details>
+  <summary>
+    <span class="badge badge--medium">medium</span>
+    <span>1 broken internal link target</span>
+    <span class="pill" style="margin-left:8px">0 clicks at risk</span>
+  </summary>
+  <div class="details-body">
+    <p>Broken internal links waste crawl budget, strand link equity, and send users to error pages.</p>
+    <h4>Recommended fix</h4>
+    <p>Update or remove each broken link. Where the target moved, point the link at the new URL directly rather than relying on a redirect.</p>
+    <h4>Evidence</h4>
+    <ul><li><code>/blog/trail-gear-2024</code> — HTTP 404, linked from 1 page</li></ul>
+    <h4>Acceptance criteria <span style="font-weight:400;color:var(--text-muted)">(ticket SEO-F3C787)</span></h4>
+    <ul class="checklist"><li>No internal link on the site points at a URL returning 4xx or 5xx.</li><li>Links to moved content point at the new URL directly, not through a redirect.</li><li>A re-crawl reports zero broken internal link targets.</li></ul>
+  </div>
+</details><details>
+  <summary>
+    <span class="badge badge--low">low</span>
+    <span>2 pages with search impressions have no meta description</span>
+    <span class="pill" style="margin-left:8px">122 clicks at risk</span>
+  </summary>
+  <div class="details-body">
+    <p>Google falls back to scraping body text for the snippet, which reliably under-performs a written description on click-through.</p>
+    <h4>Recommended fix</h4>
+    <p>Write a 140-155 character description for each page that states the benefit and includes the primary keyword.</p>
+    <h4>Evidence</h4>
+    <ul><li><code>/reviews</code> — 2.6K impressions, no description</li><li><code>/products/trail-runners</code> — 2.2K impressions, no description</li></ul>
+    <h4>Acceptance criteria <span style="font-weight:400;color:var(--text-muted)">(ticket SEO-2CAAF6)</span></h4>
+    <ul class="checklist"><li>Every affected page returns a non-empty meta description.</li><li>Descriptions are between 120 and 158 characters.</li><li>Descriptions are unique across the site.</li></ul>
+  </div>
+</details><details>
+  <summary>
+    <span class="badge badge--low">low</span>
+    <span>1 page has multiple H1 elements</span>
+    <span class="pill" style="margin-left:8px">88 clicks at risk</span>
+  </summary>
+  <div class="details-body">
+    <p>Multiple H1s dilute the page&#39;s topical signal and produce a confusing heading outline for screen readers.</p>
+    <h4>Recommended fix</h4>
+    <p>Keep one H1 and demote the rest to H2.</p>
+    <h4>Evidence</h4>
+    <ul><li><code>/blog/running-shoe-reviews</code> — 2 H1 elements</li></ul>
+    <h4>Acceptance criteria <span style="font-weight:400;color:var(--text-muted)">(ticket SEO-7F0647)</span></h4>
+    <ul class="checklist"><li>Every affected page renders exactly one &lt;h1&gt;.</li><li>Demoted headings use the correct level for their position in the outline.</li></ul>
+  </div>
+</details><details>
+  <summary>
+    <span class="badge badge--low">low</span>
+    <span>Redirect chains of 2+ hops on 1 URL</span>
+    <span class="pill" style="margin-left:8px">0 clicks at risk</span>
+  </summary>
+  <div class="details-body">
+    <p>Every extra hop loses link equity and adds latency. Google follows a limited number of hops before giving up.</p>
+    <h4>Recommended fix</h4>
+    <p>Collapse each chain so the first URL redirects straight to the final destination in one hop.</p>
+    <h4>Evidence</h4>
+    <ul><li><code>https://stridelabs.example/blog/marathon-training</code> — 301 → /training/marathon 301 → /blog/marathon-training</li></ul>
+    <h4>Acceptance criteria <span style="font-weight:400;color:var(--text-muted)">(ticket SEO-EEE1A5)</span></h4>
+    <ul class="checklist"><li>Every affected URL reaches its destination in exactly one redirect.</li><li>All redirects use 301 (permanent) rather than 302, unless the move is genuinely temporary.</li><li>Internal links are updated to point at the final destination directly.</li></ul>
+  </div>
+</details>
+    </div>
+  </div>
+</section>
+  <section class="section" id="links">
+  <h2 class="section-title">Internal linking</h2>
+  <div class="card">
+    <div class="card-head">
+      <h2>14 link opportunities</h2>
+      <div class="toolbar" data-filter-scope="links">
+        <input class="search" type="search" placeholder="Search URLs or anchors…" data-filter-search aria-label="Search internal links">
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table data-filter-table="links">
+        <thead><tr><th>From</th><th>To</th><th>Anchor</th><th>Priority</th><th>Why</th></tr></thead>
+        <tbody>
+<tr data-search="/blog/running-shoe-reviews /blog/trail-running-guide trail running shoes">
+  <td class="mono truncate">/blog/running-shoe-reviews</td>
+  <td class="mono truncate">/blog/trail-running-guide</td>
+  <td>trail running shoes</td>
+  <td><span class="badge badge--high">high</span></td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">running shoe reviews and trail running guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 1.3K USD from organic traffic this period. The target has only 1 inbound internal link.</td>
+</tr>
+<tr data-search="/reviews /blog/trail-running-guide trail running shoes waterproof">
+  <td class="mono truncate">/reviews</td>
+  <td class="mono truncate">/blog/trail-running-guide</td>
+  <td>trail running shoes waterproof</td>
+  <td><span class="badge badge--high">high</span></td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">reviews and trail running guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 1.3K USD from organic traffic this period. The target has only 1 inbound internal link.</td>
+</tr>
+<tr data-search="/blog/running-shoe-reviews /blog/beginners-guide running shoes for beginners">
+  <td class="mono truncate">/blog/running-shoe-reviews</td>
+  <td class="mono truncate">/blog/beginners-guide</td>
+  <td>running shoes for beginners</td>
+  <td><span class="badge badge--high">high</span></td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">running shoe reviews and beginners guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 380 USD from organic traffic this period. The target has only 2 inbound internal links.</td>
+</tr>
+<tr data-search="/blog/trail-running-guide /blog/beginners-guide beginner running shoes guide">
+  <td class="mono truncate">/blog/trail-running-guide</td>
+  <td class="mono truncate">/blog/beginners-guide</td>
+  <td>beginner running shoes guide</td>
+  <td><span class="badge badge--high">high</span></td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">trail running guide and beginners guide share 25% of their ranking vocabulary, so the link is contextually natural. The target earned 380 USD from organic traffic this period. The target has only 2 inbound internal links.</td>
+</tr>
+<tr data-search="/reviews /blog/beginners-guide do running shoes matter">
+  <td class="mono truncate">/reviews</td>
+  <td class="mono truncate">/blog/beginners-guide</td>
+  <td>do running shoes matter</td>
+  <td><span class="badge badge--high">high</span></td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">reviews and beginners guide share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 380 USD from organic traffic this period. The target has only 2 inbound internal links.</td>
+</tr>
+<tr data-search="/blog/trail-running-guide /blog/running-shoe-reviews running shoe reviews">
+  <td class="mono truncate">/blog/trail-running-guide</td>
+  <td class="mono truncate">/blog/running-shoe-reviews</td>
+  <td>running shoe reviews</td>
+  <td><span class="badge badge--high">high</span></td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">trail running guide and running shoe reviews share 33% of their ranking vocabulary, so the link is contextually natural. The target earned 210 USD from organic traffic this period. The target currently has no internal links pointing at it.</td>
+</tr>
+<tr data-search="/blog/beginners-guide /blog/shoe-care running shoe care tips">
+  <td class="mono truncate">/blog/beginners-guide</td>
+  <td class="mono truncate">/blog/shoe-care</td>
+  <td>running shoe care tips</td>
+  <td><span class="badge badge--high">high</span></td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">beginners guide and shoe care share 25% of their ranking vocabulary, so the link is contextually natural. The target earned 45 USD from organic traffic this period. The target currently has no internal links pointing at it.</td>
+</tr>
+<tr data-search="/blog/trail-running-guide /products/trail-runners trail runners for sale">
+  <td class="mono truncate">/blog/trail-running-guide</td>
+  <td class="mono truncate">/products/trail-runners</td>
+  <td>trail runners for sale</td>
+  <td><span class="badge badge--medium">medium</span></td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">trail running guide and trail runners share 14% of their ranking vocabulary, so the link is contextually natural. The target earned 3.4K USD from organic traffic this period. The target has only 1 inbound internal link.</td>
+</tr>
+<tr data-search="/blog/shoe-care /reviews running shoe reviews">
+  <td class="mono truncate">/blog/shoe-care</td>
+  <td class="mono truncate">/reviews</td>
+  <td>running shoe reviews</td>
+  <td><span class="badge badge--medium">medium</span></td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">shoe care and reviews share 33% of their ranking vocabulary, so the link is contextually natural. The target currently has no internal links pointing at it.</td>
+</tr>
+<tr data-search="/blog/running-shoe-reviews /blog/best-running-shoes best running shoes">
+  <td class="mono truncate">/blog/running-shoe-reviews</td>
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td>best running shoes</td>
+  <td><span class="badge badge--low">low</span></td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">running shoe reviews and best running shoes share 20% of their ranking vocabulary, so the link is contextually natural. The target earned 4.2K USD from organic traffic this period. The target has only 3 inbound internal links.</td>
+</tr>
+<tr data-search="/blog/beginners-guide /blog/best-running-shoes best running shoes 2025">
+  <td class="mono truncate">/blog/beginners-guide</td>
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td>best running shoes 2025</td>
+  <td><span class="badge badge--low">low</span></td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">beginners guide and best running shoes share 18% of their ranking vocabulary, so the link is contextually natural. The target earned 4.2K USD from organic traffic this period. The target has only 3 inbound internal links.</td>
+</tr>
+<tr data-search="/reviews /blog/best-running-shoes running shoes for flat feet">
+  <td class="mono truncate">/reviews</td>
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td>running shoes for flat feet</td>
+  <td><span class="badge badge--low">low</span></td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">reviews and best running shoes share 20% of their ranking vocabulary, so the link is contextually natural. The target earned 4.2K USD from organic traffic this period. The target has only 3 inbound internal links.</td>
+</tr>
+<tr data-search="/blog/best-running-shoes /blog/trail-running-guide best trail running shoes">
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td class="mono truncate">/blog/trail-running-guide</td>
+  <td>best trail running shoes</td>
+  <td><span class="badge badge--low">low</span></td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">best running shoes and trail running guide share 18% of their ranking vocabulary, so the link is contextually natural. The target earned 1.3K USD from organic traffic this period. The target has only 1 inbound internal link.</td>
+</tr>
+<tr data-search="/blog/best-running-shoes /reviews reviews">
+  <td class="mono truncate">/blog/best-running-shoes</td>
+  <td class="mono truncate">/reviews</td>
+  <td>Reviews</td>
+  <td><span class="badge badge--low">low</span></td>
+  <td class="wrap" style="font-size:.82rem;color:var(--text-secondary)">best running shoes and reviews share 20% of their ranking vocabulary, so the link is contextually natural. The target currently has no internal links pointing at it.</td>
+</tr></tbody>
+      </table>
+      <p class="empty-inline" data-filter-empty="links" hidden style="padding:20px;text-align:center">No links match this search.</p>
+    </div>
+  </div>
+</section>
+  <section class="section" id="clusters">
+  <h2 class="section-title">Topic clusters</h2>
+  <div class="card">
+    <div class="card-head">
+      <h2>1 clusters</h2>
+      <span class="card-note">Built from this site's own Search Console queries</span>
+    </div>
+    <div class="card-body" style="padding-top:4px;padding-bottom:4px">
+      <details>
+  <summary>
+    <span style="font-weight:620">Best Running Shoes</span>
+    <span class="pill">151.1K impressions</span>
+    <span class="badge badge--medium">3 gaps</span>
+    <span class="badge badge--declining">1 cannibalization</span>
+  </summary>
+  <div class="details-body">
+    <p><strong>Hub page:</strong> <code>/blog/best-running-shoes</code></p>
+    <h4>Spokes</h4>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Sub-topic</th><th>Page</th><th class="num">Impressions</th><th class="num">Clicks</th><th class="num">Position</th></tr></thead>
+      <tbody><tr>
+            <td>Best Running Shoes</td>
+            <td class="mono truncate">/blog/best-running-shoes</td>
+            <td class="num">65.6K</td>
+            <td class="num">2.7K</td>
+            <td class="num">10.2</td>
+          </tr><tr>
+            <td>Running Shoes for Flat Feet</td>
+            <td class="mono truncate"><span style="color:var(--warning)">no page</span></td>
+            <td class="num">17.6K</td>
+            <td class="num">80</td>
+            <td class="num">18.6</td>
+          </tr><tr>
+            <td>Running Shoes for Beginners</td>
+            <td class="mono truncate">/blog/beginners-guide</td>
+            <td class="num">16.9K</td>
+            <td class="num">125</td>
+            <td class="num">4.4</td>
+          </tr><tr>
+            <td>Trail Running Shoes</td>
+            <td class="mono truncate">/blog/trail-running-guide</td>
+            <td class="num">12K</td>
+            <td class="num">362</td>
+            <td class="num">12.5</td>
+          </tr><tr>
+            <td>Top Rated Running Shoes</td>
+            <td class="mono truncate"><span style="color:var(--warning)">no page</span></td>
+            <td class="num">9.1K</td>
+            <td class="num">208</td>
+            <td class="num">14.8</td>
+          </tr><tr>
+            <td>Running Shoe Reviews</td>
+            <td class="mono truncate">/blog/running-shoe-reviews</td>
+            <td class="num">7.4K</td>
+            <td class="num">88</td>
+            <td class="num">11.2</td>
+          </tr><tr>
+            <td>Running Shoe Size Guide</td>
+            <td class="mono truncate"><span style="color:var(--warning)">no page</span></td>
+            <td class="num">7.1K</td>
+            <td class="num">20</td>
+            <td class="num">25</td>
+          </tr><tr>
+            <td>Buy Running Shoes Online</td>
+            <td class="mono truncate">/products/running-shoes</td>
+            <td class="num">6.1K</td>
+            <td class="num">512</td>
+            <td class="num">3.2</td>
+          </tr><tr>
+            <td>Running Shoes Sale</td>
+            <td class="mono truncate"><span style="color:var(--warning)">no page</span></td>
+            <td class="num">4.8K</td>
+            <td class="num">289</td>
+            <td class="num">4.1</td>
+          </tr><tr>
+            <td>Running Shoe Care Tips</td>
+            <td class="mono truncate">/blog/shoe-care</td>
+            <td class="num">3.8K</td>
+            <td class="num">145</td>
+            <td class="num">6.8</td>
+          </tr><tr>
+            <td>Stride Labs Shoes</td>
+            <td class="mono truncate"><span style="color:var(--warning)">no page</span></td>
+            <td class="num">620</td>
+            <td class="num">245</td>
+            <td class="num">1.4</td>
+          </tr><tr>
+            <td>Do Running Shoes Matter</td>
+            <td class="mono truncate"><span style="color:var(--warning)">no page</span></td>
+            <td class="num">41</td>
+            <td class="num">2</td>
+            <td class="num">32.1</td>
+          </tr></tbody>
+    </table></div>
+    <h4>Content gaps</h4><ul><li><strong>Running Shoes for Flat Feet</strong> — 17.6K impressions. A general page ranks at position 18.2 for these queries, but no page on the site is dedicated to this sub-topic.</li><li><strong>Top Rated Running Shoes</strong> — 9.1K impressions. A general page ranks at position 14.8 for these queries, but no page on the site is dedicated to this sub-topic.</li><li><strong>Running Shoe Size Guide</strong> — 7.1K impressions. A general page ranks at position 24.1 for these queries, but no page on the site is dedicated to this sub-topic.</li></ul>
+    <h4>Cannibalization</h4><ul><li><strong>"running shoe reviews"</strong> — 3 competing URLs. Consolidate on /blog/running-shoe-reviews (88 clicks, position 11.2). Fold the unique content from best running shoes, reviews into it, then 301-redirect those URLs to /blog/running-shoe-reviews. If both pages must remain, differentiate their titles and H1s so they target clearly distinct intents, and cross-link them.</li></ul>
+  </div>
+</details>
+    </div>
+  </div>
+</section>
+  <section class="section" id="backlinks">
+  <h2 class="section-title">Backlinks</h2>
+  <div class="notice">
+    <span class="notice-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.75" r=".9" fill="currentColor" stroke="none"/></svg></span>
+    <div>
+      <div class="notice-title">Backlink analysis unavailable</div>
+      <div>Connect an approved backlink data provider (Ahrefs, DataForSEO or Semrush) in Composio to enable it. Every other analysis in this dashboard is unaffected.</div>
+    </div>
+  </div>
+</section>
+  <section class="section" id="capabilities">
+  <h2 class="section-title">Not covered by this report</h2>
+  <div class="card"><div class="card-body">
+    
+      <div class="notice notice--warn" style="margin-bottom:10px">
+        <span class="notice-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.75" r=".9" fill="currentColor" stroke="none"/></svg></span>
+        <div>
+          <div class="notice-title">Backlink analysis</div>
+          <div>Not connected in this fixture. Connect the provider.</div>
+        </div>
+      </div>
+      <div class="notice notice--warn" style="margin-bottom:10px">
+        <span class="notice-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.75" r=".9" fill="currentColor" stroke="none"/></svg></span>
+        <div>
+          <div class="notice-title">Performance data</div>
+          <div>Not connected in this fixture. Connect the provider.</div>
+        </div>
+      </div>
+  </div></div>
+</section>
+  <footer class="footer">
+  <div>
+    Generated 2025-03-17 08:00 UTC · 33 findings ·
+    Figures labelled <em>modeled</em> are projections from documented formulas; everything else is reported directly by Search Console or GA4.
+  </div>
+  <div>SEO Consultant</div>
+</footer>
+</main>
+<script>(function () {
+  'use strict';
+
+  // --- Theme ---------------------------------------------------------------
+  var root = document.documentElement;
+  var STORAGE_KEY = 'seo-dashboard-theme';
+
+  function applyTheme(theme) {
+    if (theme === 'light' || theme === 'dark') {
+      root.setAttribute('data-theme', theme);
+    } else {
+      root.removeAttribute('data-theme');
+    }
+  }
+
+  try {
+    applyTheme(localStorage.getItem(STORAGE_KEY));
+  } catch (error) {
+    // Private browsing can throw on localStorage access; the OS theme is a
+    // perfectly good fallback, so this is not worth surfacing.
+  }
+
+  var themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var current = root.getAttribute('data-theme') || (prefersDark ? 'dark' : 'light');
+      var next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem(STORAGE_KEY, next); } catch (error) { /* ignore */ }
+    });
+  }
+
+  var printButton = document.getElementById('print-button');
+  if (printButton) {
+    printButton.addEventListener('click', function () {
+      // Expand every disclosure first, so a printed copy is complete rather
+      // than a page of collapsed summaries.
+      var details = document.querySelectorAll('details');
+      for (var i = 0; i < details.length; i++) details[i].open = true;
+      window.print();
+    });
+  }
+
+  // --- Table filtering -----------------------------------------------------
+  var scopes = document.querySelectorAll('[data-filter-scope]');
+
+  for (var s = 0; s < scopes.length; s++) {
+    (function (scope) {
+      var name = scope.getAttribute('data-filter-scope');
+      var table = document.querySelector('[data-filter-table="' + name + '"]');
+      var emptyState = document.querySelector('[data-filter-empty="' + name + '"]');
+      if (!table) return;
+
+      var searchInput = scope.querySelector('[data-filter-search]');
+      var chips = scope.querySelectorAll('[data-filter-key]');
+      var activeFilter = { key: null, value: 'all' };
+
+      function apply() {
+        var term = searchInput && searchInput.value
+          ? searchInput.value.trim().toLowerCase()
+          : '';
+        var rows = table.querySelectorAll('tbody tr');
+        var visible = 0;
+
+        for (var r = 0; r < rows.length; r++) {
+          var row = rows[r];
+          var haystack = row.getAttribute('data-search') || row.textContent.toLowerCase();
+          var matchesTerm = term === '' || haystack.indexOf(term) !== -1;
+          var matchesFilter =
+            activeFilter.value === 'all' ||
+            !activeFilter.key ||
+            row.getAttribute('data-' + activeFilter.key) === activeFilter.value;
+
+          var show = matchesTerm && matchesFilter;
+          row.hidden = !show;
+          if (show) visible++;
+        }
+
+        if (emptyState) emptyState.hidden = visible !== 0;
+      }
+
+      if (searchInput) searchInput.addEventListener('input', apply);
+
+      for (var c = 0; c < chips.length; c++) {
+        (function (chip) {
+          chip.addEventListener('click', function () {
+            for (var k = 0; k < chips.length; k++) {
+              chips[k].setAttribute('aria-pressed', String(chips[k] === chip));
+            }
+            activeFilter = {
+              key: chip.getAttribute('data-filter-key'),
+              value: chip.getAttribute('data-filter-value')
+            };
+            apply();
+          });
+        })(chips[c]);
+      }
+    })(scopes[s]);
+  }
+
+  // --- Copy to clipboard ---------------------------------------------------
+  var copyBlocks = document.querySelectorAll('.copy-block');
+
+  for (var b = 0; b < copyBlocks.length; b++) {
+    (function (block) {
+      block.setAttribute('role', 'button');
+      block.setAttribute('tabindex', '0');
+      block.setAttribute('title', 'Click to copy');
+
+      function copy() {
+        var text = block.textContent || '';
+        var done = function () {
+          var original = block.getAttribute('title');
+          block.setAttribute('title', 'Copied');
+          block.style.borderColor = 'var(--positive)';
+          setTimeout(function () {
+            block.setAttribute('title', original || 'Click to copy');
+            block.style.borderColor = '';
+          }, 1200);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { /* ignore */ });
+        } else {
+          // file:// pages without the async clipboard API still need to work.
+          var area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'absolute';
+          area.style.left = '-9999px';
+          document.body.appendChild(area);
+          area.select();
+          try { document.execCommand('copy'); done(); } catch (error) { /* ignore */ }
+          document.body.removeChild(area);
+        }
+      }
+
+      block.addEventListener('click', copy);
+      block.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          copy();
+        }
+      });
+    })(copyBlocks[b]);
+  }
+})();</script>
+</body>
+</html>

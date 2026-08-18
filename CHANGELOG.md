@@ -39,4 +39,4 @@ First release.
 - 200+ tests covering analysis, state transitions, provider normalization,
   dashboard self-containment and output escaping.
 
-[1.0.0]: https://github.com/seo-consultant/seo-consultant/releases/tag/v1.0.0
+[1.0.0]: https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant/releases/tag/v1.0.0

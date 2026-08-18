@@ -50,6 +50,17 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify the committed build is current
+        # dist/ is committed because a git-based plugin install (web app,
+        # scheduled run, or any other user) has no build step. A stale dist/
+        # would ship code that does not match src/ to every marketplace user.
+        run: |
+          git diff --exit-code -- dist/ || (
+            echo "::error::dist/ is out of date. Run 'npm run build' and commit the result."
+            exit 1
+          )
+        shell: bash
+
       - name: Validate plugin manifest, skills and commands
         run: npm run validate:plugin
 

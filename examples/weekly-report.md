@@ -184,6 +184,6 @@ _Each category is scored 0-100 from observed data, then combined using the weigh
 
 ---
 
-_Generated 2025-03-17 08:00 UTC by [SEO Consultant](https://github.com/seo-consultant/seo-consultant)._
+_Generated 2025-03-17 08:00 UTC by [SEO Consultant](https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant)._
 
 _Figures marked **modeled** are projections from documented formulas, not measurements. Everything else is reported directly by Search Console or GA4._

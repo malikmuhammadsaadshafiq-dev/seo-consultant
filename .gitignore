@@ -1,8 +1,12 @@
 # Dependencies
 node_modules/
 
-# Build output
-dist/
+# Build output.
+#
+# dist/ is deliberately COMMITTED. The plugin's bin/seo-consultant launcher
+# executes dist/cli/index.js, and a git-based plugin install — the web app, a
+# scheduled run, or anyone else installing from the marketplace — has no build
+# step. CI fails if the committed build is stale.
 *.tsbuildinfo
 
 # Test / coverage

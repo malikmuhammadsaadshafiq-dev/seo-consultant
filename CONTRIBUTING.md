@@ -5,7 +5,7 @@ Thanks for considering a contribution.
 ## Getting set up
 
 ```bash
-git clone https://github.com/seo-consultant/seo-consultant.git
+git clone https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant.git
 cd seo-consultant
 npm install
 npm run build

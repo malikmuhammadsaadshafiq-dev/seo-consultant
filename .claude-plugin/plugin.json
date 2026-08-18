@@ -6,10 +6,10 @@
   "description": "An autonomous SEO consultant. Turns your Google Search Console and GA4 data into prioritized, shippable SEO work every week — with a persistent content calendar, a live dashboard, and memory of what changed.",
   "author": {
     "name": "SEO Consultant contributors",
-    "url": "https://github.com/seo-consultant/seo-consultant"
+    "url": "https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant"
   },
-  "homepage": "https://github.com/seo-consultant/seo-consultant#readme",
-  "repository": "https://github.com/seo-consultant/seo-consultant",
+  "homepage": "https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant#readme",
+  "repository": "https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant",
   "license": "MIT",
   "keywords": [
     "seo",
@@ -27,7 +27,7 @@
     "composio_api_key": {
       "type": "string",
       "title": "Composio API key",
-      "description": "Required only for unattended scheduled runs, which have no conversation to make MCP tool calls from. Stored in your OS keychain, never written to disk. Get one at https://app.composio.dev.",
+      "description": "Required only for unattended scheduled runs, which have no conversation to make MCP tool calls from. Stored in your OS keychain, never written to disk. Get one at https://dashboard.composio.dev.",
       "sensitive": true
     },
     "composio_user_id": {

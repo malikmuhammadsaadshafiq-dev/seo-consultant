@@ -10,7 +10,7 @@ Connect Google Search Console and GA4 once. Every Monday at 8am you get the
 three things worth doing this week — with the evidence behind them and the fix
 already written.
 
-[![CI](https://github.com/seo-consultant/seo-consultant/actions/workflows/ci.yml/badge.svg)](https://github.com/seo-consultant/seo-consultant/actions/workflows/ci.yml)
+[![CI](https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant/actions/workflows/ci.yml/badge.svg)](https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D20.10-5FA04E.svg)](package.json)
 [![Runtime dependencies](https://img.shields.io/badge/runtime%20deps-0-0F9D63.svg)](package.json)
@@ -45,7 +45,7 @@ determined, it says so instead of estimating.
 
 ```bash
 # 1. Add the marketplace and install
-/plugin marketplace add seo-consultant/seo-consultant
+/plugin marketplace add malikmuhammadsaadshafiq-dev/seo-consultant
 /plugin install seo-consultant
 
 # 2. Connect your data
@@ -205,7 +205,7 @@ seo-consultant doctor --refresh-tools
 
 ### Authentication
 
-Google OAuth is handled entirely by [Composio](https://app.composio.dev). This
+Google OAuth is handled entirely by [Composio](https://dashboard.composio.dev). This
 project never sees a Google token — no callback URLs, no client secrets, no
 refresh-token handling.
 
@@ -308,7 +308,7 @@ credentials; every dependency is a supply-chain surface. Node's `fetch`,
 ## Development
 
 ```bash
-git clone https://github.com/seo-consultant/seo-consultant.git
+git clone https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant.git
 cd seo-consultant
 npm install
 npm run build

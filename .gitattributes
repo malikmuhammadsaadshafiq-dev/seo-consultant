@@ -9,6 +9,10 @@ bin/seo-consultant.cmd text eol=crlf
 *.jpg binary
 *.ico binary
 
+# The committed build output: collapse it in diffs and exclude it from language
+# stats. It is compiler output, regenerated wholesale by `npm run build`.
+dist/** linguist-generated=true
+
 # Generated examples: collapse them in diffs, they are regenerated wholesale.
 examples/dashboard.html linguist-generated=true
 examples/analysis.json linguist-generated=true

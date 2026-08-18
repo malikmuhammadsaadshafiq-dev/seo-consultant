@@ -511,3 +511,20 @@ describe('capability honesty', () => {
     expect(result.analysis.technicalIssues.length).toBeGreaterThan(0);
   });
 });
+
+describe('determinism', () => {
+  it('produces byte-identical output for identical inputs', () => {
+    // Reproducibility is not cosmetic: CI verifies the committed examples by
+    // regenerating them, and snapshots are only comparable if the same inputs
+    // yield the same bytes. A wall-clock read anywhere in the pipeline breaks
+    // both quietly.
+    const a = runFirstWeek();
+    const b = runFirstWeek();
+    expect(JSON.stringify(a.analysis)).toBe(JSON.stringify(b.analysis));
+  });
+
+  it('stamps the health score with the run timestamp, not the wall clock', () => {
+    const result = runFirstWeek();
+    expect(result.analysis.health.computedAt).toBe(NOW);
+  });
+});

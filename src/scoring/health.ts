@@ -58,6 +58,13 @@ export interface HealthInput {
   readonly previous?: Readonly<Partial<Record<HealthCategoryId, number>>>;
   readonly hasCrawl: boolean;
   readonly hasPerformance: boolean;
+  /**
+   * Timestamp for this computation. Supplied by the caller rather than read
+   * from the clock so that the same inputs always produce byte-identical
+   * output - which is what makes snapshots comparable and the generated
+   * examples reproducible in CI.
+   */
+  readonly now?: string;
 }
 
 function evidence(
@@ -391,7 +398,7 @@ export function computeHealthScore(input: HealthInput): HealthScore {
     grade: toGrade(score),
     categories: normalized,
     methodology: HEALTH_METHODOLOGY,
-    computedAt: new Date().toISOString(),
+    computedAt: input.now ?? new Date().toISOString(),
   };
 }
 

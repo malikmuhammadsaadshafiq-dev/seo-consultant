@@ -131,6 +131,7 @@ export function runAnalysis(options: RunOptions): RunResult {
     previous: previousSnapshot ? categoryScoresFrom(previousSnapshot) : undefined,
     hasCrawl: dataset.crawl !== undefined,
     hasPerformance: dataset.performance !== undefined,
+    now,
   });
 
   // --- Ledger reconciliation ----------------------------------------------

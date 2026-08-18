@@ -183,7 +183,7 @@
       }
     ],
     "methodology": "Each category is scored 0-100 from observed data, then combined using the weights shown. Categories that cannot be measured (because a data source is not connected) are excluded, and their weight is redistributed proportionally across the remaining categories, so the score always reflects what is actually known about this site rather than what is missing.",
-    "computedAt": "2026-08-18T03:08:19.167Z"
+    "computedAt": "2025-03-17T08:00:00.000Z"
   },
   "performance": {
     "clicks": {

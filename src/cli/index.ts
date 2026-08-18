@@ -27,6 +27,7 @@ import {
   commandInspect,
   commandRender,
   commandSchedule,
+  commandSetup,
   commandStatus,
   type CommandContext,
 } from './commands.js';
@@ -58,6 +59,7 @@ ${style.bold('USAGE')}
   seo-consultant <command> [options]
 
 ${style.bold('SETUP')}
+  setup                             Show the setup survey and what to do next
   connect --list                    List Search Console and GA4 properties
   connect --gsc <property> [--ga4 <id>] [--site-url <url>]
                                     Configure a site
@@ -107,6 +109,8 @@ async function dispatch(args: ParsedArgs, logger: Logger): Promise<unknown> {
   const context: CommandContext = { app, args, logger, json: flagBool(args, 'json') };
 
   switch (args.command) {
+    case 'setup':
+      return commandSetup(context);
     case 'connect':
       return commandConnect(context);
     case 'status':
@@ -204,6 +208,7 @@ export async function main(argv: readonly string[]): Promise<number> {
 }
 
 const KNOWN_COMMANDS = new Set([
+  'setup',
   'connect',
   'status',
   'audit',

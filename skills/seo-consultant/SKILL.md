@@ -59,8 +59,23 @@ seo-consultant connect --list --json
 
 If that fails because no Composio API key is configured, fall back to MCP mode:
 use the Composio MCP tools directly to list Search Console sites and GA4
-properties. If Composio MCP tools are not available either, tell the user they
-need to connect Composio and stop — do not guess property names.
+properties.
+
+If the Composio MCP tools are not available either, this is the step nearly
+every new user is missing, and it is the one thing the CLI cannot check for
+itself. Do not just report that Composio is missing — give them the command:
+
+```bash
+claude mcp add --transport http composio https://connect.composio.dev/mcp --headers "X-API-Key:<their-key>"
+```
+
+They get a key from https://composio.dev, restart Claude Code, then approve the
+Google authorization link Composio returns — for both Search Console and
+Analytics. `seo-consultant setup` prints the full checklist.
+
+Never guess property names to work around a missing connection. An invented
+property yields a confident report about a site that does not exist, which is
+the failure this skill exists to prevent.
 
 **Step 2 — Let the user choose.** Show the real properties returned. If there
 is exactly one Search Console property and one GA4 property, pick them and say

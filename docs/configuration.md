@@ -1,5 +1,31 @@
 # Configuration
 
+## Connecting Composio
+
+This is the only setup step that is genuinely required, and it happens outside
+the plugin — so nothing the CLI checks can confirm it for you.
+
+```bash
+claude mcp add --transport http composio https://connect.composio.dev/mcp --headers "X-API-Key:<your-composio-api-key>"
+```
+
+Get the key at <https://composio.dev>, restart Claude Code, then approve the
+Google authorization link Composio returns the first time a Google tool runs.
+Approve **both** Search Console and Analytics; approving one leaves half the
+analysis unavailable, and the resulting report will quietly be missing traffic
+and revenue rather than telling you why.
+
+Composio holds the Google connection, which is why this project never sees a
+Google token, a client secret, a callback URL, or a refresh cycle.
+
+Run `seo-consultant setup` at any point for the full checklist and what is left
+to do.
+
+### Do I need the Composio API key setting too?
+
+Only for unattended runs. The MCP connector above covers everything you do
+interactively. See "Why the API key is optional" below.
+
 ## Settings
 
 When installed as a Claude Code plugin, configure it through the plugin

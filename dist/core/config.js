@@ -109,6 +109,11 @@ export function redact(value) {
     return value
         .replace(/(sk-|pk-|comp_|ak_)[A-Za-z0-9_-]{6,}/g, '$1***REDACTED***')
         .replace(/(Bearer\s+)[A-Za-z0-9._~+/-]{8,}/gi, '$1***REDACTED***')
-        .replace(/("?(?:api[_-]?key|x-api-key|access_token|refresh_token|client_secret|password)"?\s*[:=]\s*"?)[^",\s}]+/gi, '$1***REDACTED***');
+        .replace(/("?(?:api[_-]?key|x-api-key|access_token|refresh_token|client_secret|password)"?\s*[:=]\s*"?)([^",\s}]+)/gi, 
+    // An angle-bracketed placeholder is documentation, not a credential.
+    // Redacting `<your-composio-api-key>` hid the one command a new user has
+    // to copy, which made the setup survey useless at exactly the moment it
+    // mattered. A real key never looks like this.
+    (match, prefix, value) => /^<[^<>]*>$/.test(value) ? match : `${prefix}***REDACTED***`);
 }
 //# sourceMappingURL=config.js.map

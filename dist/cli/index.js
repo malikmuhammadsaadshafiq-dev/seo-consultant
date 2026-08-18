@@ -16,7 +16,7 @@ import { createLogger, style } from '../core/logger.js';
 import { isSeoError, toError } from '../core/errors.js';
 import { createApp } from '../app.js';
 import { flagBool, parseArgs } from './args.js';
-import { commandAudit, commandCalendar, commandConnect, commandDoctor, commandIngest, commandInspect, commandRender, commandSchedule, commandStatus, } from './commands.js';
+import { commandAudit, commandCalendar, commandConnect, commandDoctor, commandIngest, commandInspect, commandRender, commandSchedule, commandSetup, commandStatus, } from './commands.js';
 /**
  * Read the version from package.json rather than duplicating it here.
  *
@@ -44,6 +44,7 @@ ${style.bold('USAGE')}
   seo-consultant <command> [options]
 
 ${style.bold('SETUP')}
+  setup                             Show the setup survey and what to do next
   connect --list                    List Search Console and GA4 properties
   connect --gsc <property> [--ga4 <id>] [--site-url <url>]
                                     Configure a site
@@ -91,6 +92,8 @@ async function dispatch(args, logger) {
     const app = createApp(logger);
     const context = { app, args, logger, json: flagBool(args, 'json') };
     switch (args.command) {
+        case 'setup':
+            return commandSetup(context);
         case 'connect':
             return commandConnect(context);
         case 'status':
@@ -179,6 +182,7 @@ export async function main(argv) {
     }
 }
 const KNOWN_COMMANDS = new Set([
+    'setup',
     'connect',
     'status',
     'audit',

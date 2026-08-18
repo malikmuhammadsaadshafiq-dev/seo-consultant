@@ -274,6 +274,19 @@ describe('credential redaction', () => {
     expect(redact('x-api-key=comp_live_9f8a7b6c5d')).not.toContain('9f8a7b6c5d');
   });
 
+  it('leaves a documentation placeholder readable', () => {
+    // The setup survey prints the exact `claude mcp add` command a new user
+    // copies. Redacting the placeholder inside it hid the instruction itself.
+    const command = 'claude mcp add ... --headers "X-API-Key:<your-composio-api-key>"';
+    expect(redact(command)).toContain('<your-composio-api-key>');
+  });
+
+  it('still redacts a real key that sits where a placeholder could', () => {
+    expect(redact('X-API-Key:ak_live_9f8a7b6c5d')).not.toContain('9f8a7b6c5d');
+    // A value that merely starts with '<' is not a placeholder.
+    expect(redact('X-API-Key:<ak_live_9f8a7b6c5d')).not.toContain('9f8a7b6c5d');
+  });
+
   it('leaves ordinary text untouched', () => {
     const message = 'Collected 1,240 clicks from /blog/post';
     expect(redact(message)).toBe(message);

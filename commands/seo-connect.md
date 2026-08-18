@@ -18,9 +18,21 @@ Set up the user's SEO workspace using the `seo-consultant` skill.
    ```
 
    If that fails because no Composio API key is configured, use the Composio
-   MCP tools directly to list Search Console sites and GA4 properties. If
-   Composio is not connected at all, tell the user to connect it and stop — do
-   not guess property names.
+   MCP tools directly to list Search Console sites and GA4 properties.
+
+   If Composio is not connected at all, do not stop at saying so — that names
+   the task without saying how to do it. Give them the command:
+
+   ```bash
+   claude mcp add --transport http composio https://connect.composio.dev/mcp --headers "X-API-Key:<their-key>"
+   ```
+
+   The key comes from https://composio.dev. They restart Claude Code, then
+   Composio hands them a Google authorization link on first use, which must
+   cover both Search Console and Analytics. `/seo-setup` walks the whole
+   sequence if they want it step by step.
+
+   Never guess property names to route around a missing connection.
 
 3. Show the real properties returned and let the user choose. If there is
    exactly one of each, select them and say so rather than asking.

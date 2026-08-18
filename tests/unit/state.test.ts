@@ -380,7 +380,11 @@ describe('state store', () => {
     const error = await store.requireWorkspace().catch((caught: unknown) => caught);
     expect(isSeoError(error)).toBe(true);
     expect((error as SeoError).code).toBe('NOT_CONNECTED');
-    expect((error as SeoError).remediation).toMatch(/seo-connect/);
+    // Must point at setup, not connect. Sending a first-time user to
+    // /seo-connect dead-ends them: it needs Composio, which they have not
+    // connected yet and which nothing has told them how to connect.
+    expect((error as SeoError).remediation).toMatch(/setup/);
+    expect((error as SeoError).remediation).toMatch(/Composio/);
   });
 
   it('lists the available sites when the target is ambiguous', async () => {

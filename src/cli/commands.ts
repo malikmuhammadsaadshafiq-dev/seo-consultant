@@ -36,6 +36,7 @@ import type {
 } from '../core/types.js';
 import { formatCompact, formatNumber, round, slugify, take } from '../core/util.js';
 import { siteUrlToOrigin, toOrigin } from '../core/urls.js';
+import { isSetupComplete, nextStep, setupSteps, type SetupStatus } from '../core/onboarding.js';
 import { detectCapabilities, capabilityLabel, has } from '../integrations/capabilities.js';
 import { OPERATIONS, type Operation } from '../integrations/tool-registry.js';
 import { DEFAULT_SETTINGS, type ScheduleConfig } from '../state/store.js';
@@ -65,6 +66,52 @@ type CommandResult = Record<string, unknown> | void;
  * users — who discover properties through Claude's tool calls rather than this
  * CLI — can still configure the workspace with a single command.
  */
+/**
+ * Print the setup survey.
+ *
+ * Deliberately never throws on a missing workspace: this is the one command a
+ * brand-new user runs *because* nothing is configured yet, so failing with
+ * "no workspace" would recreate the dead end it exists to remove.
+ */
+export async function commandSetup(context: CommandContext): Promise<CommandResult> {
+  const { app, logger } = context;
+
+  const state = await app.store.loadWorkspace();
+  const site = state?.workspace.sites[0];
+  const snapshots = site ? await app.store.listSnapshotIds(site.id) : [];
+
+  const status: SetupStatus = {
+    apiMode: app.apiMode,
+    siteConfigured: Boolean(site),
+    hasHistory: snapshots.length > 0,
+    scheduled: Boolean(state?.schedule),
+  };
+
+  const steps = setupSteps(status);
+  const mark = { done: style.green('✓'), todo: style.dim('○'), unknown: style.dim('?') };
+
+  logger.heading('SEO Consultant — setup');
+  logger.info(style.dim('  Steps marked ? happen inside Claude Code or Composio, where this'));
+  logger.info(style.dim('  command cannot see them. It will not guess either way.'));
+
+  for (const step of steps) {
+    logger.info('');
+    logger.info(`  ${mark[step.state]} ${style.bold(`${step.number}. ${step.title}`)}`);
+    logger.info(style.dim(`     ${step.detail}`));
+    if (step.action) logger.info(`     ${style.bold(step.action)}`);
+  }
+
+  const next = nextStep(steps);
+  logger.info('');
+  if (isSetupComplete(steps)) {
+    logger.success('Setup is complete. Ask for anything — try "how is my SEO doing?"');
+  } else if (next) {
+    logger.info(`  ${style.bold('Next:')} step ${next.number} — ${next.title}`);
+  }
+
+  return { steps, complete: isSetupComplete(steps), next: next?.number ?? null };
+}
+
 export async function commandConnect(context: CommandContext): Promise<CommandResult> {
   const { app, args, logger } = context;
 

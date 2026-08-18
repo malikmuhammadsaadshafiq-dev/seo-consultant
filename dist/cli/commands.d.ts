@@ -30,6 +30,14 @@ type CommandResult = Record<string, unknown> | void;
  * users — who discover properties through Claude's tool calls rather than this
  * CLI — can still configure the workspace with a single command.
  */
+/**
+ * Print the setup survey.
+ *
+ * Deliberately never throws on a missing workspace: this is the one command a
+ * brand-new user runs *because* nothing is configured yet, so failing with
+ * "no workspace" would recreate the dead end it exists to remove.
+ */
+export declare function commandSetup(context: CommandContext): Promise<CommandResult>;
 export declare function commandConnect(context: CommandContext): Promise<CommandResult>;
 export declare function commandStatus(context: CommandContext): Promise<CommandResult>;
 export declare function commandAudit(context: CommandContext): Promise<CommandResult>;

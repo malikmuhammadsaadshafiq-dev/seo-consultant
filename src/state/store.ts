@@ -174,7 +174,8 @@ export class StateStore {
         code: 'NOT_CONNECTED',
         message: 'No SEO workspace has been set up yet.',
         cause: 'This is the first run, so no site or property has been configured.',
-        remediation: 'Run /seo-connect to connect Google and select your properties.',
+        remediation:
+          'Run `seo-consultant setup` for the full checklist, or /seo-setup in Claude Code. It covers connecting Composio, which is the step most people are missing.',
       });
     }
     return state;

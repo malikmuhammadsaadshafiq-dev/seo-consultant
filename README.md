@@ -44,19 +44,30 @@ determined, it says so instead of estimating.
 ## Quick start
 
 ```bash
-# 1. Add the marketplace and install
+# 1. Install the plugin
 /plugin marketplace add malikmuhammadsaadshafiq-dev/seo-consultant
 /plugin install seo-consultant
 
-# 2. Connect your data
-/seo-connect
+# 2. Connect Composio — this is the step people miss.
+#    Get a key at https://composio.dev, then restart Claude Code.
+claude mcp add --transport http composio https://connect.composio.dev/mcp --headers "X-API-Key:<your-composio-api-key>"
 
-# 3. Run your first audit
-/seo-audit
-
-# 4. Make it recurring
-/seo-schedule
+# 3. Let it walk you through the rest
+/seo-setup
 ```
+
+`/seo-setup` prints a six-step checklist, marks what is already done, and hands
+you the next command. It never claims a step it cannot verify — the CLI cannot
+see Claude Code's MCP servers, so those show as `?` rather than a guess.
+
+Composio is how this works without ever touching a Google token: it brokers the
+OAuth, hands you an authorization link on first use, and holds the connection.
+Approve **both** Search Console and Analytics — approving one leaves half the
+analysis dark. There is no Google client secret to create and no callback URL to
+host, and the free tier is enough to start.
+
+From there `/seo-connect` picks your properties, `/seo-audit` runs the first
+audit, and `/seo-schedule` makes it recurring.
 
 Or just say what you want:
 

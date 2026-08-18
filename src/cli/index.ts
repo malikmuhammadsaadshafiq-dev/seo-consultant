@@ -172,7 +172,7 @@ export async function main(argv: readonly string[]): Promise<number> {
 
     const normalized = toError(error);
     process.stderr.write(
-      `\n${style.red('✗')} Unexpected error: ${normalized.message}\n\n  This is a bug. Please report it at https://github.com/seo-consultant/seo-consultant/issues\n`,
+      `\n${style.red('✗')} Unexpected error: ${normalized.message}\n\n  This is a bug. Please report it at https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant/issues\n`,
     );
     if (flagBool(args, 'debug') && normalized.stack) {
       process.stderr.write(`\n${style.dim(normalized.stack)}\n`);

@@ -334,7 +334,7 @@ function renderFooter(analysis) {
     return [
         '---',
         '',
-        `_Generated ${new Date(analysis.generatedAt).toISOString().replace('T', ' ').slice(0, 16)} UTC by [SEO Consultant](https://github.com/seo-consultant/seo-consultant)._`,
+        `_Generated ${new Date(analysis.generatedAt).toISOString().replace('T', ' ').slice(0, 16)} UTC by [SEO Consultant](https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant)._`,
         '',
         '_Figures marked **modeled** are projections from documented formulas, not measurements. Everything else is reported directly by Search Console or GA4._',
     ].join('\n');

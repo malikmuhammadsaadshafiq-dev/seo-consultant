@@ -19,7 +19,7 @@
 import { SeoError } from '../core/errors.js';
 import { isNonHttpLink, isSameOrigin, safeParseUrl, toOrigin, toPath } from '../core/urls.js';
 import { sleep } from '../core/util.js';
-const USER_AGENT = 'Mozilla/5.0 (compatible; SeoConsultantBot/1.0; +https://github.com/seo-consultant/seo-consultant)';
+const USER_AGENT = 'Mozilla/5.0 (compatible; SeoConsultantBot/1.0; +https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant)';
 const DEFAULTS = {
     maxPages: 200,
     concurrency: 4,

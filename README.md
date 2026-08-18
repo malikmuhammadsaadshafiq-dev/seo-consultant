@@ -209,6 +209,50 @@ Google OAuth is handled entirely by [Composio](https://dashboard.composio.dev). 
 project never sees a Google token — no callback URLs, no client secrets, no
 refresh-token handling.
 
+### Installing it everywhere
+
+`/plugin install` writes to `~/.claude/settings.json`, which is per-machine.
+That covers the CLI and the desktop app, which read the same file — but a cloud
+session cannot see your disk, so it needs the marketplace declared somewhere it
+can reach.
+
+**On your own machine** — CLI and desktop app, all projects:
+
+```bash
+claude plugin marketplace add malikmuhammadsaadshafiq-dev/seo-consultant
+claude plugin install seo-consultant@seo-consultant --scope user
+```
+
+Restart Claude Code afterwards; commands are registered at startup.
+
+**In a specific repository** — the web app, unattended runs, and anyone who
+clones it. Commit this to the site's repo as `.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "seo-consultant": {
+      "source": { "source": "github", "repo": "malikmuhammadsaadshafiq-dev/seo-consultant" }
+    }
+  },
+  "enabledPlugins": { "seo-consultant@seo-consultant": true }
+}
+```
+
+Project-scope settings enable a plugin for everyone who opens that repository,
+so treat adding one as a code-review decision rather than a config tweak — it is
+the same trust question as adding a dependency. `owner/repo` tracks the default
+branch, so an install picks up whatever is on it at the time.
+
+**Sharing it with someone else** — they need one line:
+
+```
+/plugin marketplace add malikmuhammadsaadshafiq-dev/seo-consultant
+```
+
+Nothing else. The build is committed and the package declares no runtime
+dependencies, so a fresh clone runs with no `npm install` and no toolchain.
+
 ### Two ways to run
 
 |                  | **MCP mode**                      | **API mode**                     |

@@ -32,7 +32,7 @@ import { sleep } from '../core/util.js';
 import type { FetchLike } from './composio.js';
 
 const USER_AGENT =
-  'Mozilla/5.0 (compatible; SeoConsultantBot/1.0; +https://github.com/seo-consultant/seo-consultant)';
+  'Mozilla/5.0 (compatible; SeoConsultantBot/1.0; +https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant)';
 
 export interface CrawlOptions {
   readonly origin: string;

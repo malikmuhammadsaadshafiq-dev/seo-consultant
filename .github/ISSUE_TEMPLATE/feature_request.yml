@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest a capability or an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the SEO workflow that is awkward or impossible today.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like it to do?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which area?
+      options:
+        - Keyword opportunities
+        - Content clusters and calendar
+        - Technical SEO
+        - Internal linking
+        - Backlinks
+        - Reporting and dashboard
+        - Integrations and setup
+        - Scheduling
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: data
+    attributes:
+      label: Data integrity
+      options:
+        - label: This can be answered from data a connected provider actually returns, without estimating or inventing figures.
+          required: true

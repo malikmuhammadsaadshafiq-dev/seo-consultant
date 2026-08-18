@@ -1,0 +1,61 @@
+name: Bug report
+description: Something is broken or produces the wrong result.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Before you post:** please do not paste real Search Console or GA4 data,
+        API keys, or customer URLs. Redact anything identifying.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what did you get instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `seo-consultant audit --weekly`
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Command output
+      description: Re-run with `--debug` if you can. Credentials are redacted automatically, but check before pasting.
+      render: shell
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Collection mode
+      options:
+        - API mode (Composio API key configured)
+        - MCP mode (Claude calls the Composio tools)
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      placeholder: '1.0.0 — from `seo-consultant --version`'
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: OS and Node version
+      placeholder: 'macOS 15, Node 22.19'
+    validations:
+      required: true

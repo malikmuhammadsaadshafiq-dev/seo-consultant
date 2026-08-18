@@ -5,6 +5,29 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] — 2026-08-18
+
+### Added
+
+- **`seo-consultant setup` / `/seo-setup`.** A six-step onboarding survey that
+  replaces every "connect Composio and stop" dead end with the actual command
+  to run: the exact `claude mcp add` invocation, the Composio signup link, and
+  what to do with the Google authorization link Composio returns. Steps the
+  CLI cannot observe — whether Composio is connected, whether Google is
+  authorized — are shown as unknown rather than guessed, since claiming a
+  connection that was never verified is the same class of mistake as inventing
+  a search volume.
+
+### Fixed
+
+- **Credential redaction ate its own setup instructions.** `redact()` matched
+  the `<your-composio-api-key>` placeholder in the setup survey as if it were a
+  real secret, turning the one command a new user needs to copy into
+  `***REDACTED***`. A bracketed placeholder is now left alone; anything else
+  still redacts exactly as before.
+
+[1.1.0]: https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant/releases/tag/v1.1.0
+
 ## [1.0.1] — 2026-08-18
 
 ### Fixed

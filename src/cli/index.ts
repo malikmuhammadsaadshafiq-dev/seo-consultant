@@ -10,6 +10,10 @@
  *   70 an unexpected internal failure
  */
 
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 import { createLogger, style, type Logger } from '../core/logger.js';
 import { isSeoError, toError } from '../core/errors.js';
 import { createApp } from '../app.js';
@@ -27,7 +31,25 @@ import {
   type CommandContext,
 } from './commands.js';
 
-const VERSION = '1.0.0';
+/**
+ * Read the version from package.json rather than duplicating it here.
+ *
+ * A hardcoded copy drifts silently: 1.0.1 shipped with the CLI still
+ * reporting 1.0.0, which sends a bug report at the wrong revision. Resolved
+ * from this module's own location so it works from dist/ and from a plugin
+ * install alike.
+ */
+const VERSION: string = (() => {
+  try {
+    const here = dirname(fileURLToPath(import.meta.url));
+    const raw = readFileSync(join(here, '..', '..', 'package.json'), 'utf8');
+    const version: unknown = JSON.parse(raw).version;
+    return typeof version === 'string' ? version : 'unknown';
+  } catch {
+    // Never let a missing or unreadable manifest stop the CLI from running.
+    return 'unknown';
+  }
+})();
 
 const HELP = `
 ${style.bold('seo-consultant')} — an autonomous SEO consultant for Claude Code

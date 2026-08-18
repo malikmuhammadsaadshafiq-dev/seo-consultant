@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Crawler User-Agent** pointed at a placeholder repository, so a site owner
   looking the bot up in their logs found nothing. Same for the report footer and
   the crash handler's bug-report link.
+- **`--version` is read from `package.json`** instead of a hardcoded constant
+  that drifts on every release.
 
 ### Changed
 

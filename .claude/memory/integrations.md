@@ -153,6 +153,54 @@ toolkit's tools before `ACTIVE`.
 
 ---
 
+## What GSC and GA4 **cannot** give you ✅
+
+Verified 2026-08-18 by asking Composio directly. Worth recording because both
+gaps look like they should be closeable with Google data, and neither is.
+
+### Backlinks — not available from the Search Console API
+
+Search Console has a **Links report in the web UI**, but the API has no links
+endpoint. The complete GSC API surface is: `sites`, `sitemaps`,
+`searchanalytics`, `urlInspection`. That's it.
+
+Composio confirms it: asked for "external backlinks and top linking sites from
+Google Search Console", it returned `GOOGLE_SEARCH_CONSOLE_LIST_SITES` (not a
+links tool) and then fell straight through to third parties —
+`DATAFORSEO_GET_BACKLINKS_SUMMARY_LIVE`,
+`AHREFS_GET_SITE_EXPLORER_LINKED_ANCHORS_EXTERNAL`. The GSC toolkit exposes no
+links action because the API has none.
+
+**Options, cheapest first:**
+
+1. **Manual CSV export** from the GSC Links report → ingest. Free, real Google
+   data, no provider. Not yet built — see the roadmap note below.
+2. DataForSEO (cheapest paid), Ahrefs, or Semrush via Composio.
+
+Do **not** attempt to synthesise a link profile from crawl or search data. See
+`conventions.md` rule 1.
+
+### Core Web Vitals — available, but not from GA4 or the GSC API
+
+- **GA4 has no Core Web Vitals metrics.** It has engagement
+  (`userEngagementDuration`, `averageSessionDuration`), which measures something
+  else entirely. CWV only appears in GA4 if the site owner has instrumented the
+  `web-vitals` JS library as custom events — never assume that.
+- **GSC's Core Web Vitals report is UI-only**, same as Links.
+- The real APIs are **PageSpeed Insights** (lab + CrUX field data) and the
+  **CrUX API**. Both are Google, neither belongs to the GSC/GA4 toolkits.
+
+**This project already uses PageSpeed Insights directly** — free, no key
+required at the volumes used, no Composio connection. Composio's own suggestions
+here were GTmetrix / Interzoid / StatusCake, all of which need paid accounts, so
+the current design is strictly better.
+
+**Consequence:** `performance` is marked an optional capability but in practice
+needs no setup at all. Backlinks is the only capability that genuinely requires
+a third-party account.
+
+---
+
 ## Still unverified ❓
 
 Do not claim these work until measured:

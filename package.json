@@ -1,6 +1,6 @@
 {
   "name": "seo-consultant",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "An autonomous SEO consultant that runs inside Claude Code. Turns Google Search Console + GA4 data into prioritized, shippable SEO work every week.",
   "type": "module",
   "license": "MIT",

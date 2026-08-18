@@ -5,6 +5,31 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] — 2026-08-18
+
+### Fixed
+
+- **Composio toolkit slugs.** The concatenated spellings (`googlesearchconsole`,
+  `googleanalytics`) match no toolkit. Composio publishes the underscored forms,
+  so catalog discovery matched nothing and the connection check reported a
+  connected provider as unavailable.
+- **GA4 property discovery, which could never succeed.** `accountSummaries.list`
+  is the only Admin API call that enumerates properties, but the operation spec
+  excluded any slug containing `summary` — disqualifying the one tool that does
+  the job. It also nests properties one level below the account, so reading the
+  outer array surfaced `accountSummaries/1` as a property id.
+- **Crawler User-Agent** pointed at a placeholder repository, so a site owner
+  looking the bot up in their logs found nothing. Same for the report footer and
+  the crash handler's bug-report link.
+
+### Changed
+
+- **`dist/` is now committed.** A git-based install — the web app, an unattended
+  run, or anyone adding the marketplace — clones the repo and runs no build
+  step, so the launcher previously exited 70. CI fails on a stale build.
+
+[1.0.1]: https://github.com/malikmuhammadsaadshafiq-dev/seo-consultant/releases/tag/v1.0.1
+
 ## [1.0.0] — 2026-08-18
 
 First release.

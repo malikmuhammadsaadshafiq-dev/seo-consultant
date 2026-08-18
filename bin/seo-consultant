@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+# Launcher placed on the Bash tool's PATH by Claude Code.
+#
+# Resolves the plugin root from this script's own location so the CLI works
+# regardless of the working directory a skill happens to run from.
+set -e
+here="$(cd "$(dirname "$0")" && pwd)"
+root="$(dirname "$here")"
+
+if [ ! -f "$root/dist/cli/index.js" ]; then
+  echo "seo-consultant: the plugin has not been built yet." >&2
+  echo "  Run: cd \"$root\" && npm install && npm run build" >&2
+  exit 70
+fi
+
+exec node "$root/dist/cli/index.js" "$@"

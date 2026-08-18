@@ -8,23 +8,42 @@ requires a recurring run.
 Ask Claude, or run:
 
 ```bash
-seo-consultant schedule --weekday 1 --time 08:00 --timezone Asia/Karachi
+seo-consultant schedule --weekday 1 --time 08:00 --timezone Asia/Karachi --json
 ```
 
 - `--weekday` — 1 is Monday through 7 is Sunday
 - `--time` — 24-hour `HH:MM`
 - `--timezone` — any IANA identifier
 
-This records the cadence and prints the command and cron expression. Claude then
-creates the actual recurring routine using Claude Code's own scheduling, running:
+This records the cadence and prints the exact job to create, in two forms —
+`posixCommand` for cron/launchd, `windowsCommand` for Task Scheduler. Claude
+then creates the actual recurring job as a **local job on your own machine**:
+a crontab entry on macOS/Linux, a scheduled task on Windows.
 
-```bash
-seo-consultant audit --weekly
-```
+This is not a cosmetic choice. Claude Code also offers cloud routines, and
+they are the wrong mechanism here: a routine gets a fresh, empty sandbox on
+every fire, and this product's entire value is memory between runs —
+snapshots, resolved/overdue tracking, a calendar that reconciles instead of
+regenerating. A stateless runner produces what looks like a normal report
+every Monday while silently discarding everything that makes it a _weekly_
+one. Local scheduling keeps the run on the same machine as the workspace it
+reads and writes, so history just accumulates the way it does interactively.
 
-This project deliberately does not ship a scheduler daemon. The host already
-provides one, and a second one would be infrastructure to maintain, debug and
-secure for no benefit.
+This project deliberately does not ship its own scheduler daemon on top of
+that. The OS already provides one, and a second one would be infrastructure
+to maintain, debug and secure for no benefit.
+
+### Why the printed command pins `SEO_HOME`
+
+An interactive run — `/seo-connect`, `/seo-audit` — resolves its workspace
+through `CLAUDE_PLUGIN_DATA`, a variable only Claude Code's plugin runtime
+sets. A cron entry or Task Scheduler action never has it. Without an explicit
+`SEO_HOME=<path>` pinned into the job, a scheduled run resolves a _different_,
+empty workspace and fails with "no site configured" — every week, silently,
+in a way that never points back at scheduling as the cause. The `posixCommand`
+and `windowsCommand` values already have this pinned to the workspace your
+current session is using; use them as printed rather than retyping the
+command by hand.
 
 ## Why Monday at 8am
 
@@ -51,13 +70,16 @@ changes week to week; use `seo-consultant audit` when you want it.
 
 ## Requirements
 
-A scheduled run needs a **Composio API key**, because there is no conversation
-from which to make MCP tool calls. Add one in plugin settings — it is stored in
-your OS keychain.
+A scheduled run needs a **Composio project API key** (`ak_` prefix), because
+there is no conversation from which to make MCP tool calls — this is separate
+from the personal key used to add the Composio MCP connector interactively.
+Add it in plugin settings (stored in your OS keychain) or export
+`COMPOSIO_API_KEY` in the scheduled job's own environment, alongside the
+pinned `SEO_HOME`.
 
 Without a key, everything still works interactively; only unattended runs are
 unavailable, and `seo-consultant schedule` says so explicitly rather than
-failing silently at 8am.
+letting the job fail silently at 8am.
 
 ## Week boundaries and latency
 
@@ -81,7 +103,9 @@ seo-consultant schedule --weekday 3 --time 09:30 --timezone America/New_York
 seo-consultant schedule --clear
 ```
 
-Also remove the routine itself through Claude Code's scheduling interface.
+`--clear` only forgets the recorded cadence. Remove the actual crontab entry
+or scheduled task yourself (`crontab -e`, or Task Scheduler's UI / `schtasks
+/delete`) — the CLI has no way to reach back into either.
 
 ## What you get each week
 

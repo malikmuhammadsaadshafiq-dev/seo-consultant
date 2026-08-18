@@ -35,6 +35,26 @@ type Env = Record<string, string | undefined>;
  * survives plugin updates) > `~/.seo-consultant`.
  */
 export declare function resolveHome(env?: Env): string;
+export interface ScheduledRunPlan {
+    /** The exact workspace an interactive session resolved, to pin explicitly. */
+    readonly home: string;
+    readonly command: string;
+    /** For crontab, launchd, or any shell that accepts a leading env assignment. */
+    readonly posixCommand: string;
+    /** For Windows Task Scheduler, whose Action runs through cmd.exe. */
+    readonly windowsCommand: string;
+}
+/**
+ * Build the exact command a recurring local job must run to reach the same
+ * workspace a user configured interactively.
+ *
+ * `resolveHome` prefers `CLAUDE_PLUGIN_DATA`, which only Claude Code's plugin
+ * runtime sets. A bare cron entry or Task Scheduler action never has that
+ * variable, so without pinning `SEO_HOME` explicitly here, the scheduled run
+ * silently resolves to a different, empty `~/.seo-consultant` — not a config
+ * a user would think to connect back to a working interactive setup.
+ */
+export declare function scheduledRunPlan(home: string, siteId: string): ScheduledRunPlan;
 export declare function loadConfig(env?: Env): RuntimeConfig;
 /**
  * Assert that headless (API-mode) collection is possible.

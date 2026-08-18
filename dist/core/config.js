@@ -45,6 +45,25 @@ export function resolveHome(env = process.env) {
         return join(resolve(pluginData), 'seo');
     return join(homedir(), '.seo-consultant');
 }
+/**
+ * Build the exact command a recurring local job must run to reach the same
+ * workspace a user configured interactively.
+ *
+ * `resolveHome` prefers `CLAUDE_PLUGIN_DATA`, which only Claude Code's plugin
+ * runtime sets. A bare cron entry or Task Scheduler action never has that
+ * variable, so without pinning `SEO_HOME` explicitly here, the scheduled run
+ * silently resolves to a different, empty `~/.seo-consultant` — not a config
+ * a user would think to connect back to a working interactive setup.
+ */
+export function scheduledRunPlan(home, siteId) {
+    const command = `seo-consultant audit --weekly --site ${siteId}`;
+    return {
+        home,
+        command,
+        posixCommand: `SEO_HOME="${home}" ${command}`,
+        windowsCommand: `cmd /c "set SEO_HOME=${home}&& ${command}"`,
+    };
+}
 export function loadConfig(env = process.env) {
     const timezone = readSetting(env, 'SEO_TIMEZONE') ?? DEFAULT_TIMEZONE;
     assertValidTimezone(timezone);

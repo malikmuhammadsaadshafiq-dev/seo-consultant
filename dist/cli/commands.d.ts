@@ -55,12 +55,21 @@ export declare function commandInspect(context: CommandContext, kind: InspectKin
  */
 export declare function commandIngest(context: CommandContext): Promise<CommandResult>;
 /**
- * Record the weekly cadence.
+ * Record the weekly cadence and print the exact recurring job to create.
  *
- * This stores the intent and prints the exact command the scheduler should
- * run. Creating the actual routine is left to Claude Code's own scheduling,
- * which is the right place for it — building a second scheduler daemon here
- * would duplicate infrastructure the host already provides and manages.
+ * The job runs as the OS's own cron or Task Scheduler — this project does not
+ * build a second scheduler daemon to duplicate infrastructure every machine
+ * already has. It must be the OS scheduler and not a Claude Code cloud
+ * routine: a routine gets a fresh, empty sandbox on every fire, and this
+ * product's entire value is memory between runs — snapshots, resolved/overdue
+ * tracking, a calendar that reconciles instead of regenerating. A stateless
+ * runner would produce what looks like a normal report every Monday while
+ * silently discarding everything that makes it a *weekly* one.
+ *
+ * The printed command pins `SEO_HOME` explicitly. Interactive runs resolve it
+ * through `CLAUDE_PLUGIN_DATA`, which a bare cron entry never has — without
+ * the pin, the job would resolve a different, empty workspace and fail with
+ * "no site configured" every single week.
  */
 export declare function commandSchedule(context: CommandContext): Promise<CommandResult>;
 /** Diagnose setup problems and re-discover Composio tool slugs. */

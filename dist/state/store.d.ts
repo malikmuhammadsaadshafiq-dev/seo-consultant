@@ -48,8 +48,6 @@ export interface ScheduleConfig {
     readonly time: string;
     readonly timezone: string;
     readonly createdAt: string;
-    /** Identifier returned by whichever scheduler created the routine. */
-    readonly routineId?: string;
 }
 /** Tracks every open item so state transitions can be detected across runs. */
 export interface Ledger {

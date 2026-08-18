@@ -16,6 +16,7 @@
 import { relative } from 'node:path';
 import type { AppContext } from '../app.js';
 import { SeoError, errors } from '../core/errors.js';
+import { scheduledRunPlan } from '../core/config.js';
 import { style, type Logger } from '../core/logger.js';
 import {
   explicitWindow,
@@ -689,12 +690,21 @@ export async function commandIngest(context: CommandContext): Promise<CommandRes
 // ---------------------------------------------------------------------------
 
 /**
- * Record the weekly cadence.
+ * Record the weekly cadence and print the exact recurring job to create.
  *
- * This stores the intent and prints the exact command the scheduler should
- * run. Creating the actual routine is left to Claude Code's own scheduling,
- * which is the right place for it — building a second scheduler daemon here
- * would duplicate infrastructure the host already provides and manages.
+ * The job runs as the OS's own cron or Task Scheduler — this project does not
+ * build a second scheduler daemon to duplicate infrastructure every machine
+ * already has. It must be the OS scheduler and not a Claude Code cloud
+ * routine: a routine gets a fresh, empty sandbox on every fire, and this
+ * product's entire value is memory between runs — snapshots, resolved/overdue
+ * tracking, a calendar that reconciles instead of regenerating. A stateless
+ * runner would produce what looks like a normal report every Monday while
+ * silently discarding everything that makes it a *weekly* one.
+ *
+ * The printed command pins `SEO_HOME` explicitly. Interactive runs resolve it
+ * through `CLAUDE_PLUGIN_DATA`, which a bare cron entry never has — without
+ * the pin, the job would resolve a different, empty workspace and fail with
+ * "no site configured" every single week.
  */
 export async function commandSchedule(context: CommandContext): Promise<CommandResult> {
   const { app, args, logger } = context;
@@ -726,7 +736,6 @@ export async function commandSchedule(context: CommandContext): Promise<CommandR
     time,
     timezone,
     createdAt: new Date().toISOString(),
-    routineId: flagString(args, 'routine-id'),
   };
 
   await app.store.saveWorkspace({
@@ -738,25 +747,46 @@ export async function commandSchedule(context: CommandContext): Promise<CommandR
   const [hour, minute] = time.split(':');
   const cron = `${Number(minute)} ${Number(hour)} * * ${weekday % 7}`;
   const days = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-  const command = `seo-consultant audit --weekly --site ${site.id}`;
+  const plan = scheduledRunPlan(app.store.root, site.id);
   const nextRun = nextWeekday(weekday, todayInTimezone(timezone));
 
   logger.success(`Weekly SEO run scheduled for every ${days[weekday]} at ${time} ${timezone}.`);
   logger.info('');
-  logger.info(`  Command:  ${style.bold(command)}`);
-  logger.info(`  Cron:     ${cron}  ${style.dim(`(${timezone})`)}`);
-  logger.info(`  Next run: ${nextRun.toISOString().slice(0, 10)}`);
+  logger.info(`  Workspace: ${plan.home}`);
+  logger.info(`  Cron:      ${cron}  ${style.dim(`(${timezone})`)}`);
+  logger.info(`  Next run:  ${nextRun.toISOString().slice(0, 10)}`);
+  logger.info('');
+  logger.info(style.bold('  Create the recurring job with this exact command:'));
+  logger.info('');
+  logger.info(`    ${style.bold(plan.posixCommand)}  ${style.dim('(cron, launchd)')}`);
+  logger.info(`    ${style.bold(plan.windowsCommand)}  ${style.dim('(Task Scheduler)')}`);
+  logger.info('');
+  logger.info(
+    style.dim('  SEO_HOME is pinned explicitly — a scheduled job has no conversation, so it'),
+  );
+  logger.info(
+    style.dim('  cannot resolve the plugin data directory the way an interactive run does.'),
+  );
   if (!app.apiMode) {
     logger.info('');
     logger.warn(
-      'Scheduled runs need a Composio API key, because an unattended run has no conversation to make MCP tool calls from.',
+      'This job will fail every run without a Composio API key: an unattended job has no conversation to make MCP tool calls from.',
     );
     logger.info(
-      style.dim('  Add one in Claude Code plugin settings to enable unattended Monday runs.'),
+      style.dim('  Add one in Claude Code plugin settings (Composio API key), or export'),
     );
+    logger.info(style.dim("  COMPOSIO_API_KEY in the job's own environment, alongside SEO_HOME."));
   }
 
-  return { schedule, cron, command, nextRun: nextRun.toISOString().slice(0, 10) };
+  return {
+    schedule,
+    cron,
+    command: plan.command,
+    posixCommand: plan.posixCommand,
+    windowsCommand: plan.windowsCommand,
+    workspace: plan.home,
+    nextRun: nextRun.toISOString().slice(0, 10),
+  };
 }
 
 // ---------------------------------------------------------------------------

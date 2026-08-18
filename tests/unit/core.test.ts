@@ -33,7 +33,7 @@ import {
   truncate,
   weightedMean,
 } from '../../src/core/util.js';
-import { redact } from '../../src/core/config.js';
+import { redact, scheduledRunPlan } from '../../src/core/config.js';
 import { SeoError } from '../../src/core/errors.js';
 
 describe('URL canonicalization', () => {
@@ -290,6 +290,29 @@ describe('credential redaction', () => {
   it('leaves ordinary text untouched', () => {
     const message = 'Collected 1,240 clicks from /blog/post';
     expect(redact(message)).toBe(message);
+  });
+});
+
+describe('scheduled run plan', () => {
+  // resolveHome() prefers CLAUDE_PLUGIN_DATA, which only Claude Code's plugin
+  // runtime sets. A bare cron entry or Task Scheduler action never has that
+  // variable, so a scheduled job MUST pin SEO_HOME explicitly or it silently
+  // resolves a different, empty workspace and finds no site every week.
+  it('pins the exact resolved workspace, not left to re-resolve at run time', () => {
+    const plan = scheduledRunPlan('/home/user/.seo-consultant', 'example-com');
+    expect(plan.posixCommand).toContain('SEO_HOME="/home/user/.seo-consultant"');
+    expect(plan.windowsCommand).toContain('set SEO_HOME=/home/user/.seo-consultant');
+  });
+
+  it('targets the configured site explicitly, not whatever is active', () => {
+    const plan = scheduledRunPlan('/home/user/.seo-consultant', 'example-com');
+    expect(plan.command).toContain('--site example-com');
+    expect(plan.posixCommand).toContain('--site example-com');
+    expect(plan.windowsCommand).toContain('--site example-com');
+  });
+
+  it('runs the weekly audit, not a fresh deep one', () => {
+    expect(scheduledRunPlan('/home', 'site').command).toContain('audit --weekly');
   });
 });
 

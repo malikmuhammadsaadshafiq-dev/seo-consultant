@@ -191,13 +191,22 @@ substitute. For backlinks specifically, the correct response is:
 ## Scheduling
 
 ```bash
-seo-consultant schedule --weekday 1 --time 08:00 --timezone Asia/Karachi
+seo-consultant schedule --weekday 1 --time 08:00 --timezone Asia/Karachi --json
 ```
 
-This records the cadence and prints the command plus the cron expression. Then
-create the actual recurring routine using Claude Code's own scheduling
-capability, running `seo-consultant audit --weekly`. Do not build a custom
-scheduler.
+This records the cadence and prints the exact job to create — `posixCommand`
+for cron/launchd, `windowsCommand` for Task Scheduler — with `SEO_HOME` already
+pinned to this session's workspace. Then create that job **locally on the
+user's machine** (crontab entry, or a scheduled task on Windows). See
+`/seo-schedule` for the exact steps per OS.
+
+Do not use a Claude Code cloud routine for this. A routine's sandbox is fresh
+and empty on every fire, and this plugin's entire value is memory between
+runs. A stateless runner would produce a plausible-looking report every Monday
+while silently discarding the week-over-week comparison, the resolved/overdue
+tracking, and the reconciled calendar — the things that make it a _weekly_
+consultant rather than a fresh audit each time. Do not build a custom
+scheduler either — the OS already provides one.
 
 Default to Monday 08:00 in the user's configured timezone, but ask before
 assuming — a user in another region will want their own morning.

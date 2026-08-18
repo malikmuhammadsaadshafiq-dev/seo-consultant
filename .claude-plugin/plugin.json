@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "seo-consultant",
+  "displayName": "SEO Consultant",
+  "version": "1.0.0",
+  "description": "An autonomous SEO consultant. Turns your Google Search Console and GA4 data into prioritized, shippable SEO work every week — with a persistent content calendar, a live dashboard, and memory of what changed.",
+  "author": {
+    "name": "SEO Consultant contributors",
+    "url": "https://github.com/seo-consultant/seo-consultant"
+  },
+  "homepage": "https://github.com/seo-consultant/seo-consultant#readme",
+  "repository": "https://github.com/seo-consultant/seo-consultant",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "search-console",
+    "google-analytics",
+    "ga4",
+    "composio",
+    "content-strategy",
+    "technical-seo",
+    "internal-linking",
+    "backlinks",
+    "reporting"
+  ],
+  "userConfig": {
+    "composio_api_key": {
+      "type": "string",
+      "title": "Composio API key",
+      "description": "Required only for unattended scheduled runs, which have no conversation to make MCP tool calls from. Stored in your OS keychain, never written to disk. Get one at https://app.composio.dev.",
+      "sensitive": true
+    },
+    "composio_user_id": {
+      "type": "string",
+      "title": "Composio user ID",
+      "description": "The Composio end-user identifier that owns your Google connections. Leave as 'default' unless you manage several accounts.",
+      "default": "default"
+    },
+    "seo_timezone": {
+      "type": "string",
+      "title": "Timezone",
+      "description": "IANA timezone used for weekly boundaries and scheduling, e.g. Asia/Karachi or America/New_York.",
+      "default": "Asia/Karachi"
+    },
+    "pagespeed_api_key": {
+      "type": "string",
+      "title": "PageSpeed Insights API key",
+      "description": "Optional. Raises the Core Web Vitals quota. The plugin works without one at the volumes it uses.",
+      "sensitive": true
+    },
+    "seo_home": {
+      "type": "directory",
+      "title": "Workspace directory",
+      "description": "Where historical state, snapshots and generated artifacts are stored. Defaults to the plugin data directory, which survives plugin updates."
+    }
+  }
+}

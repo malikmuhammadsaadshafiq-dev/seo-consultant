@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-marketplace.json",
+  "name": "seo-consultant",
+  "owner": {
+    "name": "SEO Consultant contributors",
+    "url": "https://github.com/seo-consultant"
+  },
+  "metadata": {
+    "description": "An autonomous SEO consultant that runs inside Claude Code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "seo-consultant",
+      "source": "./",
+      "description": "Turns your Google Search Console and GA4 data into prioritized, shippable SEO work every week, with a persistent content calendar, a live dashboard, and memory of what changed.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": ["seo", "search-console", "ga4", "analytics", "content-strategy"]
+    }
+  ]
+}

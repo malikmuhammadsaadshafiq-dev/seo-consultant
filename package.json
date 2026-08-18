@@ -1,0 +1,71 @@
+{
+  "name": "seo-consultant",
+  "version": "1.0.0",
+  "description": "An autonomous SEO consultant that runs inside Claude Code. Turns Google Search Console + GA4 data into prioritized, shippable SEO work every week.",
+  "type": "module",
+  "license": "MIT",
+  "author": "SEO Consultant contributors",
+  "homepage": "https://github.com/seo-consultant/seo-consultant#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seo-consultant/seo-consultant.git"
+  },
+  "bugs": {
+    "url": "https://github.com/seo-consultant/seo-consultant/issues"
+  },
+  "keywords": [
+    "seo",
+    "claude-code",
+    "claude-code-plugin",
+    "search-console",
+    "ga4",
+    "composio",
+    "content-strategy",
+    "technical-seo"
+  ],
+  "engines": {
+    "node": ">=20.10.0"
+  },
+  "bin": {
+    "seo-consultant": "./dist/cli/index.js"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "node scripts/clean.mjs",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"**/*.{ts,js,mjs,json,md,yml,yaml,svg,html}\"",
+    "format:check": "prettier --check \"**/*.{ts,js,mjs,json,md,yml,yaml}\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "validate:plugin": "node scripts/validate-plugin.mjs",
+    "examples": "node scripts/generate-examples.mjs",
+    "validate": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run validate:plugin",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.10.2",
+    "@typescript-eslint/eslint-plugin": "^8.18.0",
+    "@typescript-eslint/parser": "^8.18.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

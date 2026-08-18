@@ -1,0 +1,7 @@
+dist/
+coverage/
+node_modules/
+examples/*.html
+examples/*.json
+examples/*.csv
+package-lock.json

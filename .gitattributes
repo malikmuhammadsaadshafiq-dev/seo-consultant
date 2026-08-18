@@ -1,0 +1,15 @@
+# Normalize line endings so the format check behaves identically on every OS.
+* text=auto eol=lf
+
+# The POSIX launcher must stay LF or it will not execute.
+bin/seo-consultant text eol=lf
+bin/seo-consultant.cmd text eol=crlf
+
+*.png binary
+*.jpg binary
+*.ico binary
+
+# Generated examples: collapse them in diffs, they are regenerated wholesale.
+examples/dashboard.html linguist-generated=true
+examples/analysis.json linguist-generated=true
+package-lock.json linguist-generated=true
